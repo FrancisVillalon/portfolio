@@ -319,19 +319,12 @@
     font-weight: 600;
   }
 
-  .writeup-cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 12px;
-    margin: 16px 0 32px 0;
-  }
-
   .writeup-toolbar {
     display: flex;
     justify-content: flex-end;
     align-items: center;
     gap: 8px;
-    margin-top: 32px;
+    margin-top: 28px;
   }
 
   .writeup-sort-label {
@@ -339,70 +332,113 @@
     color: #8b949e;
   }
 
-  .writeup-sort-select {
-    font-size: 12px;
-    color: inherit;
-    background: #21262d;
-    border: 1px solid rgba(128, 128, 128, 0.35);
-    border-radius: 6px;
-    padding: 4px 8px;
+  .writeup-sort-group {
+    display: flex;
+    gap: 6px;
+  }
+
+  .writeup-sort-btn {
+    font-size: 12.5px;
+    font-family: SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+    color: #8b949e;
+    background: transparent;
+    border: 1px solid rgba(128, 128, 128, 0.3);
+    border-radius: 999px;
+    padding: 6px 14px;
     cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
   }
 
-  .writeup-sort-select:hover {
+  .writeup-sort-btn:hover {
     border-color: #7253ed;
+    color: #c9d1d9;
   }
 
-  .writeup-card {
+  .writeup-sort-btn[aria-pressed="true"] {
+    background: rgba(114, 83, 237, 0.18);
+    border-color: #7253ed;
+    color: #fff;
+    font-weight: 600;
+  }
+
+  .writeup-rows {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    margin: 18px 0 32px 0;
+    border-top: 1px solid rgba(128, 128, 128, 0.2);
+  }
+
+  .writeup-row {
+    display: flex;
+    align-items: baseline;
     gap: 10px;
-    min-height: 76px;
-    padding: 14px 16px;
-    border: 1px solid rgba(128, 128, 128, 0.3);
-    border-radius: 8px;
+    padding: 11px 10px;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.14);
     text-decoration: none;
     color: inherit;
-    transition: border-color 0.15s ease, transform 0.15s ease;
+    font-size: 0.95rem;
+    transition: background-color 0.12s ease, padding-left 0.12s ease, transform 0.32s ease;
   }
 
-  .writeup-card:hover {
-    border-color: #7253ed;
-    transform: translateY(-2px);
+  /* Faint banding so each row reads as its own block even without a rule
+     line tying its title to its tag - avoids stacking yet another
+     horizontal line on top of the row divider below. */
+  .writeup-row:nth-child(even) {
+    background: rgba(128, 128, 128, 0.045);
   }
 
-  .writeup-card-title {
-    font-size: 14px;
+  .writeup-row:hover {
+    background: rgba(114, 83, 237, 0.08);
+    padding-left: 16px;
+  }
+
+  .writeup-row-prompt {
+    flex: none;
+    font-family: SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 0.85em;
+    color: #27c93f;
+    opacity: 0.8;
+  }
+
+  .writeup-row-title {
+    flex: 1 1 auto;
+    min-width: 0;
     font-weight: 500;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
 
-  .difficulty-pill {
-    align-self: flex-start;
-    font-size: 10px;
+  .writeup-row-date {
+    flex: none;
+    min-width: 80px;
+    font-family: SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 11.5px;
+    color: #8b949e;
+    text-align: right;
+  }
+
+  .writeup-row-difficulty {
+    flex: none;
+    min-width: 58px;
+    font-family: SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 11px;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.04em;
-    padding: 2px 8px;
-    border-radius: 999px;
+    text-align: right;
   }
 
   .difficulty-easy {
     color: #27c93f;
-    background: rgba(39, 201, 63, 0.15);
   }
 
   .difficulty-medium {
     color: #ffbd2e;
-    background: rgba(255, 189, 46, 0.15);
   }
 
   .difficulty-hard {
     color: #ff5f56;
-    background: rgba(255, 95, 86, 0.15);
   }
 
   .category-grid {
@@ -453,13 +489,39 @@
   #page-toc {
     position: fixed;
     top: 100px;
-    right: 24px;
+    /* .main is capped at 50rem and centers itself once the viewport passes
+       66.5rem (see the theme's own .side-bar + .main margin-left formula) -
+       anchoring this to the viewport's right edge instead would leave a
+       growing dead gap between the content column and the TOC on wide
+       screens, so track .main's actual right edge instead. */
+    left: calc(50vw + 33.25rem + 24px);
+    right: auto;
     width: 220px;
     max-height: calc(100vh - 140px);
     overflow-y: auto;
+    /* Reserve a fixed gutter for the scrollbar (rather than letting it carve
+       into the 220px on demand) and thin/recolor it so it doesn't land flush
+       against the link text when the heading list is long enough to scroll. */
+    scrollbar-gutter: stable;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(128, 128, 128, 0.4) transparent;
+    padding-right: 8px;
     font-size: 14.5px;
     line-height: 1.5;
     z-index: 5;
+  }
+
+  #page-toc::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  #page-toc::-webkit-scrollbar-thumb {
+    background: rgba(128, 128, 128, 0.4);
+    border-radius: 3px;
+  }
+
+  #page-toc::-webkit-scrollbar-track {
+    background: transparent;
   }
 
   #page-toc .page-toc-title {
@@ -552,6 +614,7 @@
   @media (max-width: 1400px) {
     #page-toc {
       top: 0;
+      left: auto;
       right: 0;
       bottom: 0;
       width: min(280px, 80vw);
@@ -947,14 +1010,22 @@
   });
 
   document.addEventListener("DOMContentLoaded", function () {
-    document.querySelectorAll(".writeup-sort-select").forEach(function (select) {
-      var cardsContainer = select.closest(".writeup-toolbar").nextElementSibling;
-      if (!cardsContainer || !cardsContainer.classList.contains("writeup-cards")) return;
+    document.querySelectorAll(".writeup-sort-group").forEach(function (group) {
+      var cardsContainer = group.closest(".writeup-toolbar").nextElementSibling;
+      if (!cardsContainer || !cardsContainer.classList.contains("writeup-rows")) return;
 
-      var cards = Array.prototype.slice.call(cardsContainer.querySelectorAll(".writeup-card"));
+      var cards = Array.prototype.slice.call(cardsContainer.querySelectorAll(".writeup-row"));
+      var buttons = Array.prototype.slice.call(group.querySelectorAll(".writeup-sort-btn"));
 
-      select.addEventListener("change", function () {
-        var mode = select.value;
+      group.addEventListener("click", function (e) {
+        var btn = e.target.closest(".writeup-sort-btn");
+        if (!btn || btn.getAttribute("aria-pressed") === "true") return;
+
+        buttons.forEach(function (b) {
+          b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+        });
+
+        var mode = btn.dataset.sort;
         var sorted = cards.slice();
 
         if (mode === "alpha") {
@@ -979,8 +1050,37 @@
           });
         }
 
+        // FLIP: record each row's current (pre-sort) position, reorder the
+        // DOM, then for every row that moved, jump it back to where it used
+        // to be via an untransitioned transform and immediately release
+        // that transform with a transition - so the "jump" renders as a
+        // smooth slide into its new slot instead of an instant teleport.
+        var firstRects = cards.map(function (card) {
+          return card.getBoundingClientRect();
+        });
+
         sorted.forEach(function (card) {
           cardsContainer.appendChild(card);
+        });
+
+        cards.forEach(function (card, i) {
+          var first = firstRects[i];
+          var last = card.getBoundingClientRect();
+          var deltaY = first.top - last.top;
+          if (!deltaY) return;
+
+          card.style.transition = "none";
+          card.style.transform = "translateY(" + deltaY + "px)";
+        });
+
+        // Force layout so the instant jump above is committed before the
+        // transition is re-enabled below - otherwise the browser can
+        // coalesce both style changes into one paint and skip the animation.
+        cardsContainer.offsetHeight;
+
+        cards.forEach(function (card) {
+          card.style.transition = "";
+          card.style.transform = "";
         });
       });
     });

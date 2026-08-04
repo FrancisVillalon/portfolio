@@ -21,25 +21,29 @@
 
   {% if has_difficulty or has_date %}
   <div class="writeup-toolbar">
-    <label for="writeup-sort-{{ page.url | slugify }}" class="writeup-sort-label">Sort by</label>
-    <select class="writeup-sort-select" id="writeup-sort-{{ page.url | slugify }}">
-      {% if has_date %}<option value="recent" selected>Most Recent</option>{% endif %}
-      {% if has_difficulty %}<option value="difficulty"{% unless has_date %} selected{% endunless %}>Difficulty</option>{% endif %}
-      <option value="alpha">A&ndash;Z</option>
-    </select>
+    <span class="writeup-sort-label">Sort by</span>
+    <div class="writeup-sort-group" role="group" aria-label="Sort writeups">
+      {% if has_date %}<button type="button" class="writeup-sort-btn" data-sort="recent" aria-pressed="true">Date</button>{% endif %}
+      {% if has_difficulty %}<button type="button" class="writeup-sort-btn" data-sort="difficulty" aria-pressed="{% unless has_date %}true{% else %}false{% endunless %}">Difficulty</button>{% endif %}
+      <button type="button" class="writeup-sort-btn" data-sort="alpha" aria-pressed="{% if has_date or has_difficulty %}false{% else %}true{% endif %}">A&ndash;Z</button>
+    </div>
   </div>
   {% endif %}
 
-  <div class="writeup-cards">
+  <div class="writeup-rows">
     {% for child in children %}
-    <a href="{{ child.url | relative_url }}" class="writeup-card"
+    <a href="{{ child.url | relative_url }}" class="writeup-row"
        data-title="{{ child.title | escape }}"
        data-default-order="{{ forloop.index }}"
        data-difficulty-rank="{% case child.difficulty %}{% when 'Hard' %}3{% when 'Medium' %}2{% when 'Easy' %}1{% else %}0{% endcase %}"
        data-date="{% if child.date %}{{ child.date | date: '%Y-%m-%d' }}{% endif %}">
-      <span class="writeup-card-title">{{ child.title }}</span>
+      <span class="writeup-row-prompt">&gt;</span>
+      <span class="writeup-row-title">{{ child.title }}</span>
+      {% if child.date %}
+      <span class="writeup-row-date">{{ child.date | date: "%b %-d, %Y" }}</span>
+      {% endif %}
       {% if child.difficulty %}
-      <span class="difficulty-pill difficulty-{{ child.difficulty | downcase }}">{{ child.difficulty }}</span>
+      <span class="writeup-row-difficulty difficulty-{{ child.difficulty | downcase }}">{{ child.difficulty }}</span>
       {% endif %}
     </a>
     {% endfor %}
