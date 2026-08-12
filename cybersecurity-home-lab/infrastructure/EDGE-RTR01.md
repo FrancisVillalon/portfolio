@@ -38,8 +38,8 @@ EDGE-RTR01 serves as the boundary device between the **WAN_NET** and the **DMZ_N
 > [!IMPORTANT]
 > To facilitate system updates during initial setup, the network adapters are initially set to **NAT** mode. Once updates are complete, they are reconfigured to their respective lab segments.
 
-![EDGE-RTR01 WAN_NET NIC](../_attachments/EDGE-RTR01-NIC01-WAN-Facing.png)
-![EDGE-RTR01 DMZ_NET NIC](../_attachments/EDGE-RTR01-NIC02-DMZ-Facing-1.png)
+![EDGE-RTR01 WAN_NET NIC](../_attachments/EDGE-RTR01-NIC01-WAN-Facing.png){: width="925" height="268" decoding="async"}
+![EDGE-RTR01 DMZ_NET NIC](../_attachments/EDGE-RTR01-NIC02-DMZ-Facing-1.png){: width="926" height="274" loading="lazy" decoding="async"}
 
 ### Network Segmentation Approach
 This lab utilizes dual NICs for physical segmentation, which is simple and effective for small-scale environments. In larger enterprise deployments, **VLANs (802.1Q)** are typically preferred for scalability and cost-efficiency. However, due to VirtualBox's native limitations with VLAN tagging compared to other hypervisors, the multi-NIC approach was chosen for reliability.
@@ -77,7 +77,7 @@ Identify the interface names assigned by the OS:
 ip addr show
 ```
 
-![Output With Netplan Configured](../_attachments/EDGE-RTR01-ip-addr-show.png)
+![Output With Netplan Configured](../_attachments/EDGE-RTR01-ip-addr-show.png){: width="835" height="346" loading="lazy" decoding="async"}
 
 > [!NOTE]
 > The screenshot above shows the interfaces *after* configuration. Use MAC addresses in VirtualBox settings to verify which interface (e.g., `enp0s3`) maps to which network segment.
@@ -104,7 +104,7 @@ chmod 600 01-EDGE-RTR01-config.yaml
 
 Edit `01-EDGE-RTR01-config.yaml` with the following settings:
 
-![EDGE-RTR01 Netplan](../_attachments/EDGE-RTR01-netplan-vim.webp)
+![EDGE-RTR01 Netplan](../_attachments/EDGE-RTR01-netplan-vim.webp){: width="449" height="349" loading="lazy" decoding="async"}
 
 > [!NOTE]
 > A very common gotcha in configuring yaml files is the use of `tab` character. Only use `space`! 
@@ -168,7 +168,7 @@ Identify the conflict:
 ss -tulp | grep 53
 ```
 
-![System-resolved listening on port 53](../_attachments/EDGE-RTR01-system-resolved-on-port53-2.webp)
+![System-resolved listening on port 53](../_attachments/EDGE-RTR01-system-resolved-on-port53-2.webp){: width="914" height="68" loading="lazy" decoding="async"}
 
 #### Fix: Disable the Stub Listener
 Edit `/etc/systemd/resolved.conf`:
@@ -280,7 +280,7 @@ sudo apt install iptables-persistent -y
 sudo netfilter-persistent save
 ```
 
-![Persistent iptables rules](../_attachments/EDGE-RTR01-persistent-iptables.webp)
+![Persistent iptables rules](../_attachments/EDGE-RTR01-persistent-iptables.webp){: width="1231" height="415" loading="lazy" decoding="async"}
 
 ## Wazuh Agent & Suricata
 
@@ -292,7 +292,7 @@ The Wazuh manager resides on a separate network segment (`192.168.20.0/24`). EDG
 
 Edit `01-EDGE-RTR01-config.yaml` and add a `routes` block under the `enp0s8` interface:
 
-![498](../_attachments/cd91d8ed593cdec6fed1bbe27780e12a4639d7eb7c0915bc27fda20d864f28f1.webp)
+![498](../_attachments/cd91d8ed593cdec6fed1bbe27780e12a4639d7eb7c0915bc27fda20d864f28f1.webp){: width="467" height="147" loading="lazy" decoding="async"}
 
 Apply the changes:
 
@@ -367,7 +367,7 @@ sudo systemctl status suricata
 
 In the Wazuh manager, assign EDGE-RTR01's agent to the **Suricata** agent group. This applies the group's `ossec.conf` which includes the localfile entry for ingesting Suricata's `eve.json` alerts.
 
-![Agent added to Suricata group](../_attachments/6165b8b4a96133128865d775e0053141c69828ce508224d7b0f908d0b15d4b2f.webp)
+![Agent added to Suricata group](../_attachments/6165b8b4a96133128865d775e0053141c69828ce508224d7b0f908d0b15d4b2f.webp){: width="1222" height="441" loading="lazy" decoding="async"}
 
 #### Create the Edge Router Agent Group
 

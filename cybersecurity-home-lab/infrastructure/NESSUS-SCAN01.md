@@ -59,8 +59,8 @@ The wizard begins with the following built-in credentials:
 | **Username** | `wizard` |
 | **Password** | `admin`  |
 
-![](../_attachments/097aaa45ad8fb18d3933603dbb9353f980bfa8d71efebb5dafaa131abf3e5468.webp)
-![](../_attachments/1a06bd8f3a9a88fa51f2711937c6829962d431c95422cf0824e81afa78cdc559.webp)
+![](../_attachments/097aaa45ad8fb18d3933603dbb9353f980bfa8d71efebb5dafaa131abf3e5468.webp){: width="1018" height="788" decoding="async"}
+![](../_attachments/1a06bd8f3a9a88fa51f2711937c6829962d431c95422cf0824e81afa78cdc559.webp){: width="627" height="533" loading="lazy" decoding="async"}
 
 ### Static IP Assignment
 
@@ -94,8 +94,8 @@ Create the Tenable Core OS admin account when prompted:
 | **Name** | `nessus-scan01` |
 | **IP**   | `192.168.20.40` |
 
-![](../_attachments/f297391b758b90d8c1b3a42a13bd7f70c6d396fb82d3aafcb73eca95265cba3b.webp)
-![](../_attachments/0d85e5b47b7f4c61dfe75cf5765be2de7df0b770b6cdd4a250ffa08e30d4d623.webp)
+![](../_attachments/f297391b758b90d8c1b3a42a13bd7f70c6d396fb82d3aafcb73eca95265cba3b.webp){: width="912" height="800" loading="lazy" decoding="async"}
+![](../_attachments/0d85e5b47b7f4c61dfe75cf5765be2de7df0b770b6cdd4a250ffa08e30d4d623.webp){: width="433" height="607" loading="lazy" decoding="async"}
 
 ---
 
@@ -121,7 +121,7 @@ Once activated, create the Nessus service admin account:
 
 Once Nessus finishes loading its plugins and rules, it runs a **host discovery scan** by default. This performs a lightweight sweep of the network to enumerate live hosts before running deeper vulnerability scans.
 
-![](../_attachments/790befa266a525df51b4a5d9ca1e103a98888085649ccdaba12a9bef2863f106.webp)
+![](../_attachments/790befa266a525df51b4a5d9ca1e103a98888085649ccdaba12a9bef2863f106.webp){: width="1410" height="613" loading="lazy" decoding="async"}
 
 ---
 
@@ -141,13 +141,13 @@ To create the scan:
 1. In the Nessus web interface, select **New Scan → Basic Network Scan**
 2. Set the targets to: `192.168.20.1, 192.168.20.10, 192.168.20.20, 192.168.20.102`
 
-![](../_attachments/4cebbb0051edc642e22562229ed066aa23181cda7b81b9b75f8f5686845affb6-1.webp)
+![](../_attachments/4cebbb0051edc642e22562229ed066aa23181cda7b81b9b75f8f5686845affb6-1.webp){: width="967" height="607" loading="lazy" decoding="async"}
 
 #### Adding Windows Credentials
 
 To run a **credentialed scan** against Windows targets (DC01, PC01), add Windows credentials under the scan's **Credentials** tab. This allows Nessus to authenticate to those machines and perform deep local inspection — checking installed software versions, patch levels, registry settings, and local security configuration. The difference in findings between a credentialed and an unauthenticated scan against a Windows host is significant.
 
-![](../_attachments/a751ddf7bb3cf153d40885f81578fc8dc983c1b0845b2a018780cd5839feec9e.webp)
+![](../_attachments/a751ddf7bb3cf153d40885f81578fc8dc983c1b0845b2a018780cd5839feec9e.webp){: width="1695" height="629" loading="lazy" decoding="async"}
 
 ---
 
@@ -159,19 +159,19 @@ While the scan is running, we can verify that the lab's NIDS and HIDS systems ar
 
 Suricata on SURICATA-BR01 monitors all traffic traversing LAN_NET. It should fire multiple alerts as Nessus sweeps the network:
 
-![](../_attachments/cbd304c561cde66ec2b95c2423bcbddec9910f26883e58baf5751d6c8c807abe.webp)
+![](../_attachments/cbd304c561cde66ec2b95c2423bcbddec9910f26883e58baf5751d6c8c807abe.webp){: width="1912" height="691" loading="lazy" decoding="async"}
 
 ### Wazuh — PC01 (HIDS)
 
 The Wazuh agent on PC01 should surface alerts triggered by the credentialed scan probing the workstation locally:
 
-![](../_attachments/e69b33954f4c5b934f407a43772ab63ff2f8519a27b94dd064a22eedc5b5a198.webp)
+![](../_attachments/e69b33954f4c5b934f407a43772ab63ff2f8519a27b94dd064a22eedc5b5a198.webp){: width="1908" height="637" loading="lazy" decoding="async"}
 
 ### Wazuh — DC01 (HIDS)
 
 The Wazuh agent on DC01 should similarly alert as Nessus authenticates and enumerates the domain controller:
 
-![](../_attachments/e6d56e14fd21255e503858eef3223675a4da3279cd6fd32d5809d65b859d0635.webp)
+![](../_attachments/e6d56e14fd21255e503858eef3223675a4da3279cd6fd32d5809d65b859d0635.webp){: width="1904" height="673" loading="lazy" decoding="async"}
 
 ---
 
@@ -179,4 +179,4 @@ The Wazuh agent on DC01 should similarly alert as Nessus authenticates and enume
 
 Once the scan completes, Nessus presents a full breakdown of findings grouped by severity — **Critical**, **High**, **Medium**, **Low**, and **Info**. These results form the basis for prioritising remediation work across the lab.
 
-![](../_attachments/fdea7c8501682fc9be993dbe855706eed5ca2eeb87f66388f7f2aab70726fce9.webp)
+![](../_attachments/fdea7c8501682fc9be993dbe855706eed5ca2eeb87f66388f7f2aab70726fce9.webp){: width="1708" height="603" loading="lazy" decoding="async"}

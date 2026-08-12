@@ -27,7 +27,7 @@ To look for the highest number port that is open on the victim's webserver, we h
 Therefore, we use the filter `tcp.flags.syn == 1 && tcp.flags.ack == 1`.
 Then apply `source port`  as column then sort by `source port`.
 
-![](images/image-569.webp)
+![](images/image-569.webp){: width="1537" height="600" decoding="async"}
 
 _Wireshark output with filter_
 
@@ -43,20 +43,20 @@ Also note that the attacker's IP is `210.106.114.183`.
 
 First, we filter for all http requests of method POST.
 
-![](images/224a833b43b11485d13c1433d525af0981dae66a5e55e511a5cf27a7bf52e027.webp)
+![](images/224a833b43b11485d13c1433d525af0981dae66a5e55e511a5cf27a7bf52e027.webp){: width="1298" height="278" loading="lazy" decoding="async"}
 
 _HTTP POST Request captured_
 
 If we inspect each one, we will see that the attacker is trying to determine if the vulnerability exists in `/review/upload.php`.
 
-![](images/2916a3bed5d70fe02fe201eba556672cdeb9e0912de81e99b905a40937fc5fe0.webp)
+![](images/2916a3bed5d70fe02fe201eba556672cdeb9e0912de81e99b905a40937fc5fe0.webp){: width="1310" height="846" loading="lazy" decoding="async"}
 
 _Request body of suspicious POST request_
 
 In the packet inspected above, we can see that the attacker is trying to read `/etc/passwd` using `XXE`.
 Furthermore, if we follow the `HTTP Stream` of packet `88316` we will see that the attacker succeeds in his attack.
 
-![](images/f2c9220c3f60b5c23e1b6def5605bf716456973269a24d19d35e27e88605aad7.webp)
+![](images/f2c9220c3f60b5c23e1b6def5605bf716456973269a24d19d35e27e88605aad7.webp){: width="1046" height="1228" loading="lazy" decoding="async"}
 
 *HTTP Stream showing the successful XXE attack*
 
@@ -72,7 +72,7 @@ We already found this in the last question but to be explicit we can make the fo
 
 `http.request.method == "POST" && frame contains "/review/upload.php"`
 
-![](images/024f73b615359682f5cf427f3380b815ff9b6cf69290632016d743f6a7845353.webp)
+![](images/024f73b615359682f5cf427f3380b815ff9b6cf69290632016d743f6a7845353.webp){: width="1557" height="911" loading="lazy" decoding="async"}
 
 *Filtered output showing request body of earliest request*
 
@@ -89,7 +89,7 @@ From the request body we can determine the first file uploaded was `TheGreatGats
 
 To answer this question, we just have to identify a POST request with a payload that is targeting a configuration file.
 
-![](images/6ee3af4e93e4b8cdb64616988f0dd8b5ce569eaba51108c2b4396f3f4973a53c.webp)
+![](images/6ee3af4e93e4b8cdb64616988f0dd8b5ce569eaba51108c2b4396f3f4973a53c.webp){: width="1572" height="792" loading="lazy" decoding="async"}
 
 *POST request made by attacker to access `config.php`*
 
@@ -108,7 +108,7 @@ Take note that the packet number is `88336`.
 Having identified the post request to read `config.php`.
 Let's follow the http stream and see what is returned to the attacker.
 
-![](images/d49da8890c65cb23731735ee563e71ff343c220ee4470f886ea003cc3e144710.webp)
+![](images/d49da8890c65cb23731735ee563e71ff343c220ee4470f886ea003cc3e144710.webp){: width="1048" height="873" loading="lazy" decoding="async"}
 
 *HTTP Stream of POST request*
 
@@ -127,7 +127,7 @@ In the contents of this file was the password.
 We know from the previous questions that the POST request packet that resulted in the exposure of credentials was `88336`.
 Now we just have to filter the `pcap` for `mysql.login_request` and see which one is the closest to when the credentials were compromised.
 
-![](images/8df20a6688f3b7a755d3759ec7e536d3e4155d9b6fa697e8270a64424ab2dffd.webp)
+![](images/8df20a6688f3b7a755d3759ec7e536d3e4155d9b6fa697e8270a64424ab2dffd.webp){: width="1142" height="363" loading="lazy" decoding="async"}
 
 *Login request made after exposure*
 
@@ -144,7 +144,7 @@ The intuition is that, the attacker exposed some credentials as well as the serv
 
 **Approach:** Inspect the POST request packets made to the vulnerable URI and inspect their body.
 
-![](images/aaf080e2b9220e44dcf2d2461cc10341f8b8c3879224dc5abaf6412c2f39b31d.webp)
+![](images/aaf080e2b9220e44dcf2d2461cc10341f8b8c3879224dc5abaf6412c2f39b31d.webp){: width="1562" height="934" loading="lazy" decoding="async"}
 
 *Request body of last POST request captured*
 
@@ -156,4 +156,4 @@ The `internals` entity reads a resource defined by the `&payload` then base64 en
 
 # Completion
 
-![](images/3ffc166941afcf1d71df3890fe1e56824301fbcf86286caffacf5be7cc5ca624.webp)
+![](images/3ffc166941afcf1d71df3890fe1e56824301fbcf86286caffacf5be7cc5ca624.webp){: width="1504" height="739" loading="lazy" decoding="async"}

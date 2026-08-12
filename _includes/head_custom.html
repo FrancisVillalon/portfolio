@@ -5,9 +5,95 @@
 <link rel="apple-touch-icon" sizes="180x180" href="{{ '/assets/icons/apple-touch-icon.png' | relative_url }}">
 <link rel="manifest" href="{{ '/assets/icons/site.webmanifest' | relative_url }}">
 
-<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
 
 <style>
+  /* ── Wide-screen reading layout ──────────────────────────────────────
+     The theme hard-caps the reading column at 50rem and centers the
+     nav+content pair inside a 66.5rem block, so on a 1920px+ display the
+     writeup still renders at 800px with a wide empty band at the right -
+     and full-page screenshots (IDA/Ghidra/Wireshark) get squeezed down
+     to a fraction of their native size.
+
+     Two fixes, both driven by the variables below:
+
+     1. The centering block now also accounts for the fixed #page-toc rail
+        on the right (--toc-gutter), which the theme knows nothing about -
+        without it the visual center sits left of the real one.
+     2. The column itself grows in steps past 1600px (--content-w), while
+        body copy stays pinned to its current measure (--prose-w) so lines
+        never get longer than they are today. Only the things that benefit
+        from width - images, code blocks, tables, diagrams - actually
+        stretch.
+
+     --prose-w is 50rem minus .main-content-wrap's 2rem side padding, i.e.
+     exactly the line length the site renders at now. */
+  :root {
+    --nav-w: 16.5rem;      /* theme's sidebar width at >= 66.5rem */
+    --content-w: 50rem;    /* theme's .main cap; stepped up below */
+    --toc-gutter: 0rem;    /* #page-toc is a drawer until 1400px */
+    --prose-w: 46rem;
+    --layout-w: calc(var(--nav-w) + var(--content-w) + var(--toc-gutter));
+    /* Same shape as the theme's own .side-bar/.main formula, just over a
+       layout width that includes the TOC rail. */
+    --main-left: Max(var(--nav-w), calc((100% - var(--layout-w)) / 2 + var(--nav-w)));
+  }
+
+  /* 1401px, not 1400px: the #page-toc rules below switch the rail into a
+     slide-over drawer at exactly max-width 1400px, and a drawer must not
+     reserve a gutter. */
+  @media (min-width: 1401px) {
+    :root { --toc-gutter: 15.25rem; } /* 220px rail + 24px gap */
+  }
+
+  @media (min-width: 1600px) {
+    :root { --content-w: 58rem; }
+  }
+
+  @media (min-width: 1900px) {
+    :root { --content-w: 64rem; }
+  }
+
+  @media (min-width: 2400px) {
+    :root { --content-w: 78rem; }
+  }
+
+  @media (min-width: 50rem) {
+    .main {
+      max-width: var(--content-w);
+    }
+  }
+
+  @media (min-width: 66.5rem) {
+    .side-bar {
+      width: var(--main-left);
+    }
+
+    .side-bar + .main {
+      margin-left: var(--main-left);
+    }
+  }
+
+  /* Running text keeps its measure inside the widened column; everything
+     else (images, highlighted code, tables, mermaid) is left to fill it.
+     Scoped to direct children so nested content inherits the cap from its
+     parent block instead of being capped twice. */
+  .main-content > p,
+  .main-content > ul,
+  .main-content > ol,
+  .main-content > dl,
+  .main-content > blockquote {
+    max-width: var(--prose-w);
+  }
+
+  /* Standalone images and their italic captions are laid out centered (see
+     the p:has() rules further down) and must track the full column width,
+     not the prose measure. */
+  .main-content > p:has(> img:only-child),
+  .main-content > p:has(> a:only-child > img),
+  .main-content > p:has(> em:only-child) {
+    max-width: none;
+  }
+
   .site-header {
     display: flex !important;
     flex-direction: column;
@@ -441,9 +527,14 @@
     color: #ff5f56;
   }
 
+  /* auto-fit, not auto-fill: auto-fill keeps the empty tracks it created to
+     fill out the row and hands them an equal share of the 1fr free space, so
+     three cards in a five-track row sit at their 220px minimum with two
+     invisible columns holding the leftover width. auto-fit collapses the
+     empty tracks to zero, so the cards that exist absorb the whole row. */
   .category-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 16px;
     margin: 32px 0;
   }
@@ -489,12 +580,12 @@
   #page-toc {
     position: fixed;
     top: 100px;
-    /* .main is capped at 50rem and centers itself once the viewport passes
-       66.5rem (see the theme's own .side-bar + .main margin-left formula) -
-       anchoring this to the viewport's right edge instead would leave a
-       growing dead gap between the content column and the TOC on wide
-       screens, so track .main's actual right edge instead. */
-    left: calc(50vw + 33.25rem + 24px);
+    /* Anchoring this to the viewport's right edge would leave a growing
+       dead gap between the content column and the TOC on wide screens, so
+       track .main's actual right edge instead: its left offset plus its
+       own width, both from the layout variables at the top of this file
+       (the gutter those reserve for this rail is 24px + the 220px below). */
+    left: calc(var(--main-left) + var(--content-w) + 24px);
     right: auto;
     width: 220px;
     max-height: calc(100vh - 140px);
@@ -884,6 +975,26 @@
 
   .main-content > footer {
     display: none !important;
+  }
+
+  /* The theme ships print styles for its own chrome but knows nothing about
+     the page TOC added here - all three of these are position: fixed, so
+     they print stamped over the first page of content. The prose cap goes
+     too: a sheet of paper has no wide media to make room for. */
+  @media print {
+    #page-toc,
+    .page-toc-toggle,
+    .page-toc-backdrop {
+      display: none !important;
+    }
+
+    .main-content > p,
+    .main-content > ul,
+    .main-content > ol,
+    .main-content > dl,
+    .main-content > blockquote {
+      max-width: none;
+    }
   }
 </style>
 
@@ -1297,13 +1408,11 @@
   });
 
   document.addEventListener("DOMContentLoaded", function () {
-    if (!window.mermaid) return;
-
     // Kramdown has no built-in mermaid renderer - a ```mermaid fenced code
     // block just comes out as <pre><code class="language-mermaid">raw text
     // (unlike GitHub, which renders these natively). Swap each one for a
-    // <div class="mermaid"> containing the decoded source, then let the
-    // mermaid.js library (loaded above) render it client-side.
+    // <div class="mermaid"> containing the decoded source, then render it
+    // client-side with mermaid.js.
     var blocks = document.querySelectorAll("code.language-mermaid");
     if (!blocks.length) return;
 
@@ -1315,7 +1424,23 @@
       pre.replaceWith(div);
     });
 
-    mermaid.initialize({ startOnLoad: false, theme: "dark" });
-    mermaid.run({ querySelector: ".mermaid" });
+    // mermaid.min.js is a 3.3MB bundle and only two pages on this site draw
+    // a diagram, so it is fetched here - after the check above proves the
+    // page actually has one - instead of from a <script> tag in the head,
+    // where it blocked parsing on every writeup for nothing.
+    //
+    // Pinned to an exact version with a subresource-integrity hash rather
+    // than a floating "mermaid@10": a floating major tag means whatever the
+    // CDN serves next executes on this domain, and the hash makes the
+    // browser refuse anything but the reviewed bytes.
+    var script = document.createElement("script");
+    script.src = "https://cdn.jsdelivr.net/npm/mermaid@10.9.3/dist/mermaid.min.js";
+    script.integrity = "sha384-R63zfMfSwJF4xCR11wXii+QUsbiBIdiDzDbtxia72oGWfkT7WHJfmD/I/eeHPJyT";
+    script.crossOrigin = "anonymous";
+    script.onload = function () {
+      window.mermaid.initialize({ startOnLoad: false, theme: "dark" });
+      window.mermaid.run({ querySelector: ".mermaid" });
+    };
+    document.head.appendChild(script);
   });
 </script>

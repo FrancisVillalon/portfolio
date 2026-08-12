@@ -20,7 +20,7 @@ An after-hours alert from the Endpoint Detection and Response (EDR) system flags
 
 Let's have a look at the `pslist` and see if anything immediately stands out.
 
-![](images/image-673.webp)
+![](images/image-673.webp){: width="1917" height="1138" decoding="async"}
 
 *Pslist output showing two instances of lsass.exe*
 
@@ -31,7 +31,7 @@ The actual process name is `lssass.exe`.
 
 Let's also check how this was invoked using `cmdline`.
 
-![](images/image-674.webp)
+![](images/image-674.webp){: width="1925" height="98" loading="lazy" decoding="async"}
 
 *Cmdline output showing the suspicious process running from a Temp directory*
 
@@ -39,7 +39,7 @@ We can see from the output that the this process resides in a directory not typi
 
 If we also grep it's PID `2748` we will find that it spawns a `rundll32.exe`. This is characteristic of malware using living off the land techniques to execute malicious DLLs at runtime.
 
-![](images/image-675.webp)
+![](images/image-675.webp){: width="1401" height="78" loading="lazy" decoding="async"}
 
 *grep of PID 2748 revealing the spawned rundll32.exe child process*
 
@@ -55,7 +55,7 @@ If we also grep it's PID `2748` we will find that it spawns a `rundll32.exe`. Th
 We have already identified where the executable resides through the output of `cmdline`.
 Another approach to this question is through the use of `filescan` since we already know the name of the malicious executable.
 
-![](images/image-676.webp)
+![](images/image-676.webp){: width="1902" height="106" loading="lazy" decoding="async"}
 
 *filescan output showing lssass.exe in the Temp directory and also in \Windows\System32\Tasks*
 
@@ -72,7 +72,7 @@ Which outputs another interesting finding as well, which is that `lssass.exe` al
 
 Having identified the name of the malicious executable, we can check if it had established any connections to external servers through the use of `grep` and `netscan`.
 
-![](images/image-677.webp)
+![](images/image-677.webp){: width="1880" height="115" loading="lazy" decoding="async"}
 
 *netscan output showing lssass.exe connected to 41.75.84.12 over HTTP*
 
@@ -97,7 +97,7 @@ This is because when a program makes a GET request for a file, the response data
 Then perform a `strings` on the dump to extract readable strings.
 We can then use `grep` to search for `GET` requests.
 
-![](images/image-678.webp)
+![](images/image-678.webp){: width="1075" height="98" loading="lazy" decoding="async"}
 
 *grep output revealing two GET requests for cred64.dll and clip64.dll*
 
@@ -119,7 +119,7 @@ Therefore, the malware tried to fetch 2 additional DLLs.
 We already know that `lssass.exe` uses `rundll32.exe`.
 We can check what arguments `rundll32.exe` was invoked with to determine what was executed.
 
-![](images/image-679.webp)
+![](images/image-679.webp){: width="1387" height="69" loading="lazy" decoding="async"}
 
 *cmdline showing the argument passed to rundll32.exe pointing to clip64.dll*
 
@@ -149,7 +149,7 @@ Which means that there is a scheduled task for the executable likely being used 
 
 # Completion
 
-![](images/image-672.webp)
+![](images/image-672.webp){: width="1490" height="859" loading="lazy" decoding="async"}
 
 I successfully completed Amadey - APT-C-36 Blue Team Lab at @CyberDefenders!
 https://cyberdefenders.org/blueteam-ctf-challenges/achievements/francisvil3213/amadey-apt-c-36/

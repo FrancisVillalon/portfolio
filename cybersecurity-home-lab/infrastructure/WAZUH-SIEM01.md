@@ -98,9 +98,9 @@ ip a
 resolvectl status
 ```
 
-![](../_attachments/WAZUH-SIEM01-netplan-disabledhcp.webp)
+![](../_attachments/WAZUH-SIEM01-netplan-disabledhcp.webp){: width="1022" height="395" decoding="async"}
 
-![](../_attachments/WAZUH-SIEM01-verify-netplan-is-working.webp)
+![](../_attachments/WAZUH-SIEM01-verify-netplan-is-working.webp){: width="802" height="604" loading="lazy" decoding="async"}
 
 **Configuration Summary:**
 
@@ -123,9 +123,9 @@ resolvectl status
 | **Name** | `wazuh`         |
 | **IP**   | `192.168.20.20` |
 
-![](../_attachments/WAZUH-SIEM01-A.webp)
-![](../_attachments/WAZUH-SIEM01-forward.webp)
-![](../_attachments/WAZUH-SIEM01-reverse.webp)
+![](../_attachments/WAZUH-SIEM01-A.webp){: width="1034" height="682" loading="lazy" decoding="async"}
+![](../_attachments/WAZUH-SIEM01-forward.webp){: width="1086" height="341" loading="lazy" decoding="async"}
+![](../_attachments/WAZUH-SIEM01-reverse.webp){: width="1091" height="279" loading="lazy" decoding="async"}
 
 ### Verifying the PTR Record
 
@@ -134,7 +134,7 @@ nslookup 192.168.20.20
 # Expected: wazuh.lab.internal
 ```
 
-![](../_attachments/WAZUH-SIEM01-verify-ptr.webp)
+![](../_attachments/WAZUH-SIEM01-verify-ptr.webp){: width="1195" height="743" loading="lazy" decoding="async"}
 
 ---
 
@@ -150,7 +150,7 @@ ssh wazuh-siem01@192.168.20.20
 ssh wazuh-siem01@wazuh.lab.internal
 ```
 
-![](../_attachments/WAZUH-SIEM01-ssh-from-kali-1.webp)
+![](../_attachments/WAZUH-SIEM01-ssh-from-kali-1.webp){: width="818" height="449" loading="lazy" decoding="async"}
 
 Follow the steps described here: [Quickstart · Wazuh documentation](https://documentation.wazuh.com/current/quickstart.html)
 
@@ -162,9 +162,9 @@ Once complete, access the dashboard using the credentials below:
 | **Password** | `6kN+Inwz2HU9GnTY*Fmt9DxshWLKTGbq`     |
 | **URL**      | `https://wazuh.lab.internal/app/login` |
 
-![](../_attachments/WAZUH-SIEM01-installation-finished.webp)
-![](../_attachments/WAZUH-SIEM01-login-screen.webp)
-![](../_attachments/WAZUH-SIEM01-dashboard.webp)
+![](../_attachments/WAZUH-SIEM01-installation-finished.webp){: width="1292" height="856" loading="lazy" decoding="async"}
+![](../_attachments/WAZUH-SIEM01-login-screen.webp){: width="1811" height="865" loading="lazy" decoding="async"}
+![](../_attachments/WAZUH-SIEM01-dashboard.webp){: width="1804" height="867" loading="lazy" decoding="async"}
 
 Additional, we are recommended to disable updates to wazuh that can break deployment.
 
@@ -173,13 +173,13 @@ sed -i "s/^deb /#deb /" /etc/apt/sources.list.d/wazuh.list
 apt update
 ```
 
-![](../_attachments/WAZUH-SIEM01-disable-update.webp)
+![](../_attachments/WAZUH-SIEM01-disable-update.webp){: width="840" height="277" loading="lazy" decoding="async"}
 
 ## Deploying Agents
 
 Agents are deployed through the web interface at `https://wazuh.lab.internal/`. The UI walks through the process of deploying an agent on an endpoint by generating a custom install command that can be run directly on the target machine.
 
-![](../_attachments/WAZUH-SIEM01-new-agent-1.webp)
+![](../_attachments/WAZUH-SIEM01-new-agent-1.webp){: width="731" height="479" loading="lazy" decoding="async"}
 
 ---
 
@@ -215,7 +215,7 @@ We will create the following groups and assign the following memberships in this
 
 Groups are created by navigating to **Agent Management → Groups**.
 
-![](../_attachments/WAZUH-SIEM01-created-groups.webp)
+![](../_attachments/WAZUH-SIEM01-created-groups.webp){: width="1844" height="474" loading="lazy" decoding="async"}
 
 ---
 
@@ -223,11 +223,11 @@ Groups are created by navigating to **Agent Management → Groups**.
 
 Navigate to the `agent.conf` for the group via **Agent Management → Groups → windows-baseline → Files → agent.conf**.
 
-![](../_attachments/WAZUH-SIEM01-windows-baseline-1.webp)
+![](../_attachments/WAZUH-SIEM01-windows-baseline-1.webp){: width="1829" height="450" loading="lazy" decoding="async"}
 
 Add the following block:
 
-![](../_attachments/WAZUH-SIEM01-windows-baseline-2.webp)
+![](../_attachments/WAZUH-SIEM01-windows-baseline-2.webp){: width="636" height="229" loading="lazy" decoding="async"}
 
 #### Verifying Ingestion
 
@@ -239,7 +239,7 @@ data.win.system.channel: "Microsoft-Windows-Sysmon/Operational"
 
 If Sysmon events appear as below, the agent is correctly ingesting Sysmon logs.
 
-![](../_attachments/WAZUH-SIEM01-DC01-example-sysmon-logs.webp)
+![](../_attachments/WAZUH-SIEM01-DC01-example-sysmon-logs.webp){: width="1856" height="876" loading="lazy" decoding="async"}
 
 ---
 
@@ -249,18 +249,18 @@ The following steps apply to any Windows machine in the lab. DC01 is used as the
 
 Generate the install command from the web interface, selecting Windows as the OS:
 
-![](../_attachments/WAZUH-SIEM01-DC01-agent.webp)
+![](../_attachments/WAZUH-SIEM01-DC01-agent.webp){: width="1601" height="900" loading="lazy" decoding="async"}
 
 Copy the generated PowerShell command and paste it into an **elevated PowerShell terminal** on the target machine.
 
 > [!NOTE]
 > This requires a privileged account to run.
 
-![](../_attachments/WAZUH-SIEM01-DC01-agent-started-installed.webp)
+![](../_attachments/WAZUH-SIEM01-DC01-agent-started-installed.webp){: width="1248" height="161" loading="lazy" decoding="async"}
 
 Once complete, the agent will appear in the web interface as active.
 
-![](../_attachments/WAZUH-SIEM01-DC01-agent-web.webp)
+![](../_attachments/WAZUH-SIEM01-DC01-agent-web.webp){: width="1808" height="859" loading="lazy" decoding="async"}
 
 ---
 
@@ -270,9 +270,9 @@ Navigate to **Agent Management → Groups → \<group-name\> → Manage Agents**
 
 Using DC01 as an example — add it to both `domain-controllers` and `windows-baseline`:
 
-![](../_attachments/WAZUH-SIEM01-DC01-into-domain-controllers.webp)
+![](../_attachments/WAZUH-SIEM01-DC01-into-domain-controllers.webp){: width="1822" height="489" loading="lazy" decoding="async"}
 
-![](../_attachments/WAZUH-SIEM01-DC01-group-membership.webp)
+![](../_attachments/WAZUH-SIEM01-DC01-group-membership.webp){: width="1821" height="219" loading="lazy" decoding="async"}
 
 
 
@@ -353,7 +353,7 @@ lvextend -l +100%FREE /dev/mapper/ubuntu--vg-ubuntu--lv
 resize2fs /dev/mapper/ubuntu--vg-ubuntu--lv
 ```
 
-![](../_attachments/WAZUH-SIEM01-df-h.webp)
+![](../_attachments/WAZUH-SIEM01-df-h.webp){: width="577" height="211" loading="lazy" decoding="async"}
 
 ### Service Management
 Wazuh services are managed by systemd and should auto-start on boot by default after quickstart installation. If for some reason the services do not start we can do the following

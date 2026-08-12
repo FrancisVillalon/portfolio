@@ -31,7 +31,7 @@ PFSENSE-FW01 is the primary security gateway for the lab. It sits between DMZ_NE
 | **NIC 1**   | `DMZ_NET` (Internal Network) |
 | **NIC 2**   | `LAN_NET` (Internal Network) |
 
-![VM Hardware](../_attachments/PFSENSE-FW01-vm-hardware-1processor.webp)
+![VM Hardware](../_attachments/PFSENSE-FW01-vm-hardware-1processor.webp){: width="520" height="497" decoding="async"}
 
 ---
 
@@ -43,7 +43,7 @@ The installation wizard prompts for WAN interface selection. Match the MAC addre
 in the wizard against the NIC intended for the WAN-facing segment. In this lab, `em0`
 corresponds to the DMZ-facing NIC and is selected as WAN.
 
-![WAN Interface Selection](../_attachments/PFSENSE-FW01-em0-choose-interface.webp)
+![WAN Interface Selection](../_attachments/PFSENSE-FW01-em0-choose-interface.webp){: width="715" height="405" loading="lazy" decoding="async"}
 
 ### WAN Network Mode Configuration
 
@@ -59,14 +59,14 @@ addressing is required.
 | **Default Gateway** | `192.168.10.3`    |
 | **DNS Server**      | `192.168.10.3`    |
 
-![WAN Configuration](../_attachments/PFSENSE-FW01-em0-WAN-Installation-config.webp)
+![WAN Configuration](../_attachments/PFSENSE-FW01-em0-WAN-Installation-config.webp){: width="710" height="404" loading="lazy" decoding="async"}
 
 ### LAN Interface Assignment
 
 The wizard prompts for LAN interface selection. Since PFSENSE-FW01 has only two NICs,
 `em1` is the only remaining option and is automatically selected as LAN.
 
-![LAN Interface Selection](../_attachments/PFSENSE-FW01-em1-assign-lan.webp)
+![LAN Interface Selection](../_attachments/PFSENSE-FW01-em1-assign-lan.webp){: width="716" height="402" loading="lazy" decoding="async"}
 
 ### LAN Network Mode Configuration
 
@@ -79,7 +79,7 @@ The wizard prompts for LAN interface selection. Since PFSENSE-FW01 has only two 
 | **DHCPD Range Start** | `192.168.20.100`  |
 | **DHCPD Range End**   | `192.168.20.199`  |
 
-![LAN Configuration](../_attachments/PFSENSE-FW01-em1-installation-config.webp)
+![LAN Configuration](../_attachments/PFSENSE-FW01-em1-installation-config.webp){: width="726" height="405" loading="lazy" decoding="async"}
 
 > [!NOTE]
 > The DHCP range begins at `192.168.20.100` to reserve `192.168.20.1–192.168.20.99`
@@ -116,7 +116,7 @@ The wizard opens with a welcome screen followed by a Netgate support registratio
 | **Primary DNS Server**   | `192.168.10.3`    |
 | **Secondary DNS Server** | —                 |
 
-![General Information](../_attachments/PFSENSE-FW01-setup-webgui-nodomain.webp)
+![General Information](../_attachments/PFSENSE-FW01-setup-webgui-nodomain.webp){: width="1289" height="837" loading="lazy" decoding="async"}
 
 > [!NOTE]
 > The domain is left as a placeholder and will be updated to `pfsense.lab.internal` once DC01 is
@@ -132,7 +132,7 @@ The wizard opens with a welcome screen followed by a Netgate support registratio
 The NTP hostname is left as default. The timezone is set to **Asia/Singapore**. DC01 will
 be configured as the authoritative time source in a later phase.
 
-![NTP Configuration](../_attachments/PFSENSE-FW01-setup-ntp-nocustom-ntp.webp)
+![NTP Configuration](../_attachments/PFSENSE-FW01-setup-ntp-nocustom-ntp.webp){: width="1276" height="795" loading="lazy" decoding="async"}
 
 ---
 
@@ -141,7 +141,7 @@ be configured as the authoritative time source in a later phase.
 The WAN interface settings are pre-populated from the installation wizard. Values are
 reviewed and confirmed with no changes required.
 
-![WAN Interface Review](../_attachments/PFSENSE-FW01-configure-wan-interface-web.webp)
+![WAN Interface Review](../_attachments/PFSENSE-FW01-configure-wan-interface-web.webp){: width="1270" height="832" loading="lazy" decoding="async"}
 
 ---
 
@@ -178,7 +178,7 @@ The DNS Resolver causes pfSense to act as a full recursive DNS server — it res
 2. Go to **Services → DNS Resolver**
 3. Uncheck **Enable DNS Resolver** → **Save**
 
-![Disable DNS Resolver](../_attachments/PFSENSE-FW01-disable-dns-resolver.webp)
+![Disable DNS Resolver](../_attachments/PFSENSE-FW01-disable-dns-resolver.webp){: width="1091" height="336" loading="lazy" decoding="async"}
 
 ---
 
@@ -191,8 +191,8 @@ With the DNS Resolver disabled, configure the DHCP server to hand out DC01's IP 
 3. Edit the **Domain Name** under Other DHCP options to be `lab.internal`
 4. **Save** and **Apply Changes**
 
-![DHCP DNS Set to DC01](../_attachments/PFSENSE-FW01-dhcp-server-set-dns-dc01.webp)
-![DHCP Domain Name](../_attachments/PFSENSE-FW01-change-dhcp-domain-name.webp)
+![DHCP DNS Set to DC01](../_attachments/PFSENSE-FW01-dhcp-server-set-dns-dc01.webp){: width="1348" height="770" loading="lazy" decoding="async"}
+![DHCP Domain Name](../_attachments/PFSENSE-FW01-change-dhcp-domain-name.webp){: width="1058" height="184" loading="lazy" decoding="async"}
 
 ---
 
@@ -205,7 +205,7 @@ The DNS Forwarder replaces the DNS Resolver as a lightweight pass-through servic
 3. Under **Interfaces**, select **LAN** only — there is no reason to listen on the WAN interface
 4. **Save**
 
-![DNS Forwarder Configuration](../_attachments/PFSENSE-FW01-dhcp-forwarder.webp)
+![DNS Forwarder Configuration](../_attachments/PFSENSE-FW01-dhcp-forwarder.webp){: width="1346" height="911" loading="lazy" decoding="async"}
 
 ---
 
@@ -218,7 +218,7 @@ Before adding PFSENSE-FW01 as a DNS forwarder, its domain name should be updated
 3. Change **Domain** from `mylab.home.arpa` to `pfsense.lab.internal`
 4. **Save**
 
-![Domain Name Updated](../_attachments/PFSENSE-FW01-change-domain-name.webp)
+![Domain Name Updated](../_attachments/PFSENSE-FW01-change-domain-name.webp){: width="1100" height="374" loading="lazy" decoding="async"}
 
 ---
 
@@ -246,7 +246,7 @@ Wazuh must be configured to accept incoming syslog on a network port. SSH into W
 2. Navigate to `/var/ossec/etc`
 3. Edit `ossec.conf` and add the following `<remote>` block:
 
-![](../_attachments/PFSENSE-FW01-WAZUH-1.webp)
+![](../_attachments/PFSENSE-FW01-WAZUH-1.webp){: width="549" height="188" loading="lazy" decoding="async"}
 
 4. Save and restart the Wazuh manager:
 
@@ -258,7 +258,7 @@ This configures Wazuh to accept syslog from PFSENSE-FW01.
 
 Additionally, enable `<logall>` and `<logall_json>` in `ossec.conf`. This writes all received events to `archives.log` regardless of whether they match a rule — useful for verifying that logs are arriving at Wazuh at all.
 
-![](../_attachments/PFSENSE-FW01-WAZUH-2-1.webp)
+![](../_attachments/PFSENSE-FW01-WAZUH-2-1.webp){: width="856" height="425" loading="lazy" decoding="async"}
 
 ---
 
@@ -266,7 +266,7 @@ Additionally, enable `<logall>` and `<logall_json>` in `ossec.conf`. This writes
 
 Install the following packages on PFSENSE-FW01 via **System → Package Manager → Available Packages**:
 
-![](../_attachments/PFSENSE-FW01-SYSLOG-1.webp)
+![](../_attachments/PFSENSE-FW01-SYSLOG-1.webp){: width="951" height="410" loading="lazy" decoding="async"}
 
 - **Watchdog** — monitors services and automatically restarts them if they go down. We will add `syslogd` and `syslog-ng` to its watch list.
 - **syslog-ng** — an enhanced syslog daemon that replaces the forwarding role of the built-in syslogd. It supports TCP transport, hostname rewriting, and disk buffering — all of which are critical for reliable log forwarding to WAZUH-SIEM01.
@@ -277,7 +277,7 @@ Install the following packages on PFSENSE-FW01 via **System → Package Manager 
 
 Navigate to **Services → Service Watchdog** and add two services: `syslogd` and `syslog-ng`. Watchdog checks approximately every minute and restarts any service that is no longer running.
 
-![](../_attachments/PFSENSE-FW01-SYSLOG-4.webp)
+![](../_attachments/PFSENSE-FW01-SYSLOG-4.webp){: width="947" height="353" loading="lazy" decoding="async"}
 
 ---
 
@@ -288,7 +288,7 @@ Navigate to **Status → System Logs → Settings** and set the following:
 - **Log Message Format:** BSD (RFC 3164, default)
 - Check everything under **Logging Preferences**
 
-![](../_attachments/PFSENSE-FW01-SYSLOG-2.webp)
+![](../_attachments/PFSENSE-FW01-SYSLOG-2.webp){: width="925" height="924" loading="lazy" decoding="async"}
 
 Then under **Remote Logging Options**:
 
@@ -299,7 +299,7 @@ Then under **Remote Logging Options**:
 > [!NOTE]
 > There is an option to check everything under Remote Syslog Contents. However, this behaves erratically. If checking everything does not forward all expected log types, manually check each category individually.
 
-![](../_attachments/PFSENSE-FW01-SYSLOG-3.webp)
+![](../_attachments/PFSENSE-FW01-SYSLOG-3.webp){: width="923" height="626" loading="lazy" decoding="async"}
 
 ---
 
@@ -332,24 +332,24 @@ Navigate to **Services → syslog-ng → General** and set the following:
 - **Default port:** `5140` — must match the destination port set in syslogd's remote logging config
 - **Include SCL:** Checked — SCL (System Configuration Library) is a collection of pre-built syslog-ng config modules that reduces boilerplate, useful when adding additional destinations such as an ELK stack later
 
-![](../_attachments/PFSENSE-FW01-SYSLOG-5.webp)
+![](../_attachments/PFSENSE-FW01-SYSLOG-5.webp){: width="909" height="859" loading="lazy" decoding="async"}
 
 Then navigate to **Advanced** and create the following objects:
 
 **Rewrite object — `REWRITE_HOSTNAME`**
 Sets the hostname field to `pfsense.lab.internal` on all forwarded logs. pfSense's syslogd omits the hostname from outgoing syslog messages, so this rewrite ensures Wazuh correctly identifies the log source.
 
-![](../_attachments/PFSENSE-FW01-SYSLOG-REWRITEOBJECT.webp)
+![](../_attachments/PFSENSE-FW01-SYSLOG-REWRITEOBJECT.webp){: width="737" height="367" loading="lazy" decoding="async"}
 
 **Destination object — `WAZUH-SIEM01`**
 Defines the forwarding target. Set `transport` to `tcp` and include `time_reopen(1)` so the connection is retried every second if Wazuh goes down. `disk-buffer` is enabled so logs are held in a buffer and replayed to Wazuh once it comes back up rather than being dropped. On pfSense, this buffer is written to the RAM-backed filesystem, so it survives syslog-ng crashes but not a full reboot.
 
-![](../_attachments/PFSENSE-FW01-SYSLOG-DESTINATION.webp)
+![](../_attachments/PFSENSE-FW01-SYSLOG-DESTINATION.webp){: width="934" height="588" loading="lazy" decoding="async"}
 
 **Log object — `LOG_WAZUH_FORWARD`**
 Ties everything together. This defines the pipeline: default source → `REWRITE_HOSTNAME` → `WAZUH-SIEM01`. All logs received from syslogd have their hostname rewritten and are forwarded to Wazuh over TCP.
 
-![](../_attachments/PFSENSE-FW01-SYSLOG-LOG.webp)
+![](../_attachments/PFSENSE-FW01-SYSLOG-LOG.webp){: width="982" height="372" loading="lazy" decoding="async"}
 
 ---
 
@@ -363,7 +363,7 @@ tail -f /var/ossec/logs/archives/archives.log | grep pfsense
 
 pfSense logs should appear as shown below.
 
-![](../_attachments/PFSENSE-FW01-WAZUH-3.webp)
+![](../_attachments/PFSENSE-FW01-WAZUH-3.webp){: width="1935" height="1048" loading="lazy" decoding="async"}
 
 If no logs appear, generate traffic by running an Nmap scan from a machine on `LAN_NET` targeting PFSENSE-FW01. ATTACKER01 is used here for demonstration:
 
@@ -373,7 +373,7 @@ nmap -sS 192.168.20.1
 
 This produces a burst of traffic from the scanning machine to PFSENSE-FW01, which should trigger firewall rule hits and appear as `filterlog` entries in Wazuh.
 
-![](../_attachments/PFSENSE-FW01-WAZUH-5-nmap.webp)
+![](../_attachments/PFSENSE-FW01-WAZUH-5-nmap.webp){: width="1955" height="1060" loading="lazy" decoding="async"}
 
 ---
 
@@ -388,7 +388,7 @@ Wazuh ships with a built-in decoder for pfSense `filterlog` entries — no custo
 echo "Mar 21 15:12:29 pfsense.lab.internal filterlog[70307]: 82,,,1000002661,em0,match,pass,out,4,0xb8,,64,21719,0,none,17,udp,76,192.168.10.4,172.237.88.124,123,123,56" | /var/ossec/bin/wazuh-logtest
 ```
 
-![](../_attachments/PFSENSE-FW01-decoding.webp)
+![](../_attachments/PFSENSE-FW01-decoding.webp){: width="1947" height="614" loading="lazy" decoding="async"}
 
 The key phases to check in the output:
 

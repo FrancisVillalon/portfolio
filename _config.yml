@@ -3,7 +3,10 @@ description: CTF writeups, self-study labs, and home lab documentation covering 
 url: "https://fdv.sh"
 baseurl: ""
 
-remote_theme: just-the-docs/just-the-docs
+# Pinned to a release tag on purpose. Without a ref, jekyll-remote-theme
+# downloads the theme repo's main-branch HEAD on every build, so each push
+# would ship whatever unreleased JS/CSS happened to land upstream that day.
+remote_theme: just-the-docs/just-the-docs@v0.12.0
 
 plugins:
   - jekyll-remote-theme

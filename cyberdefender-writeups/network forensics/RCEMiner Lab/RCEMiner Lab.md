@@ -23,7 +23,7 @@ Analyze the provided PCAP file using the network analysis tools available to you
 To get us started we can check `Statistics > Conversations > IPv4`.
 The intuition is that we want to check if there are IP addresses which an anomalous amount of traffic flowing between them.
 
-![](images/image-648.webp)
+![](images/image-648.webp){: width="1565" height="435" decoding="async"}
 
 *Output of conversation statistics sorted by packets descending*
 
@@ -35,14 +35,14 @@ We can see a few interesting IPs
 Furthermore, in the conversation with the most traffic capture, we will see that `1.80.23.4` sends more packets to `36.96.48.3` than it is receiving by more than two fold.
 Let's try checking the HTTP traffic of `36.96.48.3` see if we discover anything interesting.
 
-![](images/image-649.webp)
+![](images/image-649.webp){: width="1564" height="781" loading="lazy" decoding="async"}
 
 *HTTP traffic of `36.96.48.3`*
 
 What immediately stands out to me is frame number `58` as it looks like a malicious POST request made to `36.96.48.3`.
 If we follow the HTTP stream we will find the following,
 
-![](images/image-650.webp)
+![](images/image-650.webp){: width="1051" height="978" loading="lazy" decoding="async"}
 
 *HTTP stream of malicious POST*
 
@@ -85,7 +85,7 @@ We identified in question 1 a malicious POST request being made to `36.96.48.3`.
 The source IP for this request was `58.16.30.23`.
 Let's filter for other POST requests that this IP may have possibly made by using `ip.src == 58.16.30.23 && http.request.method == "POST"`.
 
-![](images/image-651.webp)
+![](images/image-651.webp){: width="1564" height="213" loading="lazy" decoding="async"}
 
 *Output of filter*
 
@@ -93,33 +93,33 @@ If we inspect the POST bodies of frame numbers `216` and `255` we will find the 
 
 In frame number 216, we will see that he is downloading and executing a PowerShell script named `1.ps1` located in `C:\Windows\Temp\`
 
-![](images/image-652.webp)
+![](images/image-652.webp){: width="1256" height="973" loading="lazy" decoding="async"}
 
 *Packet 216*
 
 In frame number 255, we will see that he is downloading and executing an executable with name `2.exe` located in `C:\Windows\Temp`
 
-![](images/image-653.webp)
+![](images/image-653.webp){: width="1261" height="966" loading="lazy" decoding="async"}
 
 *Packet 255*
 
 Let's investigate the frames between 216 and 255 to see what was returned to the attacker in this period.
 Let's also filter by HTTP and see what we find.
 
-![](images/image-654.webp)
+![](images/image-654.webp){: width="1562" height="211" loading="lazy" decoding="async"}
 
 *Filter output*
 
 We can see after the exploit, the server makes a GET request for the malicious PowerShell script.
 If we look at frame `224` we can actually extract the script which is the following,
 
-![](images/image-655.webp)
+![](images/image-655.webp){: width="1252" height="1160" loading="lazy" decoding="async"}
 
 *`1.ps`*
 
 The actual payload is base64 encoded so we need to decode that first.
 
-![](images/image-656.webp)
+![](images/image-656.webp){: width="943" height="562" loading="lazy" decoding="async"}
 
 Which shows us that `1.ps` is used to grab information about system specifications like processor, physical memory and logical disks.
 It then outputs this information into `C:\Windows\Temp\1.txt` then sends it to `1.80.23.4:8000` before removing both `1.ps` and `1.txt`.
@@ -127,14 +127,14 @@ So now we know what to look for as the information to answer this question will 
 
 We can see this request being made with frame number `233`.
 
-![](images/image-657.webp)
+![](images/image-657.webp){: width="1559" height="1042" loading="lazy" decoding="async"}
 
 *Frame number `233`*
 
 Where if we look in the body we will see information about the server's CPU etc.
 Which if we copy and use CyberChef to make it more readable we get,
 
-![](images/image-658.webp)
+![](images/image-658.webp){: width="1250" height="933" loading="lazy" decoding="async"}
 
 *`1.txt` contents*
 
@@ -151,7 +151,7 @@ Therefore, the model of the CPU identified is `Intel(R) Core(TM) i7-6700HQ`.
 
 We identified in frame number `255` a command to download and run an executable.
 
-![](images/image-659.webp)
+![](images/image-659.webp){: width="1261" height="966" loading="lazy" decoding="async"}
 
 *Frame number `255`*
 
@@ -184,7 +184,7 @@ Therefore, our answer is `Start-Process C:\Windows\Temp\2.exe -Verb RunAs`
 
 We can look for this traffic by using the filter `ip.src == 36.96.48.3 && http && frame.number > 255`.
 
-![](images/image-660.webp)
+![](images/image-660.webp){: width="1539" height="814" loading="lazy" decoding="async"}
 
 *Output of filter*
 
@@ -207,14 +207,14 @@ Therefore, the answer is `ThinkPHP`
 
 This question is trivially answered by a quick Google search.
 
-![](images/image-661.webp)
+![](images/image-661.webp){: width="1269" height="730" loading="lazy" decoding="async"}
 
 *MITRE ATT&CK Mapping*
 
 Therefore, the answer is `T1071.004`.
 However, let's have a look at how the DNS requests the server was making.
 
-![](images/image-662.webp)
+![](images/image-662.webp){: width="1560" height="742" loading="lazy" decoding="async"}
 
 *DNS requests being made by `36.96.48.3`*
 
@@ -236,7 +236,7 @@ If we inspect each of the requests and analyze the payload we can find the answe
 
 For instance, if we look at the packet below,
 
-![](images/image-664.webp)
+![](images/image-664.webp){: width="1548" height="828" loading="lazy" decoding="async"}
 
 *Frame `10151`*
 
@@ -256,7 +256,7 @@ This is the full path of the malware being stored in the vulnerable servers.
 
 In `Q6`, we touched on how the compromised web server was making suspicious DNS requests. If we analyze those requests, we will find the following,
 
-![](images/image-665.webp)
+![](images/image-665.webp){: width="1538" height="484" loading="lazy" decoding="async"}
 
 *Suspicious DNS request*
 
@@ -264,20 +264,20 @@ The compromised web server is making a DNS request to resolve the domain `nishab
 This domain looks highly suspicious.
 If we pass this domain to VirusTotal we will see that it is a known domain for malicious activity.
 
-![](images/image-666.webp)
+![](images/image-666.webp){: width="2081" height="827" loading="lazy" decoding="async"}
 
 *`nishabii.xyz` VirusTotal report*
 
 Furthermore, this domain resolves to the IP `218.244.58.70`.
 Let's investigate the traffic between the compromised web server and this IP.
 
-![](images/image-667.webp)
+![](images/image-667.webp){: width="1649" height="650" loading="lazy" decoding="async"}
 
 *Traffic containing IP `218.244.58.70`*
 
 Let's look specifically at the traffic with the push flag set as this is what actually contains the data.
 
-![](images/image-668.webp)
+![](images/image-668.webp){: width="1501" height="674" loading="lazy" decoding="async"}
 
 *Filtering only for packets with push flag set*
 
@@ -297,20 +297,20 @@ Therefore, our answer is `218.244.58.70:9011`.
 In `Q6`, we saw that the compromised web server was making DNS requests to resolve `auto.c3pool.org`.
 Let's check what IP this domain resolves to.
 
-![](images/image-669.webp)
+![](images/image-669.webp){: width="1508" height="572" loading="lazy" decoding="async"}
 
 *DNS Response for `auto.c3pool.org`*
 
 The domain resolves to `43.129.150.155`.
 Let's look at traffic containing this IP address.
 
-![](images/image-670.webp)
+![](images/image-670.webp){: width="1376" height="475" loading="lazy" decoding="async"}
 
 *Filtering for traffic*
 
 The traffic is TCP, let's filter for packets containing the push flag to see the actual data.
 
-![](images/image-671.webp)
+![](images/image-671.webp){: width="1505" height="628" loading="lazy" decoding="async"}
 
 *TCP traffic with push flag set*
 
@@ -362,7 +362,7 @@ Therefore, our answer is `XMRig/5.5.0`.
 
 # Completion
 
-![](images/image-663.webp)
+![](images/image-663.webp){: width="1485" height="754" loading="lazy" decoding="async"}
 
 I successfully completed RCEMiner Blue Team Lab at @CyberDefenders!
 https://cyberdefenders.org/blueteam-ctf-challenges/achievements/francisvil3213/rceminer/

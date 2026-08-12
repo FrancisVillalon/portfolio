@@ -22,7 +22,7 @@ More often than not, this yields some fast and quick wins.
 
 `~/Desktop/Start\ here/Tools/volatility3-develop/vol.py -f ./memory.dmp windows.cmdline
 
-![](images/image-643.webp)
+![](images/image-643.webp){: width="1508" height="248" decoding="async"}
 
 *Tail end of the output of the command*
 
@@ -35,14 +35,14 @@ These executables are suspect and we should investigate them.
 There is a file named `windows.psscan_out.txt` in the `Artifacts` folder let's try looking through that first.
 Let's run a grep on `powershell` to see which process spawned it.
 
-![](images/image-644.webp)
+![](images/image-644.webp){: width="1134" height="63" loading="lazy" decoding="async"}
 
 *output of grep command*
 
 Looks like a process with PID `4596` spawned it or invoked it.
 Let's grep for `4596` and see what we find.
 
-![](images/image-645.webp)
+![](images/image-645.webp){: width="1383" height="192" loading="lazy" decoding="async"}
 
 *output of grep `4596`*
 
@@ -76,7 +76,7 @@ We can see that `InvoiceCheckList.exe` also spawned `RegSvcs.exe`.
 
 We already identified this on our `cmdline` output and the answer is `Add-MpPreference`.
 
-![](images/image-646.webp)
+![](images/image-646.webp){: width="1518" height="89" loading="lazy" decoding="async"}
 
 *cmdline output*
 
@@ -115,7 +115,7 @@ Therefore, we can reasonably conclude that the user account linked to these proc
 
 # Completion
 
-![](images/a84d9e689fd605757cc1582b674e3e3ed64c3f3b61283622491ae297db8bd492.webp)
+![](images/a84d9e689fd605757cc1582b674e3e3ed64c3f3b61283622491ae297db8bd492.webp){: width="1494" height="717" loading="lazy" decoding="async"}
 
 
 I successfully completed Volatility Traces Blue Team Lab at @CyberDefenders!

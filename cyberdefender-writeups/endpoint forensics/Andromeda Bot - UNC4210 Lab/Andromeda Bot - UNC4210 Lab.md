@@ -18,7 +18,7 @@ Let's first perform a memory triage just to get our bearings.
 ### Windows Info
 Let's first check the basic info of the memory dump.
 
-![](images/image-694.webp)
+![](images/image-694.webp){: width="1556" height="563" decoding="async"}
 
 *`windows.info.Info` output*
 
@@ -27,7 +27,7 @@ Also note that this is a `.dmp` file meaning it's a Windows crash dump.
 ### Pslist
 Let's now output the `pslist` into a file and see if we can find anything interesting.
 
-![](images/image-700.webp)
+![](images/image-700.webp){: width="1573" height="776" loading="lazy" decoding="async"}
 
 *Output `pslist` into `windows.pslist.out`*
 
@@ -36,7 +36,7 @@ Let's search for the following using `sls`
 - `powershell.exe`
 The intuition is that I am trying to find any suspicious parent child relationship with these processes.
 
-![](images/image-701.webp)
+![](images/image-701.webp){: width="1773" height="298" loading="lazy" decoding="async"}
 
 *Searching for PowerShell and cmd*
 
@@ -45,7 +45,7 @@ We can also see that PowerShell was spawned by the cmd processes.
 If we search for the parent of the cmd process we will find that the process is `explorer.exe`.
 As seen below.
 
-![](images/image-702.webp)
+![](images/image-702.webp){: width="1695" height="480" loading="lazy" decoding="async"}
 
 *Finding pid `5028`*
 
@@ -54,13 +54,13 @@ As seen below.
 Let's output the `cmdline` into a file and see if we can find clues on how PowerShell or cmd was invoked and with arguments.
 We can also check this output for other interesting artifacts like odd files executing in temp directories or other suspicious locations.
 
-![](images/image-703.webp)
+![](images/image-703.webp){: width="2034" height="213" loading="lazy" decoding="async"}
 
 *Creating `windows.cmdline.out`*
 
 If we `sls` for `explorer.exe`, `cmd.exe` and `powershell.exe` we will see the following,
 
-![](images/image-704.webp)
+![](images/image-704.webp){: width="1163" height="355" loading="lazy" decoding="async"}
 
 *Output of `sls` for processes*
 
@@ -68,7 +68,7 @@ We cannot find anything useful from the `cmdline` but now we know that both `cmd
 We can however find a username from the dump by `sls 'appdata' .\windows.cmdline.out`.
 Which gives us `Tomy` as well as some really long output from `chrome.exe` as seen below,
 
-![](images/image-705.webp)
+![](images/image-705.webp){: width="2183" height="940" loading="lazy" decoding="async"}
 
 *`sls appdata` output*
 
@@ -77,7 +77,7 @@ We are not getting much back from `pslist` and `cmdline` but perhaps we can find
 Let's also look at `netscan` to see if anything of interest was captured.
 First we run the following command.
 
-![](images/image-706.webp)
+![](images/image-706.webp){: width="2059" height="63" loading="lazy" decoding="async"}
 
 *Creating `windows.netscan.out`*
 
@@ -86,7 +86,7 @@ Then we just `sls` the following terms
 - `LISTENING` -> Processes waiting for connections
 - `CLOSE_WAIT` -> Recently terminated connections
 
-![](images/image-707.webp)
+![](images/image-707.webp){: width="1583" height="1016" loading="lazy" decoding="async"}
 
 *Output of `sls`*
 
@@ -113,7 +113,7 @@ That opens up a useful lead. Given that the scenario points to removable devices
 We first have to run filescan.
 We will output this to `windows.filescan.out` so we can run some `sls` queries on it.
 
-![](images/image-709.webp)
+![](images/image-709.webp){: width="1542" height="68" loading="lazy" decoding="async"}
 
 *Creating the `windows.filescan.out` file*
 
@@ -123,7 +123,7 @@ Setting the encoding to `utf-8` allows us to write the output to a file and `sls
 
 Now all we have to do is search for `evtx` which is the file extension for Windows event logs.
 
-![](images/image-710.webp)
+![](images/image-710.webp){: width="1251" height="699" loading="lazy" decoding="async"}
 
 *`evtx` logs found in `windows.filescan.out`*
 
@@ -144,16 +144,16 @@ Let's check if any of these are present by using
 sls ".evtx" .\windows.filescan.out | sls 'System\.evtx|Microsoft-Windows-DriverFrameworks.*\.evtx|Partition\%4Diagnostic\.evtx|\\Security\.evtx|Microsoft-Windows-Ntfs|Microsoft-Windows-Storage-ClassPnP' 
 ```
 
-![](images/image-711.webp)
+![](images/image-711.webp){: width="1555" height="255" loading="lazy" decoding="async"}
 
 *Checking what logs are present*
 
 We can see that the majority of the logs are present except for `Microsoft-Windows-DriverFrameworks-UserMode%4Operational.evtx`.
 Let's carve these files out.
 
-![](images/image-712.webp)
+![](images/image-712.webp){: width="1642" height="832" loading="lazy" decoding="async"}
 
-![](images/image-717.webp)
+![](images/image-717.webp){: width="1912" height="184" loading="lazy" decoding="async"}
 
 *Carving files out*
 
@@ -163,7 +163,7 @@ An easy way of telling which one we want to look at for this use case is really 
 For instance we can see that the `vacb` file is larger than the `dat` file for `Security.evtx`.
 Therefore, we want to be analyzing the `vacb` files.
 
-![](images/image-713.webp)
+![](images/image-713.webp){: width="1027" height="58" loading="lazy" decoding="async"}
 
 *File size difference*
 
@@ -172,7 +172,7 @@ We can now pass these files to `EvtxECmd.exe` to have them parsed.
 However, we should first rename the `vacb` files to have extension `.evtx` as well as just a much shorter filename.
 So we have something like this.
 
-![](images/image-714.webp)
+![](images/image-714.webp){: width="1040" height="151" loading="lazy" decoding="async"}
 
 *Shorter filenames and correct extensions*
 
@@ -185,20 +185,20 @@ Using the `Microsoft-Windows-Ntfs-Operational.evtx` as an example we use the com
 
 Which then gives us the following output
 
-![](images/image-715.webp)
+![](images/image-715.webp){: width="1637" height="1054" loading="lazy" decoding="async"}
 
 *Output of parsing tool*
 
 as well as the csv file with all the data
 
-![](images/image-716.webp)
+![](images/image-716.webp){: width="1507" height="946" loading="lazy" decoding="async"}
 
 *Exported csv*
 
 We can also just drag and drop the `evtx` files into `ELEX` to open them.
 As shown below,
 
-![](images/image-718.webp)
+![](images/image-718.webp){: width="1016" height="905" loading="lazy" decoding="async"}
 
 *ELEX output*
 
@@ -221,7 +221,7 @@ It is important to note the argument `-forensic 3` is here because this instruct
 The number after forensic just determines the persistence of the SQLite database holding the results.
 As shown below,
 
-![](images/image-740.webp)
+![](images/image-740.webp){: width="1108" height="713" loading="lazy" decoding="async"}
 
 *Wiki page from official MemProcFS GitHub repo ([_CommandLine · ufrisk/MemProcFS Wiki](https://github.com/ufrisk/MemProcFS/wiki/_CommandLine))*
 
@@ -231,13 +231,13 @@ Saving us time and effort.
 
 Running the command will yield us the following,
 
-![](images/image-719.webp)
+![](images/image-719.webp){: width="1618" height="414" loading="lazy" decoding="async"}
 
 *Command output*
 
 And in the file explorer, the mounted drive as seen below,
 
-![](images/image-741.webp)
+![](images/image-741.webp){: width="857" height="589" loading="lazy" decoding="async"}
 
 *Mounted drive*
 
@@ -251,7 +251,7 @@ while ($true) { Get-Content "M:\forensic\progress_percent.txt"; Start-Sleep 3}
 
 Which gives us something like this
 
-![](images/image-720.webp)
+![](images/image-720.webp){: width="933" height="408" loading="lazy" decoding="async"}
 
 *Checking progress*
 
@@ -271,7 +271,7 @@ If we look at the `MemProcFS` GitHub and check under `files/plugins` we will see
 Which if we look at quickly actually gives us the serial number of USB storage devices.
 Below, is the source code for the script.
 
-![](images/image-742.webp)
+![](images/image-742.webp){: width="2081" height="918" loading="lazy" decoding="async"}
 
 *Source for `usb_storage` script ([pyp_reg_root_reg$usb_usb$storage.py · ufrisk/MemProcFS](https://github.com/ufrisk/MemProcFS/blob/master/files/plugins/pyp_reg_root_reg%24usb_usb%24storage.py))*
 
@@ -279,7 +279,7 @@ Let's look into this folder and see what we can find.
 If we navigate into `M:\py\reg\usb` we will find two files which are `usb_devices` and `usb_storage`.
 The one we care about is `usb_storage` and it tells us the serial number of the USB device is `7095411056659025437&0`
 
-![](images/image-743.webp)
+![](images/image-743.webp){: width="866" height="360" loading="lazy" decoding="async"}
 
 *`usb_storage.txt`*
 
@@ -317,13 +317,13 @@ This command invokes `EvtxECmd.exe`, specifies the directory where our logs resi
 &'C:\Users\Administrator\Desktop\Start Here\Tools\ZimmermanTools\net6\EvtxeCmd\EvtxECmd.exe' -d .\logs\ --csv . --csvf results.csv
 ```
 
-![](images/image-744.webp)
+![](images/image-744.webp){: width="1538" height="726" loading="lazy" decoding="async"}
 
 *Snippet of `EvtxECmd.exe` output*
 
 We can then just drag and drop this into Timeline Explorer which gives us the following,
 
-![](images/image-745.webp)
+![](images/image-745.webp){: width="1554" height="1173" loading="lazy" decoding="async"}
 
 *`results.csv` loaded into Timeline Explorer*
 
@@ -332,7 +332,7 @@ We found out in our initial triage that there was a suspicious chain of processe
 This could imply that `powershell.exe` was invoked using `cmd.exe`.
 Let's try searching for `cmd.exe`.
 
-![](images/image-746.webp)
+![](images/image-746.webp){: width="3281" height="238" loading="lazy" decoding="async"}
 
 *Timeline Explorer output*
 
@@ -368,14 +368,14 @@ Furthermore, the question specifically states `threat intelligence reports` so l
 
 First we just search `Trusted Installer` which gets us the following logs,
 
-![](images/image-747.webp)
+![](images/image-747.webp){: width="3279" height="1162" loading="lazy" decoding="async"}
 
 *Output of search*
 
 We can see from the output that we have an MD5 hash of the created process from `E:\hidden\Trusted Installer.exe`.
 Let's grab the MD5 hash which is `BC76BD7B332AA8F6AEDBB8E11B7BA9B6` then pass it to VirusTotal as seen below,
 
-![](images/image-748.webp)
+![](images/image-748.webp){: width="3243" height="1182" loading="lazy" decoding="async"}
 
 *Threat intelligence report of malware on VirusTotal*
 
@@ -383,11 +383,11 @@ As you can see, most security vendors have flagged this executable as malicious.
 If we go under `Behaviour` then go to `MITRE ATT&CK Tactics and Techniques`, we will see a column for `Command and Control`.
 In this column, is a clickable element labelled `Ingress Tool Transfer` which tells us that the malware downloads a file via `http://anam0rph.su/in.php`.
 
-![](images/image-749.webp)
+![](images/image-749.webp){: width="3250" height="1147" loading="lazy" decoding="async"}
 
 *Behaviors page*
 
-![](images/image-750.webp)
+![](images/image-750.webp){: width="3144" height="798" loading="lazy" decoding="async"}
 
 *Ingress Tool Transfer*
 
@@ -402,7 +402,7 @@ In this column, is a clickable element labelled `Ingress Tool Transfer` which te
 If we go back to our Timeline Explorer output after searching `Trusted Installer` and sort the records by time ascending.
 We will see the following,
 
-![](images/image-751.webp)
+![](images/image-751.webp){: width="1590" height="146" loading="lazy" decoding="async"}
 
 *File create records*
 
@@ -410,7 +410,7 @@ Therefore, the malware drops multiple DLLs as well as an executable `C:\Users\To
 Finding the MD5 hash for this is easy as we now have the actual file name.
 We just search `Sahofivizu.exe` then find the following record,
 
-![](images/image-752.webp)
+![](images/image-752.webp){: width="3250" height="169" loading="lazy" decoding="async"}
 
 *Finding `Sahofivizu.exe` event logs*
 
@@ -441,7 +441,7 @@ We will also find this threat intelligence blog on Google Cloud — [Turla: A Ga
 
 # Completion
 
-![](images/c2b7fc8933fc7bacfb8364a5e858b7b00f58146f39f0b9410797bcf4d37871a5.webp)
+![](images/c2b7fc8933fc7bacfb8364a5e858b7b00f58146f39f0b9410797bcf4d37871a5.webp){: width="1483" height="713" loading="lazy" decoding="async"}
 
 I successfully completed Andromeda Bot - UNC4210 Blue Team Lab at @CyberDefenders!
 https://cyberdefenders.org/blueteam-ctf-challenges/achievements/francisvil3213/andromeda-bot-unc4210/

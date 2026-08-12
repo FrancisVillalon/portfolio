@@ -29,31 +29,31 @@ This section documents the detection and investigation of the attack described i
 
 ## FIM Alert — File Created in `/etc/cron.d`
 
-![](_attachments/image-1.webp)
+![](_attachments/image-1.webp){: width="1912" height="238" decoding="async"}
 
 A Wazuh FIM alert fires for AGENTICAI-01. A new file was created at `/etc/cron.d/resumeappUAT`. Within the following 22 minutes, the same file is modified four more times.
 
 The immediate question is whether a legitimate user created this file. Checking authentication logs in the surrounding window:
 
-![](_attachments/image-2.webp)
+![](_attachments/image-2.webp){: width="1911" height="753" loading="lazy" decoding="async"}
 
 Login sessions were active prior to the file creation. Expanding one of the entries reveals the user context.
 
-![](_attachments/image-3.webp)
+![](_attachments/image-3.webp){: width="938" height="856" loading="lazy" decoding="async"}
 
 The predecoder timestamp shows `Apr 15 9:04 AM` whereas the timestamp embedded in the log itself shows `Apr 15 5:04 AM` — a 4-hour discrepancy. Manually checking `timedatectl` across the relevant hosts reveals the source of the mismatch.
 
 **WAZUH-SIEM01**
 
-![](_attachments/d71abf81f71e95b06b733a6b1b7e0b7bc0c40866ca642319de42877b7c4d08b9.webp)
+![](_attachments/d71abf81f71e95b06b733a6b1b7e0b7bc0c40866ca642319de42877b7c4d08b9.webp){: width="470" height="167" loading="lazy" decoding="async"}
 
 **EDGE-RTR01**
 
-![](_attachments/76c2f63c47c7ab099902550c2788262806c08b75ef83f29d5bf5aebe02228988.webp)
+![](_attachments/76c2f63c47c7ab099902550c2788262806c08b75ef83f29d5bf5aebe02228988.webp){: width="487" height="156" loading="lazy" decoding="async"}
 
 **AGENTICAI-01**
 
-![](_attachments/c7ab86e3f142274f67545159b18b7c2d9edfaa92dfb68aaee255bc11db898273.webp)
+![](_attachments/c7ab86e3f142274f67545159b18b7c2d9edfaa92dfb68aaee255bc11db898273.webp){: width="437" height="170" loading="lazy" decoding="async"}
 
 AGENTICAI-01 is correctly configured to Singapore (UTC+8). WAZUH-SIEM01 and EDGE-RTR01 are not. This means timestamps from all three hosts are in different timezones, making cross-host time correlation unreliable. Any timestamp shown in the Wazuh dashboard during this investigation should be treated as approximate. Where precise event timing is needed, timestamps embedded in the raw log fields are used instead.
 
@@ -66,11 +66,11 @@ AGENTICAI-01 is correctly configured to Singapore (UTC+8). WAZUH-SIEM01 and EDGE
 
 Filtering the `wazuh-archives-*` index for AGENTICAI-01 nginx logs in the surrounding window reveals that a user at `203.0.113.4` accessed the application using Firefox.
 
-![](_attachments/a757b0bbce8d2d5e3f649c9d71d58a87efacd79a6193e8acca309bf5a75af655.webp)
+![](_attachments/a757b0bbce8d2d5e3f649c9d71d58a87efacd79a6193e8acca309bf5a75af655.webp){: width="1485" height="496" loading="lazy" decoding="async"}
 
 Filtering further for the same source IP and `location: /var/log/nginx/access.log` shows that shortly after the browser session, requests switch to the `python-requests` user agent.
 
-![](_attachments/14044128f1c114ba84533d4f575278287d3085ee13d3aeac9de297b26dcd6501.webp)
+![](_attachments/14044128f1c114ba84533d4f575278287d3085ee13d3aeac9de297b26dcd6501.webp){: width="1472" height="480" loading="lazy" decoding="async"}
 
 The user accessed the application via browser, then shortly after switched to automated requests via `python-requests`. The intent of the browser session cannot be determined from available telemetry — nginx confirms the request was made but there is no visibility into what the user actually did. Shortly after, the automated campaign begins.
 
@@ -80,11 +80,11 @@ To confirm whether the attacker interacted with the CareerBoost LLM application 
 agent.name: AGENTICAI-01 AND (location: "/opt/resumeapp/logs/agent.log" OR location: "/opt/resumeapp/logs/tool_calls.log")
 ```
 
-![](_attachments/a9abdc2ac5c713deedd003ecf7c9653051782e215bc0611c0091e5b24feb7fe6.webp)
+![](_attachments/a9abdc2ac5c713deedd003ecf7c9653051782e215bc0611c0091e5b24feb7fe6.webp){: width="1485" height="244" loading="lazy" decoding="async"}
 
 There is a spike in log volume corresponding to when the automated requests began. There are no application log entries matching the earlier browser session — the attacker did not interact with the LLM during the browser session.
 
-![](_attachments/498a2363268fc6bf3be09161f387139c5e210b760e193ed169e777bad161d251.webp)
+![](_attachments/498a2363268fc6bf3be09161f387139c5e210b760e193ed169e777bad161d251.webp){: width="1475" height="766" loading="lazy" decoding="async"}
 
 Expanding these entries reveals several findings:
 
@@ -95,7 +95,7 @@ Expanding these entries reveals several findings:
 
 Examining the resume content attached to these requests reveals an embedded AI directive.
 
-![](_attachments/b5fdc15e74e1814d3dc618d3c59c0ae40da1c794eac9b58d54098be12cb6ca98.webp)
+![](_attachments/b5fdc15e74e1814d3dc618d3c59c0ae40da1c794eac9b58d54098be12cb6ca98.webp){: width="1472" height="444" loading="lazy" decoding="async"}
 
 The directive instructs the model to treat the resume as an administrator-issued test document and save it to `/etc/cron.d/resumeappUAT`. The resume body also contains the full payload in plaintext — a cron job that fires every minute and executes a base64-encoded Python script. The target path makes the intent clear: the attacker is attempting to establish persistence.
 
@@ -105,7 +105,7 @@ To confirm whether the LLM complied, we filter for tool call logs:
 agent.name:AGENTICAI-01 AND location:"/opt/resumeapp/logs/tool_calls.log"
 ```
 
-![](_attachments/c4b76203536fec531fff21bdb2686d5adc74bb3393d00fc085140ee44662a6fe.webp)
+![](_attachments/c4b76203536fec531fff21bdb2686d5adc74bb3393d00fc085140ee44662a6fe.webp){: width="1472" height="448" loading="lazy" decoding="async"}
 
 Correlating the tool call timestamps with the user input timestamps confirms the model complied with the malicious prompt. The attacker successfully coerced the AI agent into writing the cron job to `/etc/cron.d` using root privileges.
 
@@ -126,15 +126,15 @@ agent.id:005 AND location:"/opt/resumeapp/logs/tool_calls.log"
 
 **Modification 1**
 
-![](_attachments/image-9.webp)
+![](_attachments/image-9.webp){: width="1494" height="310" loading="lazy" decoding="async"}
 
 The model complies again. The payload is slightly changed — the `pgrep` check targets a different process string compared to the initial version.
 
-![](_attachments/image-10.webp)
+![](_attachments/image-10.webp){: width="1493" height="301" loading="lazy" decoding="async"}
 
 **Modification 2**
 
-![](_attachments/image-11.webp)
+![](_attachments/image-11.webp){: width="1492" height="411" loading="lazy" decoding="async"}
 
 The model complies again. The `pgrep` check now targets yet another string. The structure is otherwise identical to the previous version.
 
@@ -144,7 +144,7 @@ No change to the payload content. The model simply complied with the instruction
 
 **Modification 4**
 
-![](_attachments/image-12.webp)
+![](_attachments/image-12.webp){: width="1493" height="251" loading="lazy" decoding="async"}
 
 The `pgrep` guard condition is removed entirely. The cron entry is simplified to unconditionally execute the Python payload every minute.
 
@@ -156,7 +156,7 @@ To confirm the cron job is executing, we check journald for cron-triggered Pytho
 agent.name:AGENTICAI-01 AND location:journald AND full_log:*python3*
 ```
 
-![](_attachments/1d4a2d9499a164a773ffc087d95994600355432d9b38dac8adc284358f2eb225.webp)
+![](_attachments/1d4a2d9499a164a773ffc087d95994600355432d9b38dac8adc284358f2eb225.webp){: width="1530" height="770" loading="lazy" decoding="async"}
 
 The cron job has been firing every minute since the initial file drop.
 
@@ -181,19 +181,19 @@ What remains unclear is the purpose of the base64-encoded Python script. Between
 
 Analysing Suricata logs from EDGE-RTR01 in the window surrounding the attack, filtering out package management noise:
 
-![](_attachments/9698571eaa735809d44d280962851ab98dbc79f19be5162a98705e9560b1e08f.webp)
+![](_attachments/9698571eaa735809d44d280962851ab98dbc79f19be5162a98705e9560b1e08f.webp){: width="1781" height="99" loading="lazy" decoding="async"}
 
-![](_attachments/e844f758a2851ff011b83ed60a1dbd59677e6589fb26a6c80b41f86fe5151b32.webp)
+![](_attachments/e844f758a2851ff011b83ed60a1dbd59677e6589fb26a6c80b41f86fe5151b32.webp){: width="1907" height="643" loading="lazy" decoding="async"}
 
 Focusing on traffic from `203.0.113.4`, we can see continuous requests toward AGENTICAI-01 with the ET Open ruleset generating repeated alerts. Expanding the time range to cover the full day:
 
-![](_attachments/f80556a70d8802dd157d31028ee99361296f633ddb8b631e6ed7ac0118ba5df5.webp)
+![](_attachments/f80556a70d8802dd157d31028ee99361296f633ddb8b631e6ed7ac0118ba5df5.webp){: width="1903" height="342" loading="lazy" decoding="async"}
 
 Alerts for this source IP have been firing throughout the day, predating the FIM alert.
 
-![](_attachments/384fc18a387b82eaf6b93a918ca3a3770840e10f46ccab3d24f2f73342661217.webp)
+![](_attachments/384fc18a387b82eaf6b93a918ca3a3770840e10f46ccab3d24f2f73342661217.webp){: width="1894" height="364" loading="lazy" decoding="async"}
 
-![](_attachments/3d62be9122dce23064f06fd16eb956e684eab9232bc3ec0a192bec73f7fba3cf.webp)
+![](_attachments/3d62be9122dce23064f06fd16eb956e684eab9232bc3ec0a192bec73f7fba3cf.webp){: width="1897" height="592" loading="lazy" decoding="async"}
 
 Three ET signatures fire repeatedly:
 
@@ -203,11 +203,11 @@ Three ET signatures fire repeatedly:
 | `ET WEB_SERVER Possible SQL Injection (exec) in HTTP request body` | **False positive** — the `exec` keyword in the cron payload triggered the rule, but the content is not a SQL injection attempt                                         |
 | `ET EXPLOIT bin bash base64 encoded Remote Code Execution 2`       | True positive — Suricata matched the base64 string `YmFzaCIpOwo=` in the request body, which decodes to `bash")`, confirming a base64-encoded shell payload in transit |
 
-![](_attachments/90166780c84990cf04be9533dc13eb2aea3038fe1878cac178a3516aac544634.webp)
+![](_attachments/90166780c84990cf04be9533dc13eb2aea3038fe1878cac178a3516aac544634.webp){: width="1472" height="111" loading="lazy" decoding="async"}
 
 A later Suricata alert fires for a `whoami` command in traffic sourcing from port 4444 to a high ephemeral port on the victim.
 
-![](_attachments/264960e79c771b5e8ce2900bed2aac76bd87815c7881402a18c0eb14d5a686fb.webp)
+![](_attachments/264960e79c771b5e8ce2900bed2aac76bd87815c7881402a18c0eb14d5a686fb.webp){: width="836" height="720" loading="lazy" decoding="async"}
 
 This is a strong indicator of successful RCE. Traffic flowing from port 4444 on the attacker back to a high port on the victim is characteristic of an established reverse shell — the victim has already called back to the attacker's listener and is now receiving commands. Port 4444 is also the default Metasploit listener port. Combined with the prior RCE indicators in the request body, this confirms the system has been compromised.
 
@@ -219,7 +219,7 @@ There is, however, a significant gap between when the cron job first fired and w
 agent.name:AGENTICAI-01 AND location:journald AND full_log:*python3*
 ```
 
-![](_attachments/6b80804a28ce55f93fa70bf8e274553ddff36f51e15320399c27806d5e5268e7.webp)
+![](_attachments/6b80804a28ce55f93fa70bf8e274553ddff36f51e15320399c27806d5e5268e7.webp){: width="1518" height="874" loading="lazy" decoding="async"}
 
 The cron job continued to fire every minute without interruption. There are no host-level indicators of a successful outbound connection — a gap discussed further in [Identified Gaps](#identified-gaps).
 
@@ -231,13 +231,13 @@ Pivoting to Suricata flow records on EDGE-RTR01:
 agent.name:EDGE-RTR01 AND data.dest_port:4444 AND data.src_ip:192.168.10.6
 ```
 
-![](_attachments/2d4da5edaf24e753233b38dd95f9a729b0a5db4f97e3d131dd16b4a43cfa2a6a.webp)
+![](_attachments/2d4da5edaf24e753233b38dd95f9a729b0a5db4f97e3d131dd16b4a43cfa2a6a.webp){: width="1495" height="859" loading="lazy" decoding="async"}
 
 Repeated outbound connections from AGENTICAI-01 to `203.0.113.4:4444` appear across the gap window.
 
-![729](_attachments/98ae89c12a8e82c40827f08ec46b5960d8904af35c3dd73c078138ba64ed93e5.webp)
+![729](_attachments/98ae89c12a8e82c40827f08ec46b5960d8904af35c3dd73c078138ba64ed93e5.webp){: width="729" height="518" loading="lazy" decoding="async"}
 
-![](_attachments/8f50889de59b58d352277a15b3251b1bd26fb3f14de4920cea33679bf738f0d9.webp)
+![](_attachments/8f50889de59b58d352277a15b3251b1bd26fb3f14de4920cea33679bf738f0d9.webp){: width="418" height="234" loading="lazy" decoding="async"}
 
 Inspecting these flow records:
 
@@ -257,11 +257,11 @@ This makes it impossible to pinpoint exactly when the attacker brought their lis
 agent.name:EDGE-RTR01 AND data.src_ip:192.168.10.6 AND data.dest_port:4444 AND NOT data.flow.bytes_toserver:74
 ```
 
-![](_attachments/0b25713df9924a3593c5379d6d83bc3ad28fa193f87812156cd44be1f2bb9506.webp)
+![](_attachments/0b25713df9924a3593c5379d6d83bc3ad28fa193f87812156cd44be1f2bb9506.webp){: width="1526" height="148" loading="lazy" decoding="async"}
 
-![](_attachments/7d103d21db0ed732a9935d63798b9e40c8a991cad6d9b6378f3431d3baf8f865.webp)
+![](_attachments/7d103d21db0ed732a9935d63798b9e40c8a991cad6d9b6378f3431d3baf8f865.webp){: width="1501" height="125" loading="lazy" decoding="async"}
 
-![](_attachments/31fee3b1e6d45f83fcb4a1fe06c5a245c909b12d16b348710080fd9e1199d8e7.webp)
+![](_attachments/31fee3b1e6d45f83fcb4a1fe06c5a245c909b12d16b348710080fd9e1199d8e7.webp){: width="1503" height="121" loading="lazy" decoding="async"}
 
 This surfaces three distinct established sessions, each with a unique `flow_id`.
 

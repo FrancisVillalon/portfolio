@@ -16,7 +16,7 @@ The SOC team has identified suspicious activity on a web server within the compa
 
 First thing I always check is the statistics conversation to see if we can get any quick wins.
 
-![](images/image-630.webp)
+![](images/image-630.webp){: width="1512" height="926" decoding="async"}
 
 We can see here there are many packets between `14.0.0.120` and `10.0.0.112`.
 We can reasonably guess that one of these is the server and the other is the attacker.
@@ -29,7 +29,7 @@ We set the following filter,
 
 Then check the output
 
-![](images/image-631.webp)
+![](images/image-631.webp){: width="1518" height="649" loading="lazy" decoding="async"}
 
 *output of filter*
 
@@ -43,7 +43,7 @@ We can already see some interesting traffic as `14.0.0.120` is sending packets w
 
 This is trivially solved with a `whois` look up.
 
-![](images/image-633.webp)
+![](images/image-633.webp){: width="824" height="904" loading="lazy" decoding="async"}
 
 Which tell us that the attacker is from `China`.
 
@@ -58,13 +58,13 @@ We can determine which ports are open by doing the following filter,
 
 `ip.src = 10.0.0.112 && ip.dst == 14.0.0.120 && tcp.flags.syn == 1 && tcp.flags.ack == 1` 
 
-![](images/image-634.webp)
+![](images/image-634.webp){: width="1735" height="451" loading="lazy" decoding="async"}
 
 *output of filter*
 
 Then going to `Statistics -> Endpoints -> TCP`
 
-![](images/image-635.webp)
+![](images/image-635.webp){: width="959" height="504" loading="lazy" decoding="async"}
 
 *statistics of filter*
 
@@ -72,7 +72,7 @@ We can see the open ports are `22`,`8009` and `8080`.
 The interesting one here is `8080` as that is a http port.
 If we filter for `http` we can will see when the attacker managed to find the path to the admin panel.
 
-![](images/image-636.webp)
+![](images/image-636.webp){: width="1740" height="543" loading="lazy" decoding="async"}
 
 *http traffic showing directory enumeration*
 
@@ -86,7 +86,7 @@ We can also see from the output that the attacker is using an automated tool to 
 
 If we click into any of the packets from the attacker in the previous question we will see the user agent is set to `gobuster 3.6`. `gobuster` is a well known tool used for directory enumeration.
 
-![](images/image-637.webp)
+![](images/image-637.webp){: width="1560" height="796" loading="lazy" decoding="async"}
 
 *User agent set*
 
@@ -113,7 +113,7 @@ To find this we just need to filter for the following,
 
 The rationale behind this is that we are looking for http traffic targeting the `/manager` directly that is not from `gobuster`. We should then see the packet where the attacker managed to brute force a login.
 
-![](images/image-638.webp)
+![](images/image-638.webp){: width="1358" height="476" loading="lazy" decoding="async"}
 
 *Output of filter*
 
@@ -121,7 +121,7 @@ If we look near the bottom, we will see that the attacker managed to navigate th
 
 If we click into the first packet at `No. 20553` we will see the credentials in plaintext.
 
-![](images/image-639.webp)
+![](images/image-639.webp){: width="1616" height="659" loading="lazy" decoding="async"}
 
 *Credentials in plaintext*
 
@@ -134,7 +134,7 @@ If we click into the first packet at `No. 20553` we will see the credentials in 
 To find this we just need to filter for `http && http.request.method == POST`.
 Which will show us the following,
 
-![](images/image-640.webp)
+![](images/image-640.webp){: width="1557" height="745" loading="lazy" decoding="async"}
 
 *POST request filtered*
 
@@ -151,13 +151,13 @@ Given that the attacker has established a reverse shell it is likely that the tr
 We can filter for that to get us started and see if we find anything interesting.
 We set the following filter, `tcp.flags.push == 1 && ip.src == 14.0.0.120 && !http`.
 
-![](images/image-641.webp)
+![](images/image-641.webp){: width="1738" height="268" loading="lazy" decoding="async"}
 
 *Filtered packets*
 
 If we inspect the packets we can see that it contains the commands that the attacker was sending. If we click on frame no. `20666` we will see in the exact command that was scheduled by the attacker to establish persistence.
 
-![](images/image-642.webp)
+![](images/image-642.webp){: width="1603" height="648" loading="lazy" decoding="async"}
 
 *Attacker establishing persistence*
 
@@ -167,7 +167,7 @@ The attacker here is setting a reverse shell to run every minute on the machine.
 
 # Completion
 
-![](images/image-629.webp)
+![](images/image-629.webp){: width="1485" height="773" loading="lazy" decoding="async"}
 
 I successfully completed Tomcat Takeover Blue Team Lab at @CyberDefenders!
 https://cyberdefenders.org/blueteam-ctf-challenges/achievements/francisvil3213/tomcat-takeover/

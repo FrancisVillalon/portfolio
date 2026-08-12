@@ -39,7 +39,7 @@ index=revil sourcetype=REvil winlog.event_id=11 winlog.event_data.TargetFilename
 
 Which gives us the following results
 
-![](images/image-800.webp)
+![](images/image-800.webp){: width="795" height="1114" decoding="async"}
 
 *Results of query*
 
@@ -47,7 +47,7 @@ Which gives us the following results
 The file location is also on `Desktop` and if we aggregate by count on `TargetFilename`,`hostname` and `@timestamp`.
 We will see that the same file was actually dropped into every `Desktop` directory for every user at around the same time on the same endpoint.
 
-![](images/image-801.webp)
+![](images/image-801.webp){: width="1065" height="413" loading="lazy" decoding="async"}
 
 *Aggregate result*
 
@@ -72,7 +72,7 @@ index=revil sourcetype=REvil winlog.event_id=11 winlog.event_data.TargetFilename
 
 Which gives us
 
-![](images/image-802.webp)
+![](images/image-802.webp){: width="1041" height="1245" loading="lazy" decoding="async"}
 
 *Finding `ProcessID`*
 
@@ -112,7 +112,7 @@ index=revil sourcetype=REvil winlog.event_id=1 winlog.event_data.ParentProcessGu
 
 This returns a single log in our dataset which is the following,
 
-![](images/image-803.webp)
+![](images/image-803.webp){: width="1375" height="1290" loading="lazy" decoding="async"}
 
 *Malicious child process*
 
@@ -125,7 +125,7 @@ powershell -e RwBlAHQALQBXAG0AaQBPAGIAagBlAGMAdAAgAFcAaQBuADMAMgBfAFMAaABhAGQAbw
 `powershell` was invoked with the `-e` flag which tells it to take in a `Base64-encoded` string as a command to execute.
 If we decode the string we will get the following,
 
-![](images/image-804.webp)
+![](images/image-804.webp){: width="1119" height="297" loading="lazy" decoding="async"}
 
 *Decoding base64 string*
 
@@ -148,7 +148,7 @@ index=revil sourcetype=REvil winlog.event_id=1 winlog.event_data.ProcessGuid={fc
 
 Which gets us,
 
-![](images/image-805.webp)
+![](images/image-805.webp){: width="1482" height="546" loading="lazy" decoding="async"}
 
 *Returned table*
 
@@ -172,7 +172,7 @@ Therefore, our answer is `B8D7FB4488C0556385498271AB9FFFDF0EB38BB2A330265D9852E3
 Given the hash of the malware executable, we can try to find reports of this malware through `tria.ge` and `any.run`.
 Let's try searching on `tria.ge` .
 
-![](images/image-807.webp)
+![](images/image-807.webp){: width="1066" height="410" loading="lazy" decoding="async"}
 
 *Searching malware hash on `tria.ge`*
 
@@ -181,7 +181,7 @@ Let's click into the [first one](https://tria.ge/260212-qazsyabv9d) and see if w
 If we `Ctrl+F` for `.onion` we will find the ransom template that the threat actors use.
 Inside this template are instructions on how to navigate to their onion domain to restore the victim's data.
 
-![](images/image-808.webp)
+![](images/image-808.webp){: width="953" height="992" loading="lazy" decoding="async"}
 
 *Ransom template*
 
@@ -191,7 +191,7 @@ Therefore, our answer is `aplebzu47wgazapdqks6vrcv6zcnjppkbxbr6wketf56nf6aq2nmyo
 
 # Completion
 
-![](images/image-798.webp)
+![](images/image-798.webp){: width="1382" height="1110" loading="lazy" decoding="async"}
 
 I successfully completed REvil - GOLD SOUTHFIELD Blue Team Lab at @CyberDefenders!
 https://cyberdefenders.org/blueteam-ctf-challenges/achievements/francisvil3213/revil-gold-southfield/

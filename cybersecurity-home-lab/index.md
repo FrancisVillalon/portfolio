@@ -59,7 +59,7 @@ The lab focuses on an on-premises enterprise network emulating a small organizat
 
 ### Network Topology
 
-![](_attachments/cybersecurity-home-lab%20(1)-1.webp)
+![](_attachments/cybersecurity-home-lab%20(1)-1.webp){: width="746" height="708" decoding="async"}
 
 ### Network Segment Rationale
 
@@ -90,7 +90,7 @@ In a larger enterprise environment, these components would typically run on dedi
 > [!IMPORTANT]
 > **WAN_NET and DMZ_NET use static addressing.** All IP addresses in these segments are assigned manually. Internal segments like **LAN_NET** utilize DHCP provided by **pfSense** for dynamic client configuration.
 
-![Network Configuration](_attachments/network-configuration.webp)
+![Network Configuration](_attachments/network-configuration.webp){: width="965" height="759" loading="lazy" decoding="async"}
 
 ---
 

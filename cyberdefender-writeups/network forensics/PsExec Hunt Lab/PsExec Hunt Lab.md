@@ -19,7 +19,7 @@ Let's first look over some basic statistics to get an overview of the capture.
 
 Let's start with `Statistics > Endpoints`.
 
-![](images/5cdcf19a5b65b758f184b0336ae496b5c3d61996bc6537455eae29317b24efbe.webp)
+![](images/5cdcf19a5b65b758f184b0336ae496b5c3d61996bc6537455eae29317b24efbe.webp){: width="1466" height="330" decoding="async"}
 
 *Endpoints statistics sorted by packet count*
 
@@ -29,7 +29,7 @@ We can see that majority of the traffic is concentrated around 2 IPs which are
 
 Let's continue under `Statistics > Conversations`.
 
-![](images/94ad941aa1e78ac92124c0c71d4c75c866dcf1126aca3696f0a1a68010772551.webp)
+![](images/94ad941aa1e78ac92124c0c71d4c75c866dcf1126aca3696f0a1a68010772551.webp){: width="1669" height="346" loading="lazy" decoding="async"}
 
 *Conversations statistics sorted by packet count*
 
@@ -39,7 +39,7 @@ We should probably start our investigation on `10.0.0.130` because this IP shows
 
 Let's continue in `Statistics > I/O Graphs`.
 
-![](images/442c46bc69d1155d47b8ae38e93c24ac9429f6ab42074830a11de07e3884d000.webp)
+![](images/442c46bc69d1155d47b8ae38e93c24ac9429f6ab42074830a11de07e3884d000.webp){: width="1663" height="1206" loading="lazy" decoding="async"}
 
 *I/O graph of the capture*
 
@@ -49,7 +49,7 @@ This burst of sudden activity is highly suspicious.
 
 Let's conclude our initial triage with `Statistics > Protocol Hierarchy`.
 
-![](images/8de23a41b607b375cc8c1e92e216069e74fafdd456a9c1f61db142304815e67a.webp)
+![](images/8de23a41b607b375cc8c1e92e216069e74fafdd456a9c1f61db142304815e67a.webp){: width="1330" height="492" loading="lazy" decoding="async"}
 
 *Protocol hierarchy statistics*
 
@@ -75,7 +75,7 @@ ip.addr == 10.0.0.130 && (smb||smb2)
 
 Which gives us,
 
-![](images/image-692.webp)
+![](images/image-692.webp){: width="1504" height="839" loading="lazy" decoding="async"}
 
 *Wireshark output filtered for SMB/SMB2 traffic from 10.0.0.130*
 
@@ -88,7 +88,7 @@ If we inspect frame 132 which is the third step in the setup phase, we can see
 - What host name is `10.0.0.133`
 Which we will see below,
 
-![](images/image-695.webp)
+![](images/image-695.webp){: width="1065" height="1012" loading="lazy" decoding="async"}
 
 *Frame 132 — NTLMv2 response revealing hostnames and the authenticating user*
 
@@ -97,7 +97,7 @@ Furthermore, we will see under negTokenTarg that `10.0.0.130` is authenticating 
 However, what is interesting here is the domain name is set to null.
 Furthermore, if we inspect the actions the authenticated user does , we will see the following,
 
-![](images/image-696.webp)
+![](images/image-696.webp){: width="1240" height="261" loading="lazy" decoding="async"}
 
 *Actions conducted by the authenticated user on the ADMIN$ share*
 
@@ -144,7 +144,7 @@ _path == "smb_files"
 
 Which gives us,
 
-![](images/image-697.webp)
+![](images/image-697.webp){: width="1101" height="855" loading="lazy" decoding="async"}
 
 *ZUI output showing SMB file creation events across targeted machines*
 
@@ -176,7 +176,7 @@ These named pipes are created and used by the shell instantiated by `PSEXESVC.ex
 Furthermore, the attacker has to renegotiate the Tree Connect to IPC$ each time they invoke the shell.
 This is why you see 4 separate session keys being created in our ZUI output which corresponds to the 4 times the attacker had to re-negotiate the Tree Connect to `IPC$`.
 
-![](images/image-698.webp)
+![](images/image-698.webp){: width="2707" height="915" loading="lazy" decoding="async"}
 
 *Wireshark and ZUI output side by side showing IPC$ Tree Connect re-negotiations*
 
@@ -195,7 +195,7 @@ ip.adder == 10.0.0.130 && ip.addr == 10.0.0.131 && smb2.cmd == 1
 
 Giving us the following,
 
-![](images/image-699.webp)
+![](images/image-699.webp){: width="1597" height="1136" loading="lazy" decoding="async"}
 
 *Session Setup response revealing the hostname of the second targeted machine*
 
@@ -205,7 +205,7 @@ Which tells us `10.0.0.131` has host name `MARKETING-PC`.
 
 # Completion
 
-![](images/fe66fe62c09d1ec95a730fc83d1bb50b8b2099aee84f261c0333fb50aeb995e0.webp)
+![](images/fe66fe62c09d1ec95a730fc83d1bb50b8b2099aee84f261c0333fb50aeb995e0.webp){: width="1280" height="783" loading="lazy" decoding="async"}
 
 I successfully completed PsExec Hunt Blue Team Lab at @CyberDefenders!
 https://cyberdefenders.org/blueteam-ctf-challenges/achievements/francisvil3213/psexec-hunt/

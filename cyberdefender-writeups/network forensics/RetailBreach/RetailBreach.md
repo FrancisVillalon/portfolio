@@ -19,7 +19,7 @@ Your mission is to investigate the captured network traffic to determine the nat
 To get started let's have a look at the `Statistics > Conversations`.
 This will allow us to have an overview of what IP Addresses are talking to what.
 
-![](images/image-570.webp)
+![](images/image-570.webp){: width="1556" height="375" decoding="async"}
 
 *Wireshark Conversations output*
 
@@ -31,7 +31,7 @@ We can see from the screenshot the following IPs.
 A quick inspection of the `73.124.17.52` traffic shows us that is the web server IP. We can rule that out.
 If we inspect the http traffic of `135.143.142.5` we will see that this is likely the IP of the legitimate admin user.
 
-![](images/image-571.webp)
+![](images/image-571.webp){: width="1534" height="574" loading="lazy" decoding="async"}
 
 *Snippet of traffic from `135.143.142.5`*
 
@@ -39,7 +39,7 @@ However, `111.224.180.128` not only constitutes most of packets captured in this
 
 For instance, if we filter using `ip.addr = 111.224.180.128 && http` we will see that he is producing traffic characteristic of directory enumeration.
 
-![](images/image-572.webp)
+![](images/image-572.webp){: width="1545" height="953" loading="lazy" decoding="async"}
 
 *Snippet of traffic produced by `111.224.180.128`*
 
@@ -56,7 +56,7 @@ It is very likely that `111.224.180.128` is the attacker as this pattern of traf
 We have already identified that the attacking IP was performing directory enumeration.
 To determine what tool is being used we can inspect the request body of each attempt.
 
-![](images/image-574.webp)
+![](images/image-574.webp){: width="1540" height="535" loading="lazy" decoding="async"}
 
 *Request body of one packet in the directory enumeration*
 
@@ -72,14 +72,14 @@ We can see from the above, that the user agent is set to `gobuster 3.6` which is
 To find the XSS payload we can inspect the traffic of the attacker after the enumeration.
 We will do that using the filter `ip.src == 111.224.180.128 && http && !(http.user_agent contains "gobuster") `.
 
-![](images/image-576.webp)
+![](images/image-576.webp){: width="1557" height="640" loading="lazy" decoding="async"}
 
 *Traffic of attacker that is not directory enumeration*
 
 There are 2 POST requests in the traffic that look highly suspect. 
 The first one is a benign request whereas the second one has a payload in it's body.
 
-![](images/image-577.webp)
+![](images/image-577.webp){: width="1564" height="766" loading="lazy" decoding="async"}
 
 The payload is an XSS payload which steals the clients cookie then makes a request to the attacker's server.
 Thereby, allowing the attacker to steal a legitimate user's cookie when they navigate to that page.
@@ -93,7 +93,7 @@ Thereby, allowing the attacker to steal a legitimate user's cookie when they nav
 In the previous question we found the packet where the payload is sent to the server.
 What we can do now is take note of the time of the payload reaching the server and inspect the traffic of `135.143.142.5` after that point in time.
 
-![](images/image-578.webp)
+![](images/image-578.webp){: width="1565" height="381" loading="lazy" decoding="async"}
 
 *`135.143.142.5` traffic to server*
 
@@ -110,7 +110,7 @@ In the above screenshot, we found that `135.143.142.5` accessed `/reviews.php` a
 Now we know the admin was compromised at `12:09`.
 We can look at traffic beyond that point from the attacker.
 
-![](images/image-580.webp)
+![](images/image-580.webp){: width="1570" height="1055" loading="lazy" decoding="async"}
 
 *Traffic from attack*
 
@@ -119,7 +119,7 @@ The first get request, packet number `10138` has a `PHPSESSID` that belongs to t
 The second request, packet number `10149`, has a different `PHPSESSID` which is `lqkctf24s9h9lg67teu8uevn3q`.
 If we go and inspect the traffic of `135.143.142.5` we will find that this session ID actually belongs to him instead of the attacker ip.
 
-![](images/image-581.webp)
+![](images/image-581.webp){: width="1513" height="718" loading="lazy" decoding="async"}
 
 *`135.143.142.5` session ID*
 
@@ -131,7 +131,7 @@ If we go and inspect the traffic of `135.143.142.5` we will find that this sessi
 
 If we continue the inspect the attacker traffic we will see some interesting GET requests being made.
 
-![](images/image-582.webp)
+![](images/image-582.webp){: width="1337" height="58" loading="lazy" decoding="async"}
 
 *Suspicious GET requests*
 
@@ -149,7 +149,7 @@ The file or script that was being exploited was `/admin/log_viewer.php`
 We have already identified the suspicious traffic.
 The file being accessed can be trivially spotted in the HTTP parameters.
 
-![](images/image-583.webp)
+![](images/image-583.webp){: width="870" height="379" loading="lazy" decoding="async"}
 
 *Request body of suspicious request*
 
@@ -159,7 +159,7 @@ From the body we can tell that the user is trying to access `/etc/passwd`
 
 # Completion
 
-![](images/image-584.webp)
+![](images/image-584.webp){: width="1519" height="754" loading="lazy" decoding="async"}
 
 I successfully completed RetailBreach Blue Team Lab at @CyberDefenders!
 https://cyberdefenders.org/blueteam-ctf-challenges/achievements/francisvil3213/retailbreach/

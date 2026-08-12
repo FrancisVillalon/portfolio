@@ -55,7 +55,7 @@ First, verify the connection name bound to the `eth0` interface:
 nmcli con show
 ```
 
-![Connections before configuration](../_attachments/ATTACKER01-show-connections-before-configured.webp)
+![Connections before configuration](../_attachments/ATTACKER01-show-connections-before-configured.webp){: width="538" height="93" decoding="async"}
 
 > [!NOTE]
 > In this case, the connection name is **"WAN_NET"**, which is bound to device `eth0`.
@@ -82,7 +82,7 @@ nmcli con up "WAN_NET"
 
 Once applied, internet connectivity should be established. In `nmcli`, the connection status should turn green.
 
-![Connections after configuration](../_attachments/ATTACKER01-show-connections.webp)
+![Connections after configuration](../_attachments/ATTACKER01-show-connections.webp){: width="520" height="107" loading="lazy" decoding="async"}
 
 ---
 
@@ -150,7 +150,7 @@ Check the available interfaces:
 ip addr show
 ```
 
-![Interfaces available](../_attachments/ATTACKER01-show-interface-name.webp)
+![Interfaces available](../_attachments/ATTACKER01-show-interface-name.webp){: width="829" height="226" loading="lazy" decoding="async"}
 
 Confirm that the target interface is indeed `eth0`.
 

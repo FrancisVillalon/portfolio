@@ -19,7 +19,7 @@ Investigate Windows memory images using Volatility3, PowerShell, and a hex edito
 
 Volatility 3 has a plugin, `windows.info.Info`, that provides basic information about the memory image being analyzed, including the acquisition timestamp.
 
-![](images/image-287.webp)
+![](images/image-287.webp){: width="1395" height="476" decoding="async"}
 
 *Volatility 3 `windows.info` output showing the image acquisition time.*
 
@@ -35,7 +35,7 @@ We can get this by just using `sha256sum` on Linux systems or running `Get-FileH
 sha256sum <memory.dmp>
 ```
 
-![](images/image-288.webp)
+![](images/image-288.webp){: width="1129" height="61" loading="lazy" decoding="async"}
 
 *SHA256 hash of the RAM image.*
 
@@ -47,11 +47,11 @@ sha256sum <memory.dmp>
 
 To find the process ID we use the plugin `windows.pslist`, which lists all the processes at the time of image capture.
 
-![](images/image-289.webp)
+![](images/image-289.webp){: width="1210" height="62" loading="lazy" decoding="async"}
 
 *Full `windows.pslist` output.*
 
-![](images/image-290.webp)
+![](images/image-290.webp){: width="1565" height="69" loading="lazy" decoding="async"}
 
 *brave.exe entry showing its process ID.*
 
@@ -67,7 +67,7 @@ To find out what network connections were established, we use the plugin `window
 grep -i established
 ```
 
-![](images/image-291.webp)
+![](images/image-291.webp){: width="1435" height="222" loading="lazy" decoding="async"}
 
 *`windows.netscan` output filtered to show only established connections.*
 
@@ -80,11 +80,11 @@ grep -i established
 From the `windows.netscan` output, we see that Chrome has an established connection to `185.70.41.130`.
 We perform a whois lookup on this and find that it belongs to the domain `protonmail.ch`.
 
-![](images/image-292.webp)
+![](images/image-292.webp){: width="1474" height="242" loading="lazy" decoding="async"}
 
 *Chrome's established connection to `185.70.41.130` in netscan output.*
 
-![](images/image-293.webp)
+![](images/image-293.webp){: width="816" height="404" loading="lazy" decoding="async"}
 
 *Whois lookup confirming `185.70.41.130` belongs to `protonmail.ch`.*
 
@@ -96,13 +96,13 @@ We perform a whois lookup on this and find that it belongs to the domain `proton
 
 In Volatility 3, to dump a process's memory we use the plugin `windows.pslist` with arguments `--dump --pid 6988`.
 
-![](images/image-294.webp)
+![](images/image-294.webp){: width="1522" height="127" loading="lazy" decoding="async"}
 
 *Dumping the PID 6988 process executable with `--dump --pid 6988`.*
 
 Then we just use `md5sum` on Linux systems or `Get-FileHash` in PowerShell on Windows.
 
-![](images/image-295.webp)
+![](images/image-295.webp){: width="771" height="67" loading="lazy" decoding="async"}
 
 *MD5 hash of the dumped executable.*
 
@@ -120,13 +120,13 @@ We can do this using `xxd` where:
 xxd -s 0x45BE876 -l 6 <memory.dmp>
 ```
 
-![](images/image-296.webp)
+![](images/image-296.webp){: width="1095" height="66" loading="lazy" decoding="async"}
 
 *`xxd` output showing the 6-byte value at offset `0x45BE876`.*
 
 Or using HxD: `Ctrl+G` → enter the offset → cursor jumps to that byte.
 
-![](images/image-297.webp)
+![](images/image-297.webp){: width="381" height="40" loading="lazy" decoding="async"}
 
 *HxD navigated to offset `0x45BE876`.*
 
@@ -139,7 +139,7 @@ Or using HxD: `Ctrl+G` → enter the offset → cursor jumps to that byte.
 In Volatility 3, we need to use `windows.pslist` and grep for the parent PID of powershell.
 The reason we use `windows.pslist` and `grep` is because the Volatility 3 implementation of `pstree` does not include the creation date and time.
 
-![](images/image-298.webp)
+![](images/image-298.webp){: width="1377" height="138" loading="lazy" decoding="async"}
 
 *`windows.pslist` output showing powershell.exe's parent process and its creation time.*
 
@@ -153,7 +153,7 @@ To answer this we use `windows.cmdline` and `grep` for notepad.
 This tells us how notepad is being invoked and what argument it is being invoked with (i.e. what files it was opening).
 Thankfully, there is only one record, so we know the last file opened in notepad is this entry.
 
-![](images/image-299.webp)
+![](images/image-299.webp){: width="1399" height="74" loading="lazy" decoding="async"}
 
 *`windows.cmdline` output for notepad.exe showing the last opened file path.*
 
@@ -165,7 +165,7 @@ Thankfully, there is only one record, so we know the last file opened in notepad
 
 For this we use `windows.registry.userassist`, which tells us the total time the user had the window in focus.
 
-![](images/image-300.webp)
+![](images/image-300.webp){: width="3080" height="149" loading="lazy" decoding="async"}
 
 *`windows.registry.userassist` output showing Brave's total focus time.*
 
@@ -173,4 +173,4 @@ For this we use `windows.registry.userassist`, which tells us the total time the
 
 # Completion
 
-![](images/3cd49358545a79afe0639c2e12dd6e05d3753936071b0969a7caa5387d19bbc7.webp)
+![](images/3cd49358545a79afe0639c2e12dd6e05d3753936071b0969a7caa5387d19bbc7.webp){: width="1399" height="772" loading="lazy" decoding="async"}

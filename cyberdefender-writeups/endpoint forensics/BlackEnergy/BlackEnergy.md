@@ -20,7 +20,7 @@ A multinational corporation has suffered a cyber attack, resulting in the theft 
 This is trivially answered by just using imageinfo.
 This is also the necessary first step as without a profile, volatility cannot properly map the memory locations.
 
-![](images/image-277.webp)
+![](images/image-277.webp){: width="1346" height="331" decoding="async"}
 
 **Answer:** `WinXPSP2x86`
 
@@ -30,7 +30,7 @@ This is also the necessary first step as without a profile, volatility cannot pr
 
 After getting the profile, we run a pslist to see all the processes.
 
-![](images/image-279.webp)
+![](images/image-279.webp){: width="1306" height="514" loading="lazy" decoding="async"}
 
 Notice that there are 25 processes, but 6 of them were exited as shown by the timestamp on the right side.
 Therefore, we only have 19 running processes at the time of image dump.
@@ -43,7 +43,7 @@ Therefore, we only have 19 running processes at the time of image dump.
 
 We can see from the pslist output that the PID is `1960`.
 
-![](images/image-278.webp)
+![](images/image-278.webp){: width="1306" height="514" loading="lazy" decoding="async"}
 
 **Answer:** `1960`
 
@@ -54,7 +54,7 @@ We can see from the pslist output that the PID is `1960`.
 We can see from the pslist output a process called `rootkit.exe`.
 This is highly suspect because a rootkit is a type of stealthy malware designed to evade detection and give an unauthorised threat actor administrator-level access to a computer.
 
-![](images/image-278.webp)
+![](images/image-278.webp){: width="1306" height="514" loading="lazy" decoding="async"}
 
 **Answer:** `rootkit.exe`
 
@@ -72,7 +72,7 @@ This `svchost.exe` is highly suspect because of the following:
 These 3 reasons together heavily imply that there was code injected into `svchost.exe`.
 `svchost.exe` is an attractive injection target because it runs as `SYSTEM`, the highest privilege on Windows, and the injected code will inherit those privileges.
 
-![](images/image-280.webp)
+![](images/image-280.webp){: width="894" height="794" loading="lazy" decoding="async"}
 
 **Answer:** `svchost.exe`
 
@@ -82,13 +82,13 @@ These 3 reasons together heavily imply that there was code injected into `svchos
 
 To see what file is referenced by the above process, we check what handles of type `File` it was holding.
 
-![](images/image-282.webp)
+![](images/image-282.webp){: width="1702" height="566" loading="lazy" decoding="async"}
 
 `svchost` should not be handling any `sys` files as `sys` files are kernel-mode device drivers and `svchost` runs in user-mode.
 Therefore, `svchost`, which operates entirely in user-mode, should not be handling or loading a kernel-mode file.
 Furthermore, Googling this path quickly tells us that it is malware.
 
-![](images/image-283.webp)
+![](images/image-283.webp){: width="996" height="580" loading="lazy" decoding="async"}
 
 **Answer:** `C:\WINDOWS\system32\drivers\str.sys`
 
@@ -100,7 +100,7 @@ We use ldrmodules here instead of dlllist. DllList basically only reads the InLo
 ldrmodules actually reads through the raw memory and finds the MZ magic bytes and also reads through all 3 linked lists.
 It compares the results of both the scan of the memory and reading the linked lists and reports discrepancies.
 
-![](images/image-284.webp)
+![](images/image-284.webp){: width="1704" height="1186" loading="lazy" decoding="async"}
 
 This DLL stands out because:
 - InLoad = False → means that the Windows loader never recorded loading it
@@ -115,11 +115,11 @@ This DLL stands out because:
 
 We can find the address by using `malfind`.
 
-![](images/image-285.webp)
+![](images/image-285.webp){: width="1488" height="31" loading="lazy" decoding="async"}
 
 This tells us the address is `0x980000`.
 
-![](images/image-286.webp)
+![](images/image-286.webp){: width="941" height="427" loading="lazy" decoding="async"}
 
 **Answer:** `0x980000`
 
@@ -182,4 +182,4 @@ Injected DLL   = missing from ALL 3 lists
 
 # Completion
 
-![](images/bb6421e6735ce32a8e04d7c7d26cb699ea32ef17528dc598d6276262c3fd713c.webp)
+![](images/bb6421e6735ce32a8e04d7c7d26cb699ea32ef17528dc598d6276262c3fd713c.webp){: width="1397" height="750" loading="lazy" decoding="async"}

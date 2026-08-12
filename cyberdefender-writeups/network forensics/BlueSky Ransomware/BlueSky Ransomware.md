@@ -18,7 +18,7 @@ Let's start with the `pcap` and look at the statistics to get the outline of wha
 ## Statistics
 Looking at `Statistics > Protocol Hierarchy` in wireshark, we will see that majority of the traffic captured is `TCP`.
 
-![](images/image-884.webp)
+![](images/image-884.webp){: width="1197" height="377" decoding="async"}
 
 *Protocol Hierarchy Statistics*
 
@@ -26,7 +26,7 @@ Notably, `6.0%` of the captured packets are tabular data streams and `12.8%` of 
 
 Let's look at `Statistics > Endpoints` to see which IPs are the most talkative in this capture.
 
-![](images/image-885.webp)
+![](images/image-885.webp){: width="829" height="147" loading="lazy" decoding="async"}
 
 *Endpoints Statistics*
 
@@ -35,7 +35,7 @@ These two IPs generated essentially all the traffic in the capture.
 
 Let's check what conversations were captured to see if we get more information about these IPs. To do that we just navigate to `Statistics > Conversations`.
 
-![](images/image-886.webp)
+![](images/image-886.webp){: width="993" height="116" loading="lazy" decoding="async"}
 
 *Conversations Statistics*
 
@@ -45,13 +45,13 @@ More interestingly, if we go to the `TCP` tab which shows the `TCP` sessions cap
 It is sending a single packet to `87.96.21.81` on different ports in quick succession with almost all of the sessions having a duration of ~`0.0000s`.
 This is highly characteristic of a port scan and should be investigated.
 
-![](images/image-887.webp)
+![](images/image-887.webp){: width="1739" height="890" loading="lazy" decoding="async"}
 
 *TCP Sessions Statistics*
 
 We can also see this as a sharp spike in traffic in `Statistic > I/O Graphs`.
 
-![](images/image-888.webp)
+![](images/image-888.webp){: width="1528" height="714" loading="lazy" decoding="async"}
 
 *I/O Graph Spike in Traffic*
 
@@ -69,7 +69,7 @@ The first thing I want to validate is if there was actually a port scan in the f
 We can get started by just clicking at the highest peak in the I/O Graphs since it is likely that the traffic would have spiked during a scan.
 This lands us in the following section,
 
-![](images/image-889.webp)
+![](images/image-889.webp){: width="1720" height="1070" loading="lazy" decoding="async"}
 
 *Packets in Spike of Traffic*
 
@@ -83,7 +83,7 @@ ip.src == 87.96.21.84 && tcp.flags.syn == 1
 
 which shows the following.
 
-![](images/image-890.webp)
+![](images/image-890.webp){: width="1717" height="733" loading="lazy" decoding="async"}
 
 *Threat actor scanning target*
 
@@ -96,7 +96,7 @@ tcp.flags.reset == 1 && tcp.flags.ack == 1 && ip.addr == 87.96.21.84
 
 Which greets us with a sea of red as shown below,
 
-![](images/image-891.webp)
+![](images/image-891.webp){: width="1718" height="1177" loading="lazy" decoding="async"}
 
 *Closed Port responses*
 
@@ -109,7 +109,7 @@ ip.addr==87.96.21.84 && tcp.flags.syn == 1 && tcp.flags.ack ==1
 
 Giving us,
 
-![](images/image-892.webp)
+![](images/image-892.webp){: width="1713" height="1045" loading="lazy" decoding="async"}
 
 *Exposed Ports*
 
@@ -127,25 +127,25 @@ Out of all of these ports, the one we want to chase down first is port `1433` be
 As discussed earlier the lead we want to chase first is traffic on port `1433` because its maps to `MSSQL`.
 Filtering for just `TCP` port 1433, we get the following,
 
-![](images/image-893.webp)
+![](images/image-893.webp){: width="1713" height="775" loading="lazy" decoding="async"}
 
 Looking at the traffic, we will immediately notice the `TLS` handshake. This can be problematic for us analyst because that would mean the actual application data is encrypted. However, if we scroll through the packets we can see that this is repeated multiple times and eventually starts an unencrypted session.
 
-![](images/image-894.webp)
+![](images/image-894.webp){: width="1716" height="1114" loading="lazy" decoding="async"}
 
 *Repeating short sessions with TLS*
 
 We will see a `TDS7 pre-login message` that is not followed by any `TLS`.
 The subsequent packets are all in plain text and one of them is a `TDS7 login` packet.
 
-![](images/image-895.webp)
+![](images/image-895.webp){: width="1679" height="243" loading="lazy" decoding="async"}
 
 *Unencrypted Session*
 
 We can follow this `TCP` stream to isolate the packets for analysis.
 Clicking into the `TDS7 login` packet reveals the values of its fields which are all in plaintext.
 
-![](images/image-896.webp)
+![](images/image-896.webp){: width="1714" height="1151" loading="lazy" decoding="async"}
 
 *Login packet field values*
 
@@ -158,7 +158,7 @@ Looking at the `Response` packet that comes after, the threat actor is successfu
 >While `sa` is an acronym for system administrator, the context of the account matters. The system administrator here is purely for the Microsoft SQL Server. This means that that account has unfettered administrative access across the entire database engine/instance. This is NOT the same as the Windows local Administrators group.
 
 
-![](images/image-897.webp)
+![](images/image-897.webp){: width="1270" height="985" loading="lazy" decoding="async"}
 
 *Successful login*
 
@@ -169,7 +169,7 @@ This represents a severe misconfiguration vulnerability where
 
 After the successful login, the actor issues an SQL query.
 
-![](images/image-898.webp)
+![](images/image-898.webp){: width="978" height="110" loading="lazy" decoding="async"}
 
 *Query Executed*
 
@@ -178,7 +178,7 @@ This query changes server-wide configuration options to enable `show advanced op
 This a common attack chain where the actor is seeking to obtain a windows shell to execute arbitrary OS commands.
 Looking at the response packet after the command was issued, will tell us that the reconfiguration was a success.
 
-![](images/image-899.webp)
+![](images/image-899.webp){: width="1863" height="809" loading="lazy" decoding="async"}
 
 *Successful ReturnStatus for Command*
 
@@ -199,14 +199,14 @@ For now, we will just assume the account is unprivileged as we do not have addit
 
 After the initial access and configuration tampering, the actor will execute a series of SQL queries which are visible in the network capture.
 
-![](images/image-900.webp)
+![](images/image-900.webp){: width="1860" height="1006" loading="lazy" decoding="async"}
 
 *Series of SQL Queries*
 
 The number of queries executed as well as the quirks Wireshark has with viewing the content in packets makes analysing the queries excruciating. Thankfully, NetworkMiner handles this much better.
 If we open this `pcap` in NetworkMiner and navigate to the `Parameters` tab we will see every single SQL query executed in a nice view.
 
-![](images/image-901.webp)
+![](images/image-901.webp){: width="1633" height="1216" loading="lazy" decoding="async"}
 
 *Queries executed*
 
@@ -235,7 +235,7 @@ This gives us a full picture and it tells us the threat actor is first, transmit
 To understand the subsequent `vbs` file that was created, let's isolate just the code and format it.
 To do that we first just copy the parameter values of the last 3 lines and write it into a file.
 
-![](images/image-902.webp)
+![](images/image-902.webp){: width="948" height="188" loading="lazy" decoding="async"}
 
 *Copy last 3 queries parameter values*
 
@@ -249,7 +249,7 @@ sed -i 's/^cscript.*$//;/^$/d' dirty.vbs && cat dirty.vbs #remove the final line
 
 This gets us the following,
 
-![](images/image-903.webp)
+![](images/image-903.webp){: width="1726" height="1176" loading="lazy" decoding="async"}
 
 *Formatted Code*
 
@@ -262,7 +262,7 @@ The code reveals
 We can also verify that the transmitted bytes is actually bytes of an executable by going to the very first `EXEC xp_cmdshell` command and base64 decoding it.
 Which shows the first two bytes of the transmitted payload is `MZ`, the magic bytes for a dos executable.
 
-![](images/image-904.webp)
+![](images/image-904.webp){: width="638" height="288" loading="lazy" decoding="async"}
 
 *DOS executable magic bytes*
 
@@ -276,20 +276,20 @@ We can verify this by filtering for `tds.type==1` and looking at the last entry.
 Filtering for `frame.number>=3149 && TCP` will show us the traffic captured after `LkUYP.exe` has ran.
 We will see that the target server connects back to the threat actor on port 443 and completes a TCP handshake.
 
-![](images/image-905.webp)
+![](images/image-905.webp){: width="1722" height="925" loading="lazy" decoding="async"}
 
 *TCP Traffic captured after frame 3149*
 
 Inspecting the packets after the TCP handshake, we will find majority of it looks like raw bytes.
 
-![](images/image-906.webp)
+![](images/image-906.webp){: width="1335" height="1217" loading="lazy" decoding="async"}
 
 *Data in TCP Stream*
 
 Furthermore, the length of most packets being almost the standard MTU implies that the actor is transmitting something large in this session and not issuing just simple commands.
 The immediate thought goes to executable and in fact, in frame `3166` we will see the reconstructed segment contains the magic bytes `MZ` and the text `This program cannot be run in DOS mode`.
 
-![](images/image-907.webp)
+![](images/image-907.webp){: width="1668" height="757" loading="lazy" decoding="async"}
 
 *DOS Executable being transmitted*
 
@@ -310,7 +310,7 @@ Unlike, the previous section, the data retrieved is in plaintext so the analysis
 
 Filtering with `http && ip.src==87.96.21.81` we can see all the HTTP requests made by the target.
 
-![](images/image-908.webp)
+![](images/image-908.webp){: width="1386" height="404" loading="lazy" decoding="async"}
 
 *HTTP requests made by target*
 
@@ -329,7 +329,7 @@ The scripts `Invoke-PowerDump.ps1` and `Invoke-SMBExec.ps1` are generic open sou
 ### Powershell Script: `checking.ps1`
 At the very top of this script are some defined variables.
 
-![](images/image-910.webp)
+![](images/image-910.webp){: width="1038" height="258" loading="lazy" decoding="async"}
 
 *Defined script variables*
 
@@ -351,7 +351,7 @@ This script also has the following defined function names and summary of their f
 
 Let's have a closer look at the `StopAV` function which impairs the host defences.
 
-![897](images/image-912.webp)
+![897](images/image-912.webp){: width="1087" height="947" loading="lazy" decoding="async"}
 
 *Code of `StopAV`*
 
@@ -373,7 +373,7 @@ Every powershell action also has the argument `-ErrorAction SilentlyContinue` wh
 
 At the bottom of the script we will see code that calls these defined functions, as shown below.
 
-![681](images/image-909.webp)
+![681](images/image-909.webp){: width="898" height="909" loading="lazy" decoding="async"}
 
 *Main code of `checking.ps1`*
 
@@ -392,7 +392,7 @@ Therefore, this script performs reconnaissance/staging by checking if it is runn
 ### Powershell script: `del.ps1`
 The code for this script is relatively simple, it simply defines a list of common analysis tools like `Procmon` and `ProcessHacker` then kills them. This is a rudimentary attempt at evading analysis.
 
-![](images/image-913.webp)
+![](images/image-913.webp){: width="1208" height="362" loading="lazy" decoding="async"}
 
 *Code of `del.ps1`*
 
@@ -401,7 +401,7 @@ This script is the most interesting because it contains the code that actually l
 
 At the very start of the script it defines a few variables and invokes a few expressions.
 
-![](images/image-914.webp)
+![](images/image-914.webp){: width="1487" height="442" loading="lazy" decoding="async"}
 
 *Script variables of `ichigo-lite.ps1`*
 
@@ -410,7 +410,7 @@ The script starts off by downloading two other powershell scripts from the C2 se
 It then pulls another text file from the C2 server `extracted_hosts.txt`, which contains a list of Host IPs.
 After pulling the file it extracts the contents of the file into `$hostsContent`.
 
-![](images/image-916.webp)
+![](images/image-916.webp){: width="556" height="184" loading="lazy" decoding="async"}
 
 *Contents of `extracted_hosts.txt`*
 
@@ -431,7 +431,7 @@ It also loads the content of `C:\ProgramData\hashes.txt` into `$hashesContent`.
 
 With all that setup it now continues into the main logic of the script as shown below,
 
-![](images/image-917.webp)
+![](images/image-917.webp){: width="966" height="840" loading="lazy" decoding="async"}
 
 *Main logic of `ichigo-lite.ps1`*
 
@@ -457,26 +457,26 @@ Let's instead use OSINT to determine the purpose of this file.
 
 Let's grab the SHA256 hash of this file.
 
-![](images/image-918.webp)
+![](images/image-918.webp){: width="1381" height="166" loading="lazy" decoding="async"}
 
 *Getting SHA256 hash of file*
 
 Now let's pass this hash to VirusTotal to see if any vendors have flagged this.
 A [report](https://www.virustotal.com/gui/file/3e035f2d7d30869ce53171ef5a0f761bfb9c14d94d9fe6da385e20b8d96dc2fb/detection) is generated and it states this file is a known ransomware executable with high confidence.
 
-![](images/image-919.webp)
+![](images/image-919.webp){: width="1399" height="932" loading="lazy" decoding="async"}
 
 *VirusTotal Report*
 
 If we go under `Community` we can also find the [executive report](https://www.joesandbox.com/analysis/1891032/0/executive) on `joesandbox` which states that this malware name is `BlueSky` and classifies it as `Ransomware`.
 
-![](images/image-921.webp)
+![](images/image-921.webp){: width="1391" height="982" loading="lazy" decoding="async"}
 
 *Executive Report from JOESandbox*
 
 Scrolling down in this executive report we will see that the ransomware drops a note named `# DECRYPT FILES BLUESKY #` and also has capabilities to exploit SMB.
 
-![](images/image-920.webp)
+![](images/image-920.webp){: width="1295" height="342" loading="lazy" decoding="async"}
 
 Therefore, `javaw.exe` is a ransomware executable of malware family `BlueSky`.
 
@@ -491,7 +491,7 @@ These sources are `PowerShell(PowerShell)` and `MSSQLSERVER`.
 ### Windows Event Log: MSSQLSERVER
 Let's filter for `Source` as `MSSQLSERVER` and sort by `Date and Time` descending.
 
-![](images/image-924.webp)
+![](images/image-924.webp){: width="941" height="533" loading="lazy" decoding="async"}
 
 *Filtered Log View*
 
@@ -500,7 +500,7 @@ Searching for this Event ID leads us to this [page](https://learn.microsoft.com/
 
 Clicking into the general view of any of the logs will show that `87.96.21.84` failed to authenticate on the `MSSQL Server` with username `sa`.
 
-![](images/image-925.webp)
+![](images/image-925.webp){: width="1177" height="368" loading="lazy" decoding="async"}
 
 Furthermore, in the log entries, we will also see Event ID 18454.
 This Event ID corresponds to a successful login and only shows up after a large number of failed authentication attempts were made.
@@ -508,7 +508,7 @@ This Event ID corresponds to a successful login and only shows up after a large 
 Therefore, putting it all together, the actor, `87.96.21.84`, was trying to hack into the `sa` account.
 This also explains why there were so many repeated short encrypted TCP sessions being initiated by the threat actor to the `MSSQL` server.
 
-![](images/image-926.webp)
+![](images/image-926.webp){: width="1197" height="545" loading="lazy" decoding="async"}
 
 *Actor brute forcing password*
 
@@ -516,13 +516,13 @@ Unfortunately, there are no more logs of interest after the attacker successfull
 ### Windows Event Log: PowerShell(PowerShell)
 Let's filter for `Source` as `PowerShell (PowerShell)` and sort by descending `Date and Time` to view the most recent events first. Let's further filter for just Event ID 400 which tells us how and when powershell was invoked.
 
-![](images/image-927.webp)
+![](images/image-927.webp){: width="1186" height="550" loading="lazy" decoding="async"}
 
 *Filtered Log View*
 
 The first entry is interesting because the `HostName` is `MSFConsole` whereas the `HostApplication` is `winlogon.exe`. This means that an `MSFConsole` payload was injected into `winlogon.exe`.
 
-![](images/image-928.webp)
+![](images/image-928.webp){: width="1179" height="575" loading="lazy" decoding="async"}
 
 *Suspicious Log*
 
@@ -691,7 +691,7 @@ As established in the investigation, the JOESandbox report identifies the malwar
 
 # Completion
 
-![](images/image-929.webp)
+![](images/image-929.webp){: width="1290" height="892" loading="lazy" decoding="async"}
 
 I successfully completed BlueSky Ransomware Blue Team Lab at @CyberDefenders!
 https://cyberdefenders.org/blueteam-ctf-challenges/achievements/francisvil3213/bluesky-ransomware/

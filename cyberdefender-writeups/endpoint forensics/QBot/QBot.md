@@ -14,7 +14,7 @@ A company's security team detected unusual network activity linked to a potentia
 ## Finding Leads
 To get started on the investigation, let's gather some basic information about the memory dump.
 
-![](images/image-841.webp)
+![](images/image-841.webp){: width="1642" height="624" decoding="async"}
 
 *`windows.info.Info` output*
 
@@ -23,14 +23,14 @@ The memory dump is of a system running Windows 10 and the captured system time w
 Let's look for some leads to chase.
 Running `windows.pslist` gets us the following,
 
-![](images/image-838.webp)
+![](images/image-838.webp){: width="1629" height="539" loading="lazy" decoding="async"}
 
 *Snippet of `pslist` output*
 
 The output of the command is directed to a file ,`pslist.out`, so we do not need to keep rerunning the command.
 To get the low hanging fruit out of the way, let's `grep` for `cmd` and `powershell` to see if any of these processes were captured.
 
-![](images/image-839.webp)
+![](images/image-839.webp){: width="1006" height="49" loading="lazy" decoding="async"}
 
 *grep result*
 
@@ -41,14 +41,14 @@ One of the most prolific examples of which is `emotet`.
 
 Running `windows.cmdline` gets us the following,
 
-![](images/image-840.webp)
+![](images/image-840.webp){: width="2022" height="586" loading="lazy" decoding="async"}
 
 *Snippet of `cmdline` output*
 
 `cmdline` can give us an idea of how a program was invoked.
 Using `grep` to find `excel.exe` reveals that it was invoked with the argument `/dde`.
 
-![](images/image-842.webp)
+![](images/image-842.webp){: width="919" height="68" loading="lazy" decoding="async"}
 
 *`grep` of `excel`*
 
@@ -63,46 +63,46 @@ The facts gathered about `excel.exe` such as how it was invoked with `/dde` and 
 We can dump the files related to this process using the `windows.dumpfiles` plugin available in `Volatility3`.
 The reason for doing this is to see if we can further our investigation by checking if the process has any open handles to any files at the time of capture that could possibly be malicious.
 
-![](images/image-843.webp)
+![](images/image-843.webp){: width="1507" height="406" loading="lazy" decoding="async"}
 
 *Running `windows.dumpfiles`*
 
 After the plugin is done running, check the dumped files if any of them have an `excel` file extension.
 
-![](images/image-844.webp)
+![](images/image-844.webp){: width="1532" height="220" loading="lazy" decoding="async"}
 
 *Checking for excel files*
 
 From the output, `excel` had an open file handle to `Payment.xls`.
 Checking the location of this file on disk through the provided `windows.filescan.txt` artifact shows that this file was opened from the `\Users\PC-28\Downloads`.
 
-![](images/image-845.webp)
+![](images/image-845.webp){: width="1072" height="84" loading="lazy" decoding="async"}
 
 *Finding location of this file on disk*
 
 Let's retrieve the checksum of this file and use `OSINT` to check if there are any reports on this file.
 
-![](images/image-846.webp)
+![](images/image-846.webp){: width="860" height="69" loading="lazy" decoding="async"}
 
 *Checksum of `Payment.xls`*
 
 Submitting this hash to `VirusTotal` tells us that this file was flagged by 37 out of 62 security vendors as malicious.
 Most of which are labelling it as a downloader `trojan`.
 
-![](images/image-847.webp)
+![](images/image-847.webp){: width="1520" height="967" loading="lazy" decoding="async"}
 
 *`VirusTotal` report*
 
 Going under the `Behaviour` tab we will also see that it matches rule `MALWARE-CNC Win.Trojan.IcedID download attempt`.
 `IcedID` is a modular banking malware and is known to be downloaded by `emotet` in multiple campaigns ([Source](https://attack.mitre.org/software/S0483/)) .
 
-![](images/image-848.webp)
+![](images/image-848.webp){: width="795" height="221" loading="lazy" decoding="async"}
 
 *Rule matching*
 
 Under `Network Communication > IP Traffic` is a list of IPs that the malware contacts as well as the port used.
 
-![](images/image-849.webp)
+![](images/image-849.webp){: width="250" height="171" loading="lazy" decoding="async"}
 
 *List of IPs*
 
@@ -117,7 +117,7 @@ The connections we are looking for are connections made to the following `IP:POR
 The provided artifacts include a `windows.netscan.txt`.
 A grep of the netscan file shows that the end point has connected to 2 of the 3 known malicious IPs.
 
-![](images/image-850.webp)
+![](images/image-850.webp){: width="1409" height="106" loading="lazy" decoding="async"}
 
 *`grep` of netscan file*
 
@@ -181,7 +181,7 @@ The technical overlaps and similarities are likely why there was a rule match fo
 
 This is trivially answered using the `VirusTotal` report by navigating to `Details`, which shows the following,
 
-![](images/image-852.webp)
+![](images/image-852.webp){: width="1443" height="1025" loading="lazy" decoding="async"}
 
 *Creation Time*
 
@@ -190,7 +190,7 @@ This is trivially answered using the `VirusTotal` report by navigating to `Detai
 
 # Completion
 
-![](images/image-851.webp)
+![](images/image-851.webp){: width="1514" height="707" loading="lazy" decoding="async"}
 
 I successfully completed QBot Blue Team Lab at @CyberDefenders!
 https://cyberdefenders.org/blueteam-ctf-challenges/achievements/francisvil3213/qbot/

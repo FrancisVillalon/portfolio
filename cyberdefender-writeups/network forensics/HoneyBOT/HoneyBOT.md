@@ -17,7 +17,7 @@ The investigation begins with triage of this capture file to scope the incident 
 ## Triage
 The protocol hierarchy statistics, viewed under `Statistics > Protocol Hierarchy Statistics`, reveal the following,
 
-![](images/image-809.webp)
+![](images/image-809.webp){: width="1712" height="461" decoding="async"}
 
 *Protocol hierarchy statistics*
 
@@ -28,7 +28,7 @@ The protocol hierarchy statistics, viewed under `Statistics > Protocol Hierarchy
 
 To identify what parties were involved, endpoint analysis was performed next.
 
-![](images/image-810.webp)
+![](images/image-810.webp){: width="1474" height="533" loading="lazy" decoding="async"}
 
 *Endpoint statistics*
 
@@ -38,14 +38,14 @@ The provided capture is framed as `highlighting attacker's interaction with hone
 
 With the initial roles established, focus turned to conversation-level metrics to confirm the nature of the interaction between the attacker and the victim.
 
-![](images/image-811.webp)
+![](images/image-811.webp){: width="1631" height="514" loading="lazy" decoding="async"}
 
 *Conversation statistics*
 
 The duration of the conversation between `98.114.205.102` and `192.150.11.111` lasted `16.2192` seconds.
 Furthermore, 5 `TCP` sessions were captured on ports `445`, `1957`, `1080` and `8884`.
 
-![](images/image-812.webp)
+![](images/image-812.webp){: width="1902" height="224" loading="lazy" decoding="async"}
 
 *Captured `TCP` sessions*
 
@@ -86,7 +86,7 @@ Together, this points to an intrusion where `SMB` was used as the initial access
 `smb` as determined from the triage was the first protocol used in the conversation between the two captured endpoints.
 The `smb` or `smb2` traffic reveal anomalous traffic where the attacker sent a request for `DsRoleUpgradeDownlevelServer` with a frame length of 3208 bytes after connecting to `\lsarpc`.
 
-![](images/image-814.webp)
+![](images/image-814.webp){: width="1704" height="403" loading="lazy" decoding="async"}
 
 *Anomalous `smb` traffic*
 
@@ -95,14 +95,14 @@ This is a buffer overflow exploit that allows for arbitrary code execution via a
 
 The `tcp` stream reveals a long line of padding using `ascii` 1.
 
-![](images/image-815.webp)
+![](images/image-815.webp){: width="1158" height="979" loading="lazy" decoding="async"}
 
 *`tcp` stream 1*
 
 Viewing this stream as raw bytes will reveal a long section of bytes of value `0x90` which is the op code for `nop`.
 There is a section of bytes that looks like actual data sandwiched in between the large block of `nop` op codes.
 
-![](images/image-816.webp)
+![](images/image-816.webp){: width="1361" height="1163" loading="lazy" decoding="async"}
 
 *nop sled*
 
@@ -112,19 +112,19 @@ Saving the conversation, particularly the traffic from `98.114.205.102` to `192.
 The output was saved as `raw.bin`.
 The dump is then passed to `scdbg` with the following parameters,
 
-![](images/image-817.webp)
+![](images/image-817.webp){: width="683" height="561" loading="lazy" decoding="async"}
 
 *scdbg configuration*
 
 This will yield the following,
 
-![](images/image-819.webp)
+![](images/image-819.webp){: width="649" height="194" loading="lazy" decoding="async"}
 
 *scdbg results*
 
 The first results, at index `0` which corresponds to offset `0x3f5`, is the shell code we are looking for and it reveals the following,
 
-![](images/image-820.webp)
+![](images/image-820.webp){: width="652" height="1095" loading="lazy" decoding="async"}
 
 *`scdbg` report and dump*
 
@@ -150,7 +150,7 @@ Therefore, we can find the exact command issued by the threat actor in plain tex
 
 By using the filter `tcp.flags.push == 1` we can see the plain text commands that the attacker issued.
 
-![](images/image-826.webp)
+![](images/image-826.webp){: width="1691" height="694" loading="lazy" decoding="async"}
 
 *command issued by attacker*
 
@@ -182,19 +182,19 @@ After execution, the script deletes itself and runs the downloaded `ssms.exe`.
 
 Knowing that the victim connects back to the attacker on port 8884, the traffic is viewable in the `pcap` by filtering for `tcp.port == 8884`.
 
-![](images/image-829.webp)
+![](images/image-829.webp){: width="1704" height="569" loading="lazy" decoding="async"}
 
 *`TCP` Handshake completed*
 
 Following and retrieving the `TCP stream` will then give us
 
-![](images/image-830.webp)
+![](images/image-830.webp){: width="953" height="348" loading="lazy" decoding="async"}
 
 *`TCP` Stream*
 
 Which when decoded is the following set of commands
 
-![](images/image-831.webp)
+![](images/image-831.webp){: width="1370" height="790" loading="lazy" decoding="async"}
 
 *Decoded traffic*
 
@@ -209,7 +209,7 @@ The traffic on port `1080` was simply the raw file transfer for `ssms.exe`, not 
 
 This is evident in the network capture as well, where we will see that no known `SOCKS` fields are actually parsed by `Wireshark` but in the payload of the packet we will see the bytes of the `ssms.exe` file.
 
-![](images/image-832.webp)
+![](images/image-832.webp){: width="1681" height="1110" loading="lazy" decoding="async"}
 
 *`ssms.exe` being transferred*
 
@@ -222,7 +222,7 @@ _path == "files"
 
 Which gives us,
 
-![](images/image-827.webp)
+![](images/image-827.webp){: width="1145" height="503" loading="lazy" decoding="async"}
 
 *`ZUI` output*
 
@@ -231,7 +231,7 @@ The output tells us it is a `dos executable` which is in line with what we have 
 
 Passing the retrieved `sha1` hash , `ac3cdd673f5126bc49faa72fb52284f513929db4`, to `VirusTotal` yields the following report.
 
-![](images/image-828.webp)
+![](images/image-828.webp){: width="1427" height="876" loading="lazy" decoding="async"}
 
 *`VirusTotal` report*
 
@@ -253,7 +253,7 @@ objdump -D -b binary -m i386 --start-address=0x3f5 raw.unpack > asm.txt
 
 This creates a `asm.txt` containing the decoded assembly instructions.
 
-![](images/image-821.webp)
+![](images/image-821.webp){: width="1586" height="598" loading="lazy" decoding="async"}
 
 *decoded assembly instructions*
 
@@ -272,14 +272,14 @@ grep 'call' asm.txt -A 2
 ```
 
 
-![](images/image-824.webp)
+![](images/image-824.webp){: width="885" height="117" loading="lazy" decoding="async"}
 
 *results of grep*
 
 This makes a `jmp` to `0x5bd` which just calls `0x4b1`.
 Thereby, loading the memory address of the shell code into `edx`.
 
-![](images/image-825.webp)
+![](images/image-825.webp){: width="665" height="47" loading="lazy" decoding="async"}
 
 *instruction at `0x5bd`*
 
@@ -290,14 +290,14 @@ Given that we know the code accesses `PEB (fs30)`, the relevant assembly instruc
 grep 'fs.*30' asm.txt -A 10
 ```
 
-![](images/image-822.webp)
+![](images/image-822.webp){: width="1020" height="329" loading="lazy" decoding="async"}
 
 *assembly instructions that accesses `fs30` *
 
 These instructions are a complete match to the ones found in this [document](https://archives.phrack.org/issues/62/7.txt) that details what is shell code, its uses and techniques.
 Specifically, sections `2.b.iv` and `2.b.v`.
 
-![](images/image-823.webp)
+![](images/image-823.webp){: width="750" height="805" loading="lazy" decoding="async"}
 
 *Documentation for how shell code uses `Kernel32` base memory*
 
@@ -336,7 +336,7 @@ As established in the triage, the target/victim address is `192.150.11.111`.
 
 We can check this [here](https://www.geolocation.com/?ip=98.114.205.102#ipresult).
 
-![](images/image-835.webp)
+![](images/image-835.webp){: width="1046" height="1030" loading="lazy" decoding="async"}
 
 *`Geolocation` search result*
 
@@ -349,7 +349,7 @@ We can check this [here](https://www.geolocation.com/?ip=98.114.205.102#ipresult
 
 As seen in the triage, under `Statistics > Conversation > TCP` in `Wireshark`, 5 `tcp` sessions were captured.
 
-![](images/image-812.webp)
+![](images/image-812.webp){: width="1902" height="224" loading="lazy" decoding="async"}
 
 *Captured `TCP` sessions*
 
@@ -361,7 +361,7 @@ As seen in the triage, under `Statistics > Conversation > TCP` in `Wireshark`, 5
 
 As seen in the triage, under `Statistics > Conversation > IPv4` in `Wireshark`, duration was `16` seconds.
 
-![](images/image-811.webp)
+![](images/image-811.webp){: width="1631" height="514" loading="lazy" decoding="async"}
 
 *Conversation statistics*
 
@@ -374,7 +374,7 @@ As seen in the triage, under `Statistics > Conversation > IPv4` in `Wireshark`, 
 
 From the analysis of the network capture we found the exploit is `CVE-2003-0533`.
 
-![](images/image-814.webp)
+![](images/image-814.webp){: width="1704" height="403" loading="lazy" decoding="async"}
 
 *Anomalous `smb` traffic*
 
@@ -425,7 +425,7 @@ Therefore, the attacker must have been listening on port `8884`.
 
 On the `VirusTotal` report, navigating to `Details` will show the following,
 
-![](images/image-834.webp)
+![](images/image-834.webp){: width="1245" height="923" loading="lazy" decoding="async"}
 
 *Report details*
 
@@ -467,7 +467,7 @@ The shell codes know where it is in memory by using the `GetPC` technique which 
 
 # Completion
 
-![](images/image-833.webp)
+![](images/image-833.webp){: width="1545" height="795" loading="lazy" decoding="async"}
 
 I successfully completed HoneyBOT Blue Team Lab at @CyberDefenders!
 https://cyberdefenders.org/blueteam-ctf-challenges/achievements/francisvil3213/honeybot/

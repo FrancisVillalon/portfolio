@@ -46,7 +46,7 @@ Install Ubuntu Server 22.04.5 using default options.
 
 Set a static IP on DMZ_NET before proceeding.
 
-![](../_attachments/caf4d0ea878193ef812cdb0f35a749472e9c11360b275c12b24c5b5f2b944f20.webp)
+![](../_attachments/caf4d0ea878193ef812cdb0f35a749472e9c11360b275c12b24c5b5f2b944f20.webp){: width="431" height="282" decoding="async"}
 
 ### Update & Upgrade
 
@@ -71,20 +71,20 @@ sudo reboot
 
 Copy the application source code onto the server at `/opt/resumeapp`.
 
-![](../_attachments/e61eb092b1145035989f2f2ec4708aeae3bdc2249518172430a92605780dd315.webp)
+![](../_attachments/e61eb092b1145035989f2f2ec4708aeae3bdc2249518172430a92605780dd315.webp){: width="819" height="50" loading="lazy" decoding="async"}
 
 ### Backend — Python 3.14
 
 Ubuntu 22.04 does not ship Python 3.14. Add the **deadsnakes** PPA first.
 
-![](../_attachments/092121fe9b845d09453e1ae31a723179726c7c3707b96a84171d2b63b5b6b510.webp)
+![](../_attachments/092121fe9b845d09453e1ae31a723179726c7c3707b96a84171d2b63b5b6b510.webp){: width="675" height="34" loading="lazy" decoding="async"}
 
 ```bash
 sudo apt update
 sudo apt install -y python3.14
 ```
 
-![](../_attachments/2403dd8dffb7cb546605c8db80cb3d9290cc19f3900ab873e5585b0eed164a0f.webp)
+![](../_attachments/2403dd8dffb7cb546605c8db80cb3d9290cc19f3900ab873e5585b0eed164a0f.webp){: width="772" height="56" loading="lazy" decoding="async"}
 
 Create a virtual environment and install dependencies:
 
@@ -121,11 +121,11 @@ Create helper scripts to manage the application processes.
 
 **Start script:**
 
-![](../_attachments/45f9480abb5f4b48b820d11ab699fbee6610f9becc61aa8deda1733e6613d387.webp)
+![](../_attachments/45f9480abb5f4b48b820d11ab699fbee6610f9becc61aa8deda1733e6613d387.webp){: width="762" height="431" loading="lazy" decoding="async"}
 
 **Stop script:**
 
-![](../_attachments/39083f81424e322ec2ec5f2bd706e4ca4d4457c6ecf3fcb254b49a4c00e554af.webp)
+![](../_attachments/39083f81424e322ec2ec5f2bd706e4ca4d4457c6ecf3fcb254b49a4c00e554af.webp){: width="370" height="153" loading="lazy" decoding="async"}
 
 ---
 
@@ -135,7 +135,7 @@ Two rule changes are required to expose AGENTICAI-01 to WAN_NET and allow its Wa
 
 ### EDGE-RTR01 iptables
 
-![](../_attachments/ec02bc1b6855c06e21e6b7851cb4314d8b2a95da6f6ed128eb901902a03619c7.webp)
+![](../_attachments/ec02bc1b6855c06e21e6b7851cb4314d8b2a95da6f6ed128eb901902a03619c7.webp){: width="798" height="391" loading="lazy" decoding="async"}
 
 Two rules were added:
 
@@ -146,7 +146,7 @@ Two rules were added:
 
 ### pfSense
 
-![](../_attachments/64a273c591984f2cdc27a43560e6602d180adce95f359c9572292694e91a0370.webp)
+![](../_attachments/64a273c591984f2cdc27a43560e6602d180adce95f359c9572292694e91a0370.webp){: width="1044" height="238" loading="lazy" decoding="async"}
 
 A firewall rule on the WAN interface (which faces DMZ_NET) permits TCP traffic from `192.168.10.6` to WAZUH-SIEM01 (`192.168.20.20`) on ports 1514–1515:
 
