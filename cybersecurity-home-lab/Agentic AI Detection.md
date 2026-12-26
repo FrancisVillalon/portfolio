@@ -8,6 +8,7 @@ tags:
   - incident-response
   - prompt-injection
   - wazuh
+  - suricata
 status: complete
 ---
 

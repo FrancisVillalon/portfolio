@@ -1,0 +1,30 @@
+{%- comment -%}
+Works out how a page appears on the site. Usage: {% include meta.html p=page %}
+Sets m_sec, m_sub, m_title, m_sum, m_tools (a|b|c), m_tags (a|b|c), m_lab.
+Hashtags come from the first line of the page, or from "tags" in its front matter.
+{%- endcomment -%}
+{%- assign p = include.p -%}
+{%- assign m_dir = p.path | split: "/" | first -%}
+{%- assign m_pf = site.data.platforms[m_dir] -%}
+{%- assign m_sec = m_pf.name | default: m_dir -%}
+{%- assign m_lab = m_pf.lab | default: false -%}
+{%- assign m_sub = p.topic | default: m_pf.topic | default: p.parent -%}
+{%- if p.incident -%}{%- assign m_sub = "Incidents" -%}{%- endif -%}
+{%- assign m_title = p.incident_title | default: p.list_title | default: p.title -%}
+{%- assign m_sum = p.summary | default: site.data.summaries[p.title] | default: "" -%}
+{%- assign m_first = p.content | slice: 0, 1500 | strip_html | strip | newline_to_br | split: "<br />" | first | strip -%}
+{%- assign m_c1 = m_first | slice: 0, 1 -%}{%- assign m_c2 = m_first | slice: 1, 1 -%}
+{%- assign m_raw = "" | split: "" -%}
+{%- if m_c1 == "#" and m_c2 != " " and m_c2 != "#" -%}{%- assign m_raw = m_first | split: " " -%}{%- endif -%}
+{%- if p.tags -%}{%- assign m_raw = m_raw | concat: p.tags -%}{%- endif -%}
+{%- assign m_tools = "|" -%}{%- assign m_tags = "|" -%}
+{%- for t in m_raw -%}
+  {%- assign tag = t | remove_first: "#" -%}{%- assign key = tag | downcase -%}
+  {%- assign tag_in = "|" | append: tag | append: "|" -%}
+  {%- unless m_tags contains tag_in -%}{%- assign m_tags = m_tags | append: tag | append: "|" -%}{%- endunless -%}
+  {%- assign tool = site.data.tools[key] -%}
+  {%- if tool -%}
+    {%- assign tool_in = "|" | append: tool | append: "|" -%}
+    {%- unless m_tools contains tool_in -%}{%- assign m_tools = m_tools | append: tool | append: "|" -%}{%- endunless -%}
+  {%- endif -%}
+{%- endfor -%}

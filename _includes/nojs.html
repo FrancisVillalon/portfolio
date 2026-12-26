@@ -1,0 +1,4 @@
+<h1>{{ page.title }}</h1>
+<ul>{% assign all = site.pages | where_exp: "x", "x.title" %}{% for x in all %}{% assign dir = x.path | split: "/" | first %}{% if site.data.platforms[dir] %}{% unless x.has_children %}
+<li><a href="{{ x.url | relative_url }}">{{ x.title }}</a></li>{% endunless %}{% endif %}{% endfor %}
+</ul>

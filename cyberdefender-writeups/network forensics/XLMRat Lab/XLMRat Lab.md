@@ -7,7 +7,7 @@ difficulty: Easy
 date: 2026-06-12
 ---
 
-#network-forensics #python3 #cyberdefender-easy #virusTotal #powershell #wireshark #finished #reviewed #remnux
+#network-forensics #python3 #cyberdefender-easy #virusTotal #powershell #wireshark #CyberChef #finished #reviewed #remnux
 
 # Scenario
 

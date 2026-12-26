@@ -1,0 +1,13 @@
+# Top-level folder -> how it appears on the site.
+# For a new CTF platform, add its folder here. "topic" is only needed when its
+# pages have no topic folder of their own (their "parent" is used otherwise).
+cyberdefender-writeups:
+  name: CyberDefenders
+memlabs-writeups:
+  name: MemLabs
+  topic: Endpoint Forensics
+  series: true          # numbered, so pages get Previous / Next
+cybersecurity-home-lab:
+  name: Home lab
+  topic: Infrastructure
+  lab: true

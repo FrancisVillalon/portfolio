@@ -4,6 +4,8 @@ parent: MemLabs
 nav_order: 3
 ---
 
+#volatility2 #steghide #python
+
 # Challenge Description
 
 A malicious script encrypted a very secret piece of information I had on my system. Can you recover the information for me please?

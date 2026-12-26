@@ -4,6 +4,8 @@ parent: MemLabs
 nav_order: 5
 ---
 
+#volatility2 #python #x64dbg
+
 # Challenge Description
 
 We received this memory dump from our client recently. Someone accessed his system when he was not there and he found some rather strange files being accessed. Find those files and they might be useful. I quote his exact statement,

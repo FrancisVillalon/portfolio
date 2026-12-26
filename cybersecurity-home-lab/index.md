@@ -47,7 +47,7 @@ The lab focuses on an on-premises enterprise network emulating a small organizat
 3.  **Edge Services:** Utilize an upstream **Edge Router** for NAT and DNS resolution for the DMZ.
 4.  **Identity Management:** Establish an **Active Directory (AD)** domain for centralized endpoint management.
 5.  **Security Monitoring (Wazuh):** Deploy **Wazuh** for endpoint detection, alert generation, and correlation across the environment.
-6. **Security Monitoring (Suricata):** A **Network TAP** (SURICATA-BR01) sits inline between PFSENSE-FW01, capturing all the network traffic in LAN_NET. This will provide NIDS. In the DMZ_NET 
+6. **Security Monitoring (Suricata):** A **Network TAP** (SURICATA-BR01) sits inline between PFSENSE-FW01 and the LAN, capturing all LAN_NET traffic and providing NIDS coverage. In the DMZ_NET, Suricata runs directly on EDGE-RTR01.
 7.  **Vulnerability Management:** Use **Nessus** to identify and prioritize remediation of system misconfigurations.
 8.  **Attack Simulation:** Execute external threat scenarios originating from WAN_NET against lab infrastructure and the DMZ-hosted agentic AI application to validate detection and prevention controls.
 9.  **Agentic AI Security Research:** Deploy `AGENTICAI-01` — an intentionally vulnerable agentic AI application — in the DMZ and systematically explore its attack surface, including prompt injection, tool abuse, and privilege escalation through AI-driven actions.
@@ -177,17 +177,3 @@ Wazuh groups allow a single `agent.conf` to be pushed uniformly to all agents in
 
 > [!NOTE]
 > WAZUH-SIEM01 is agent ID `000` — the manager itself. It cannot be assigned to a group and is configured directly on the host.
-
----
-
-## Future Roadmap
-
-> [!NOTE]
-> **Backlog & Enhancements**
-> - [ ] Evaluate VyOS as an alternative edge router. Current implementation is just a simple ubuntu server that forwards logs. IPs are set statically in DMZ so no DHCP implemented.
-> - [ ] Implement RADIUS/NPS for pfSense authentication.
-> - [ ] Deploy WSUS for lateral movement research (Update Injection).
-> - [ ] Add AI enrichment to SIEM logs or maybe n8n pipeline (SOAR) -> AI on Blue Team
-> - [ ] Security Monitoring (ELK): Deploy an ELK stack (Elasticsearch, Logstash, Kibana) with Beats agents and Sysmon for log ingestion, enrichment, and visualization.
-> - [ ] Work through the CIS Benchmarks for the critical devices in the lab
-> - [ ] Integrate YARA scanning, post-incident enhancement

@@ -1,0 +1,35 @@
+{%- comment -%}
+A writeup, a lab machine or one stage of an incident. The Markdown is shown as
+written. Only the hashtag line, and a first heading that just repeats the page
+title, are left out, and headings are shifted so the page title is the only h1.
+{%- endcomment -%}
+{%- assign body = content | strip -%}
+{%- assign start = body | slice: 0, 4 -%}{%- assign next = body | slice: 4, 1 -%}
+{%- if start == "<p>#" and next != " " -%}{%- assign cut = body | split: "</p>" | first | append: "</p>" -%}{%- assign body = body | remove_first: cut | strip -%}{%- endif -%}
+{%- assign start = body | slice: 0, 3 -%}
+{%- if m_lab and page.incident == nil and start == "<h1" -%}{%- assign cut = body | split: "</h1>" | first | append: "</h1>" -%}{%- assign body = body | remove_first: cut | strip -%}{%- endif -%}
+{%- if body contains "<h1" -%}{%- assign body = body | replace: "<h5", "<h6" | replace: "</h5>", "</h6>" | replace: "<h4", "<h5" | replace: "</h4>", "</h5>" | replace: "<h3", "<h4" | replace: "</h3>", "</h4>" | replace: "<h2", "<h3" | replace: "</h2>", "</h3>" | replace: "<h1", "<h2" | replace: "</h1>", "</h2>" -%}{%- endif -%}
+{%- assign root = "/ctf-writeups/" | relative_url -%}
+{%- assign date = page.incident_date | default: page.date -%}
+{%- assign tools = m_tools -%}
+{%- if page.incident -%}{%- assign stages = site.pages | where: "incident", page.incident | sort: "stage_order" -%}{%- assign tools = "|" -%}{%- for y in stages -%}{%- include meta.html p=y -%}{%- assign tools = tools | append: m_tools -%}{%- endfor -%}{%- include meta.html p=page -%}{%- endif -%}
+{%- assign tools = tools | split: "|" | uniq | join: "|" | remove_first: "|" | split: "|" -%}
+<nav class="crumbs" aria-label="Location">{% if m_lab %}<span><a href="{{ '/home-lab/' | relative_url }}">Home lab</a><i>/</i></span>{% else %}<span><a href="{{ root }}">CTF writeups</a><i>/</i></span><span><a href="{{ root }}?platform={{ m_sec | url_encode }}">{{ m_sec }}</a><i>/</i></span>{% if m_sub %}<span><a href="{{ root }}?topic={{ m_sub | url_encode }}">{{ m_sub }}</a><i>/</i></span>{% endif %}{% endif %}<span>{% if page.incident %}incident-{% if page.incident < 10 %}0{% endif %}{{ page.incident }}{% else %}{{ m_title }}{% endif %}</span></nav>
+<div class="cols"><aside id="side" class="side" hidden></aside>
+<article>
+<h1>{{ m_title }}</h1>
+<dl class="facts">
+{% if page.incident %}<div><dt>ID</dt><dd>incident-{% if page.incident < 10 %}0{% endif %}{{ page.incident }}</dd></div><div><dt>Status</dt><dd>{{ page.incident_status }}</dd></div>
+{% assign box = site.pages | where: "title", page.target | first %}<div><dt>Target</dt><dd>{% if box %}<a href="{{ box.url | relative_url }}">{{ page.target }}</a>{% else %}{{ page.target }}{% endif %}</dd></div>{% endif %}
+{% if page.difficulty %}<div><dt>Difficulty</dt><dd>{{ page.difficulty }}</dd></div>{% endif %}
+{% if date %}<div><dt>{% if page.incident %}Date{% else %}Published{% endif %}</dt><dd>{{ date | date: "%-d %b %Y" }}</dd></div>{% endif %}
+{% if page.tactics %}<div><dt>Tactics</dt><dd>{{ page.tactics | join: ", " }}</dd></div>{% endif %}
+{% if tools.size > 0 %}<div><dt>Tools</dt><dd>{{ tools | join: ", " }}</dd></div>{% endif %}
+</dl>
+{% if page.incident %}<nav class="parts" aria-label="Incident reports">{% for y in stages %}<a href="{{ y.url | relative_url }}"{% if y.url == page.url %} aria-current="page"{% endif %}>{{ y.stage }}</a>{% endfor %}</nav>{% endif %}
+<nav id="bar" class="bar1" aria-label="On this page" hidden></nav>
+<div class="body">
+{{ body }}
+</div>
+<nav id="steps" class="stepnav" aria-label="Previous and next" hidden></nav>
+</article></div>

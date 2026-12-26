@@ -7,7 +7,7 @@ difficulty: Medium
 date: 2026-07-04
 ---
 
-#cyberdefender-medium #zui/brim #wireshark #scdbg #network-forensics #finished #reviewed
+#cyberdefender-medium #zui/brim #wireshark #scdbg #network-forensics #VirusTotal #finished #reviewed
 # Scenario
 A PCAP analysis exercise highlighting attacker's interactions with honeypots and how automatic exploitation works.. (Note that the IP address of the victim has been changed to hide the true location.)
 

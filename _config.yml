@@ -3,24 +3,49 @@ description: CTF writeups, self-study labs, and home lab documentation covering 
 url: "https://fdv.sh"
 baseurl: ""
 
-# Pinned to a release tag on purpose. Without a ref, jekyll-remote-theme
-# downloads the theme repo's main-branch HEAD on every build, so each push
-# would ship whatever unreleased JS/CSS happened to land upstream that day.
-remote_theme: just-the-docs/just-the-docs@v0.12.0
+# The design lives in _layouts, _includes and assets. No remote theme is used.
+theme: null
 
-plugins:
-  - jekyll-remote-theme
-
-color_scheme: dark
-search_enabled: true
-heading_anchors: true
-nav_sort: case_insensitive
+# Shown first on the front page, by the title used in the lists.
+pinned:
+  - Prompt Injection
+  - BlueSky Ransomware
+  - Lab architecture
 
 defaults:
   - scope:
       path: ""
     values:
       layout: "default"
+  # The home lab overview is listed under its own name.
+  - scope:
+      path: "cybersecurity-home-lab/index.md"
+    values:
+      list_title: Lab architecture
+  - scope:
+      path: "cybersecurity-home-lab/infrastructure/index.md"
+    values:
+      kind: lab
+  # Incident 01. These details can also sit in each file's own front matter,
+  # which is how later incidents should do it.
+  - scope:
+      path: "cybersecurity-home-lab/Agentic AI Exploitation.md"
+    values: &incident01
+      incident: 1
+      incident_title: Prompt Injection
+      incident_date: 2026-04-15
+      incident_status: In progress
+      target: AGENTICAI-01
+      tactics: [Reconnaissance, Initial Access, Execution, Persistence, Command and Control]
+      summary: Prompt injection against an AI app in the DMZ, ending in a root shell. Then the investigation.
+      stage: Attack
+      stage_order: 1
+  - scope:
+      path: "cybersecurity-home-lab/Agentic AI Detection.md"
+    values:
+      <<: *incident01
+      stage: Detection and analysis
+      stage_order: 2
 
 # Jekyll excludes any folder starting with "_" by default (reserved for
 # _layouts, _includes, etc.). cybersecurity-home-lab/ ships its images in an
@@ -39,3 +64,5 @@ exclude:
   - "Gemfile.lock"
   - "docker-compose.yml"
   - "vendor/"
+  - "scripts/"
+  - "DEPLOY.md"

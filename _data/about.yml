@@ -1,0 +1,26 @@
+name: Francis Villalon
+focus: Digital forensics, incident response and threat hunting
+intro: I'm a cybersecurity engineer in Singapore. In my own time, I investigate attacks in my home lab, work through forensics and malware challenges, and write up how I solved them.
+background:
+  - name: Experience
+    items:
+      - title: Junior Cybersecurity Engineer
+        when: Jul 2026 – Present
+        where: Prudent Technologies and Consulting, Inc.
+      - title: Associate Software Developer
+        when: Jun 2022 – Oct 2022
+        where: Freeboh Innovations
+        note: Started as a software development intern. Built Python web scrapers to collect job postings, and an NLP workflow that rated how difficult each job was.
+  - name: Education
+    items:
+      - title: B.Sc. Computer Science (Cybersecurity), with Distinction
+        when: "2025"
+        where: University of Wollongong
+      - title: Diploma in Cybersecurity & Digital Forensics
+        when: "2022"
+        where: Nanyang Polytechnic
+  - name: Award
+    items:
+      - title: IRAS Gold Award
+        when: "2026"
+        where: Awarded to top-performing tech students at SIM-UOW

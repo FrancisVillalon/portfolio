@@ -7,7 +7,7 @@ difficulty: Easy
 date: 2026-07-10
 ---
 
-#cyberdefender-easy #threat-hunting #splunk #finished #reviewed
+#cyberdefender-easy #threat-hunting #splunk #VirusTotal #finished #reviewed
 # Scenario
 Unusual network activity has been detected within a university environment, indicating potential malicious intent. These anomalies, observed six hours ago, suggest the presence of command and control (C2) communications and other harmful behaviors within the network.
 

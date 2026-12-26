@@ -1,0 +1,17 @@
+---
+layout: null
+---
+{%- comment -%} Full text of every page, loaded only when someone searches. {%- endcomment -%}
+{
+{%- assign sep = "" -%}
+{%- for x in site.pages -%}
+{%- assign dir = x.path | split: "/" | first -%}
+{%- if x.title and site.data.platforms[dir] -%}
+{%- assign c = x.content -%}
+{%- unless c contains "</p>" -%}{%- assign c = c | markdownify -%}{%- endunless -%}
+{%- assign c = c | replace: "</", " </" | strip_html | normalize_whitespace -%}
+{{ sep }}{{ x.url | relative_url | jsonify }}:{{ c | jsonify }}
+{%- assign sep = "," -%}
+{%- endif -%}
+{%- endfor -%}
+}
