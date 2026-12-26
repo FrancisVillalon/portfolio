@@ -57,12 +57,7 @@ include:
   - "_attachments"
 
 exclude:
-  - "cyberdefender-writeups/under review/"
-  - ".claude/"
   - "README.md"
   - "Gemfile"
   - "Gemfile.lock"
-  - "docker-compose.yml"
   - "vendor/"
-  - "scripts/"
-  - "DEPLOY.md"
