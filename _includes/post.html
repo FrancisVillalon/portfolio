@@ -12,7 +12,8 @@ title, are left out, and headings are shifted so the page title is the only h1.
 {%- assign root = "/ctf-writeups/" | relative_url -%}
 {%- assign date = page.incident_date | default: page.date -%}
 {%- assign tools = m_tools -%}
-{%- if page.incident -%}{%- assign stages = site.pages | where: "incident", page.incident | sort: "stage_order" -%}{%- assign tools = "|" -%}{%- for y in stages -%}{%- include meta.html p=y -%}{%- assign tools = tools | append: m_tools -%}{%- endfor -%}{%- include meta.html p=page -%}{%- endif -%}
+{%- comment -%} An incident has no Tools row: attack and detection tools would be mixed. Its tags still feed the lists, filter and search. {%- endcomment -%}
+{%- if page.incident -%}{%- assign stages = site.pages | where: "incident", page.incident | sort: "stage_order" -%}{%- assign tools = "" -%}{%- endif -%}
 {%- assign tools = tools | split: "|" | uniq | join: "|" | remove_first: "|" | split: "|" -%}
 <nav class="crumbs" aria-label="Location">{% if m_lab %}<span><a href="{{ '/home-lab/' | relative_url }}">Home lab</a><i>/</i></span>{% else %}<span><a href="{{ root }}">CTF writeups</a><i>/</i></span><span><a href="{{ root }}?platform={{ m_sec | url_encode }}">{{ m_sec }}</a><i>/</i></span>{% if m_sub %}<span><a href="{{ root }}?topic={{ m_sub | url_encode }}">{{ m_sub }}</a><i>/</i></span>{% endif %}{% endif %}<span>{% if page.incident %}incident-{% if page.incident < 10 %}0{% endif %}{{ page.incident }}{% else %}{{ m_title }}{% endif %}</span></nav>
 <div class="cols"><aside id="side" class="side" hidden></aside>
