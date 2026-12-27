@@ -7,7 +7,8 @@ difficulty: Medium
 date: 2026-07-22
 ---
 
-#cyberdefender-medium #network-forensics #wireshark #NetworkMiner #VirusTotal #finished #reviewed
+#network-forensics #cyberdefender-medium #finished #reviewed #cyberchef #event-viewer #joe-sandbox #networkminer #virustotal #wireshark
+
 # Scenario
 A high-profile corporation that manages critical data and services across diverse industries has reported a significant security incident. Recently, their network has been impacted by a suspected ransomware attack. Key files have been encrypted, causing disruptions and raising concerns about potential data compromise. Early signs point to the involvement of a sophisticated threat actor. Your task is to analyze the evidence provided to uncover the attacker’s methods, assess the extent of the breach, and aid in containing the threat to restore the network’s integrity.
 
@@ -189,7 +190,7 @@ The method utilised by the actor to obtain the credentials for initial access is
 
 However, given the pattern of repeated short attempts to the server, it is pointing to a brute force or dictionary attack on the user `sa`.
 We still have one more artifact to analyse which is the windows event logs file.
-This may helps us in this regard but for now we will just focus on reconstructing what we can with the network capture.
+This may help us in this regard but for now we will just focus on reconstructing what we can with the network capture.
 
 ## Execution
 At this point we already know the actor has access to the system as well as a shell.
@@ -422,7 +423,7 @@ After which it base64 decodes two encoded commands which when decoded resolve to
 Invoke-PowerDump | Out-File -FilePath "C:\ProgramData\hashes.txt"
 ```
 
-The first command is because it seems to initiate another download for `Invoke-PowerDump.ps1`.
+The first command seems to initiate another download for `Invoke-PowerDump.ps1`.
 The second command calls `Invoke-PowerDump` and creates a new file `C:\ProgramData\hashes.txt` to receive the output.
 This is really useful to us analyst because it tells us on the system where we can find the exposed hashes.
 
@@ -545,6 +546,7 @@ The mechanism in which the actor obtained privilege escalation is not concretely
 After exploitation, the target server then retrieved multiple powershell scripts, a text file and an executable from the actor's C2 server. The URLs of which are `http://87.96.21.84/<name_of_file>`. The retrieved powershell scripts checks if the target is able to reach the actor's C2 server, impairs defences, dumps OS credentials, uses dumped credentials to attack other targeted IPs and deploys a malicious executable.
 
 This malicious executable is the crux of the whole attack and we have identified it as a known ransomware named "Blue Sky". It encrypts the target host and drops a ransomware note with name `# DECRYPT FILES BLUESKY #`. OSINT also reveals that this family of ransomware has capabilities to exploit SMB-based lateral movement which enables network-wide deployment.
+
 # Questions
 ## Q1 — Attacker IP
 >Knowing the source IP of the attack allows security teams to respond to potential threats quickly. Can you identify the source IP responsible for potential port scanning activity?

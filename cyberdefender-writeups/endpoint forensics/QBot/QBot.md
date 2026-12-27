@@ -7,9 +7,11 @@ difficulty: Medium
 date: 2026-07-07
 ---
 
-#cyberdefender-medium #endpoint-forensics #volatility3 #VirusTotal #finished #reviewed
+#endpoint-forensics #cyberdefender-medium #finished #reviewed #strings #virustotal #volatility3
+
 # Scenario
 A company's security team detected unusual network activity linked to a potential malware infection. As a forensic analyst, your mission is to investigate a memory dump, identify the malicious process, extract artifacts, and uncover Command and Control (C2) communications. Using `Volatility3`, analyze the attack, trace its origin, and provide actionable intelligence.
+
 # Investigation
 ## Finding Leads
 To get started on the investigation, let's gather some basic information about the memory dump.
@@ -27,7 +29,7 @@ Running `windows.pslist` gets us the following,
 
 *Snippet of `pslist` output*
 
-The output of the command is directed to a file ,`pslist.out`, so we do not need to keep rerunning the command.
+The output of the command is directed to a file, `pslist.out`, so we do not need to keep rerunning the command.
 To get the low hanging fruit out of the way, let's `grep` for `cmd` and `powershell` to see if any of these processes were captured.
 
 ![](images/image-839.webp){: width="1006" height="49" loading="lazy" decoding="async"}
@@ -54,7 +56,7 @@ Using `grep` to find `excel.exe` reveals that it was invoked with the argument `
 
 A Google search of what this argument is will tell us that `/dde` is a legacy command-line switch for Office applications that tells the app to launch as a `DDE` server.
 This is odd because a normal user will rarely if ever find a legitimate use case for this mode in modern workflows especially since launching office applications in `DDE` server mode is actually disabled by default in patched recent versions of office apps.
-Furthermore, Microsoft has made deliberate efforts to lock down launching office apps in `DDE` server mode to combat attackers using it as a means to spread malware as detailed [here](https://learn.microsoft.com/en-us/troubleshoot/microsoft-365-apps/excel/security-settings) (Last updated 04/01/2026) .
+Furthermore, Microsoft has made deliberate efforts to lock down launching office apps in `DDE` server mode to combat attackers using it as a means to spread malware as detailed [here](https://learn.microsoft.com/en-us/troubleshoot/microsoft-365-apps/excel/security-settings) (Last updated 04/01/2026).
 This implies that the endpoint was likely either using an unpatched version of Microsoft Excel or had its security settings in `Trust Center` misconfigured or intentionally re-enabled to either support legacy workflows or allow for another niche use case.
 Regardless, the fact that `excel` was invoked to launch with `/dde` is highly suspect and warrants further investigation.
 
@@ -67,14 +69,14 @@ The reason for doing this is to see if we can further our investigation by check
 
 *Running `windows.dumpfiles`*
 
-After the plugin is done running, check the dumped files if any of them have an `excel` file extension.
+After the plugin is done running, check if any of the dumped files have an `excel` file extension.
 
 ![](images/image-844.webp){: width="1532" height="220" loading="lazy" decoding="async"}
 
 *Checking for excel files*
 
 From the output, `excel` had an open file handle to `Payment.xls`.
-Checking the location of this file on disk through the provided `windows.filescan.txt` artifact shows that this file was opened from the `\Users\PC-28\Downloads`.
+Checking the location of this file on disk through the provided `windows.filescan.txt` artifact shows that this file was opened from `\Users\PC-28\Downloads`.
 
 ![](images/image-845.webp){: width="1072" height="84" loading="lazy" decoding="async"}
 
@@ -94,7 +96,7 @@ Most of which are labelling it as a downloader `trojan`.
 *`VirusTotal` report*
 
 Going under the `Behaviour` tab we will also see that it matches rule `MALWARE-CNC Win.Trojan.IcedID download attempt`.
-`IcedID` is a modular banking malware and is known to be downloaded by `emotet` in multiple campaigns ([Source](https://attack.mitre.org/software/S0483/)) .
+`IcedID` is a modular banking malware and is known to be downloaded by `emotet` in multiple campaigns ([Source](https://attack.mitre.org/software/S0483/)).
 
 ![](images/image-848.webp){: width="795" height="221" loading="lazy" decoding="async"}
 
@@ -132,7 +134,7 @@ Dumping files associated with the suspect `excel` process yields a legacy excel 
 The file was located in `\Users\PC-28\Downloads`.
 Submission of this file hash to `VirusTotal` alerts that this file was flagged by 37 out of 62 vendors as malicious with detections categorizing it as a downloader trojan.
 
-Attempts to communicate to known C2 infrastructure was captured and is validated through the analysis of the memory dump's network artifacts.
+Attempts to communicate to known C2 infrastructure were captured and are validated through the analysis of the memory dump's network artifacts.
 The infected endpoint tried to connect to 2 out of the 3 malicious IPs listed in the behavioural analysis available on `VirusTotal`.
 
 # Note
@@ -140,6 +142,7 @@ In the investigation, the behaviour analysis on `VirusTotal` shows that crowd so
 `IcedID` is a modular banking malware that is downloaded by `emotet` and one of the listed campaigns on the MITRE ATT&CK is campaign `C0037` named `Water Curupira Pikabot Distribution` ([Source](https://attack.mitre.org/software/S0483/)).
 Clicking into this campaign reveals that this activity followed the take-down of QakBot (alias QBot) with the campaign details noting several technical overlaps and similarities.
 The technical overlaps and similarities are likely why there was a rule match for this `sample` attributing it to `IcedID` despite the challenge itself being named `QBot`.
+
 # Questions
 ## Q1 — First IP address
 >Our first step is identifying the initial point of contact the malware made with an external server. Can you specify the first IP address the malware attempted to communicate with?
@@ -185,7 +188,6 @@ This is trivially answered using the `VirusTotal` report by navigating to `Detai
 
 *Creation Time*
 
-
 **Answer:** `2015-06-05 18:17`
 
 # Completion
@@ -194,5 +196,3 @@ This is trivially answered using the `VirusTotal` report by navigating to `Detai
 
 I successfully completed QBot Blue Team Lab at @CyberDefenders!
 https://cyberdefenders.org/blueteam-ctf-challenges/achievements/francisvil3213/qbot/
-
-#CyberDefenders #CyberSecurity #BlueYard #BlueTeam #InfoSec #SOC #SOCAnalyst #DFIR #CCD #CyberDefender

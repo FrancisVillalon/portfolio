@@ -7,7 +7,8 @@ difficulty: Easy
 date: 2026-07-02
 ---
 
-#cyberdefender-easy #threat-hunting #splunk #tria.ge #finished #reviewed
+#threat-hunting #cyberdefender-easy #finished #reviewed #cyberchef #splunk #tria.ge
+
 # Scenario
 You are a Threat Hunter working for a cybersecurity consulting firm. One of your clients has been recently affected by a ransomware attack that caused the encryption of multiple of their employees' machines. The affected users have reported encountering a ransom note on their desktop and a changed desktop background. You are tasked with using Splunk SIEM containing Sysmon event logs of one of the encrypted machines to extract as much information as possible.
 
@@ -21,6 +22,7 @@ Before we start querying, let's check the facts and what possible leads we may h
 | 3   | Users reported a changed desktop background | On Windows, wallpaper changes require modifying registry keys, logged by Sysmon EventCode 13 (RegistryEvent) | Query EventCode=13 with TargetObject containing Control Panel\Desktop\Wallpaper to find the process that made the change and the new wallpaper path (Details) |
 
 Let's start answering the questions.
+
 # Questions
 ## Q1 — filename of ransom note
 > To begin your investigation, can you identify the filename of the note that the ransomware left behind?
@@ -44,8 +46,7 @@ Which gives us the following results
 *Results of query*
 
 3 logs are shown as a result and if we look at the `TargetFilename` we find that the `txt` is prefixed by a random short UID.
-The file location is also on `Desktop` and if we aggregate by count on `TargetFilename`,`hostname` and `@timestamp`.
-We will see that the same file was actually dropped into every `Desktop` directory for every user at around the same time on the same endpoint.
+The file location is also on `Desktop` and if we aggregate by count on `TargetFilename`,`hostname` and `@timestamp`, we will see that the same file was actually dropped into every `Desktop` directory for every user at around the same time on the same endpoint.
 
 ![](images/image-801.webp){: width="1065" height="413" loading="lazy" decoding="async"}
 
@@ -61,7 +62,7 @@ Therefore, the answer is `5uizv5660t-readme.txt`
 > After identifying the ransom note, the next step is to pinpoint the source. What's the process ID of the ransomware that's likely involved
 
 We already found the event where the ransom note is dropped.
-We can check what process did by just looking under `event_data`.
+We can check what process did this by just looking under `event_data`.
 Let's reuse our query from the previous question
 
 ```
@@ -130,7 +131,7 @@ If we decode the string we will get the following,
 *Decoding base64 string*
 
 This command deletes every shadow copy snapshot found on the system.
-A shadow copy is a point-in-time snapshot of a volume's data, and by deleting all of them, the ransomware ensures the victim has no built-in means of recovering their data. Thereby, leaving payment of the ransom as the only apparent option.
+A shadow copy is a point-in-time snapshot of a volume's data, and by deleting all of them, the ransomware ensures the victim has no built-in means of recovering their data, thereby leaving payment of the ransom as the only apparent option.
 
 **Answer:** `Get-WmiObject Win32_Shadowcopy | ForEach-Object {$_.Delete();}`
 

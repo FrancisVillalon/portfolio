@@ -7,11 +7,13 @@ difficulty: Easy
 date: 2026-07-10
 ---
 
-#cyberdefender-easy #threat-hunting #splunk #VirusTotal #finished #reviewed
+#threat-hunting #cyberdefender-easy #finished #reviewed #splunk #virustotal
+
 # Scenario
 Unusual network activity has been detected within a university environment, indicating potential malicious intent. These anomalies, observed six hours ago, suggest the presence of command and control (C2) communications and other harmful behaviors within the network.
 
 Your team has been tasked with analyzing recent network traffic logs to investigate the scope and impact of these activities. The investigation aims to identify command and control servers and uncover malicious interactions.
+
 # Questions
 ## Q1 — IP Address of initial access
 >During the investigation of network traffic, unusual patterns of activity were observed in Suricata logs, suggesting potential unauthorized access. One external IP address initiated access attempts and was later seen downloading a suspicious executable file. This activity strongly indicates the origin of the attack. What is the IP address from which the initial unauthorized access originated?
@@ -55,14 +57,14 @@ Which gets us,
 
 *Snippet of search result*
 
-Scrolling down, we will see a server that was connected to using with `http_user_agent` value of `Download`.
-This is not a standard `http_user_agent` and if we look at the `url`s that were accessed. We will see that every `url` is only corresponding to executable files. There was no landing page or any other resources, the endpoint connecting to this server purely just downloaded some files.
+Scrolling down, we will see a server that was connected to with an `http_user_agent` value of `Download`.
+This is not a standard `http_user_agent` and if we look at the `url`s that were accessed, we will see that every `url` is only corresponding to executable files. There was no landing page or any other resources, the endpoint connecting to this server purely just downloaded some files.
 
 ![](images/image-856.webp){: width="914" height="115" loading="lazy" decoding="async"}
 
 *Suspicious IP*
 
-Furthermore, the naming of the both the endpoints and the resources seem purposefully obfuscated or meaningless which is in stark contrast to the other entries found in our search.
+Furthermore, the naming of both the endpoints and the resources seems purposefully obfuscated or meaningless which is in stark contrast to the other entries found in our search.
 
 In conclusion, this server stands out with the rest of the traffic because not only does it fit the description of the anomaly described in the provided questions, it also used a non-standard user agent and only served executable files to connecting endpoints.
 
@@ -125,7 +127,7 @@ Which gives us,
 
 *unique files transferred*
 
-This shows us unique 5 unique results which is our answer.
+This shows us 5 unique results which is our answer.
 
 **Answer:** `5`
 
@@ -174,5 +176,3 @@ Therefore our answer is `6fbc4d506f4d4e0a64ca09fd826408d3103c1a258c370553583a07a
 
 I successfully completed NerisBot Blue Team Lab at @CyberDefenders!
 https://cyberdefenders.org/blueteam-ctf-challenges/achievements/francisvil3213/nerisbot/
-
-#CyberDefenders #CyberSecurity #BlueYard #BlueTeam #InfoSec #SOC #SOCAnalyst #DFIR #CCD #CyberDefender

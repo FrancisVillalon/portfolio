@@ -7,7 +7,7 @@ difficulty: Medium
 date: 2026-06-26
 ---
 
-#endpoint-forensics #MemProcFS #VirusTotal #EvtxECmd #TimelineExplorer #ZimmermanTools #cyberdefender-medium #volatility3 #finished #reviewed #CyberDefenders #CyberSecurity #BlueYard #BlueTeam #InfoSec #SOC #SOCAnalyst #DFIR #CCD #CyberDefender
+#endpoint-forensics #cyberdefender-medium #finished #reviewed #event-log-explorer #evtxecmd #memprocfs #timeline-explorer #virustotal #volatility3
 
 # Scenario
 As a member of the DFIR team at SecuTech, you're tasked with investigating a security breach affecting multiple endpoints across the organization. Alerts from different systems suggest the breach may have spread via removable devices. You've been provided with a memory image from one of the compromised machines. Your objective is to analyze the memory for signs of malware propagation, trace the infection's source, and identify suspicious activity to assess the full extent of the breach and inform the response strategy.
@@ -90,13 +90,9 @@ Then we just `sls` the following terms
 
 *Output of `sls`*
 
-There are some potential connections which might be suspicious as they occur over unencrypted channels, for instance
-- `SearchApp.exe` recently closed connection to `13.107.246.62` over port `80` which is not encrypted.
-- `svchost.exe` connected successfully to `34.104.35.123` over port `80` which is also not encrypted
+There is a potential connection which might be suspicious as it occurs over an unencrypted channel: `svchost.exe` connected successfully to `34.104.35.123` over port `80`.
 
-Researching into the `SearchApp.exe` connection to `13.107.246.62` reveals that while it was over an unencrypted channel, it is actually just a connection to the Microsoft and Azure CDN IP address range.
-
-On the other hand, there are ~13800 community entries about `34.104.35.123` stating that this IP was referenced as part of a botnet and has a community score of -4.
+There are ~13800 community entries about `34.104.35.123` stating that this IP was referenced as part of a botnet and has a community score of -4.
 However, all security vendors on VirusTotal did not flag this IP and some community members state that it is a benign update service.
 This disagreement between community reports and vendor verdicts means we cannot rule it out.
 
@@ -160,7 +156,7 @@ Let's carve these files out.
 Notice how two file types are carved out for each log file.
 One is `vacb` and one is `dat`.
 An easy way of telling which one we want to look at for this use case is really just the size of the file.
-For instance we can see that the `vacb` file is larger than the `dat` file for `Security.evtx`.
+For instance we can see that the `vacb` file is larger than the `dat` file for `System.evtx`.
 Therefore, we want to be analyzing the `vacb` files.
 
 ![](images/image-713.webp){: width="1027" height="58" loading="lazy" decoding="async"}
@@ -204,8 +200,7 @@ As shown below,
 
 ### Automatically Getting Log Files & More (MemProcFS)
 
-As evident from the manual analysis of logs.
-It is a highly involved process just to extract 1 set of logs.
+As evident from the manual analysis of logs, it is a highly involved process just to extract 1 set of logs.
 Luckily, we have a tool that allows us to do all this automatically (and more) which is `MemProcFS`.
 
 To get started we pass the `memory.dmp` to `MemProcFS` through the following command,
@@ -399,8 +394,7 @@ In this column, is a clickable element labelled `Ingress Tool Transfer` which te
 
 **Approach:** Return to the Timeline Explorer search for `Trusted Installer`, sort records by time ascending to reveal file creation events, then search for the dropped executable name to retrieve its MD5 hash.
 
-If we go back to our Timeline Explorer output after searching `Trusted Installer` and sort the records by time ascending.
-We will see the following,
+If we go back to our Timeline Explorer output after searching `Trusted Installer` and sort the records by time ascending, we will see the following,
 
 ![](images/image-751.webp){: width="1590" height="146" loading="lazy" decoding="async"}
 

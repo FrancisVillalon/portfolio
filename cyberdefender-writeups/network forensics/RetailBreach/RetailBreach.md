@@ -7,11 +7,13 @@ difficulty: Easy
 date: 2026-06-11
 ---
 
-#network-forensics #cyberdefender-easy #wireshark #network-miner #zui/brim #finished #reviewed 
+#network-forensics #cyberdefender-easy #finished #reviewed #wireshark
+
 # Scenario
 In recent days, ShopSphere, a prominent online retail platform, has experienced unusual administrative login activity during late-night hours. These logins coincide with an influx of customer complaints about unexplained account anomalies, raising concerns about a potential security breach. Initial observations suggest unauthorized access to administrative accounts, potentially indicating deeper system compromise.
 
 Your mission is to investigate the captured network traffic to determine the nature and source of the breach. Identifying how the attackers infiltrated the system and pinpointing their methods will be critical to understanding the attack's scope and mitigating its impact.
+
 # Questions
 ## Q1  — Identifying attacker's IP address
 >Identifying an attacker's IP address is crucial for mapping the attack's extent and planning an effective response. What is the attacker's IP address?
@@ -35,7 +37,7 @@ If we inspect the http traffic of `135.143.142.5` we will see that this is likel
 
 *Snippet of traffic from `135.143.142.5`*
 
-However, `111.224.180.128` not only constitutes most of packets captured in this `pcap`. We will see that the traffic he is producing is highly suspicious.
+However, `111.224.180.128` not only constitutes most of the packets captured in this `pcap`, but the traffic he is producing is also highly suspicious.
 
 For instance, if we filter using `ip.addr = 111.224.180.128 && http` we will see that he is producing traffic characteristic of directory enumeration.
 
@@ -129,7 +131,7 @@ If we go and inspect the traffic of `135.143.142.5` we will find that this sessi
 ## Q6  — Exploited Script
 >Identifying which scripts have been exploited is crucial for mitigating vulnerabilities in a web application. What is the name of the script that was exploited by the attacker?
 
-If we continue the inspect the attacker traffic we will see some interesting GET requests being made.
+If we continue to inspect the attacker traffic we will see some interesting GET requests being made.
 
 ![](images/image-582.webp){: width="1337" height="58" loading="lazy" decoding="async"}
 
@@ -163,5 +165,3 @@ From the body we can tell that the user is trying to access `/etc/passwd`
 
 I successfully completed RetailBreach Blue Team Lab at @CyberDefenders!
 https://cyberdefenders.org/blueteam-ctf-challenges/achievements/francisvil3213/retailbreach/
- 
-#CyberDefenders #CyberSecurity #BlueYard #BlueTeam #InfoSec #SOC #SOCAnalyst #DFIR #CCD #CyberDefender

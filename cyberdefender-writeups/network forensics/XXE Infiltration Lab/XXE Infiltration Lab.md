@@ -7,7 +7,8 @@ difficulty: Easy
 date: 2026-06-11
 ---
 
-#network-forensics #cyberdefender-easy #wireshark #zui/brim #finished #reviewed
+#network-forensics #cyberdefender-easy #finished #reviewed #wireshark
+
 # Scenario
 
 An automated alert has detected unusual XML data being processed by the server, which suggests a potential XXE (XML External Entity) Injection attack. This raises concerns about the integrity of the company's customer data and internal systems, prompting an immediate investigation.
@@ -105,8 +106,7 @@ Take note that the packet number is `88336`.
 
 **Approach:** We already identified the POST request made to read `config.php`. We should follow the HTTP stream and see if the password is stored on the configuration file in plaintext.
 
-Having identified the post request to read `config.php`.
-Let's follow the http stream and see what is returned to the attacker.
+Having identified the post request to read `config.php`, let's follow the http stream and see what is returned to the attacker.
 
 ![](images/d49da8890c65cb23731735ee563e71ff343c220ee4470f886ea003cc3e144710.webp){: width="1048" height="873" loading="lazy" decoding="async"}
 

@@ -7,9 +7,11 @@ difficulty: Easy
 date: 2026-06-15
 ---
 
-#wireshark #network-miner #cyberdefender-easy #finished #reviewed 
+#network-forensics #cyberdefender-easy #finished #reviewed #whois #wireshark
+
 # Scenario
 The SOC team has identified suspicious activity on a web server within the company's intranet. To better understand the situation, they have captured network traffic for analysis. The PCAP file may contain evidence of malicious activities that led to the compromise of the Apache Tomcat web server. Your task is to analyze the PCAP file to understand the scope of the attack.
+
 # Questions
 ## Q1 — Source IP of attacker
 >Given the suspicious activity detected on the web server, the PCAP file reveals a series of requests across various ports, indicating potential scanning behavior. Can you identify the source IP address responsible for initiating these requests on our server?
@@ -70,7 +72,7 @@ Then going to `Statistics -> Endpoints -> TCP`
 
 We can see the open ports are `22`,`8009` and `8080`.
 The interesting one here is `8080` as that is a http port.
-If we filter for `http` we can will see when the attacker managed to find the path to the admin panel.
+If we filter for `http` we can see when the attacker managed to find the path to the admin panel.
 
 ![](images/image-636.webp){: width="1740" height="543" loading="lazy" decoding="async"}
 
@@ -155,7 +157,7 @@ We set the following filter, `tcp.flags.push == 1 && ip.src == 14.0.0.120 && !ht
 
 *Filtered packets*
 
-If we inspect the packets we can see that it contains the commands that the attacker was sending. If we click on frame no. `20666` we will see in the exact command that was scheduled by the attacker to establish persistence.
+If we inspect the packets we can see that it contains the commands that the attacker was sending. If we click on frame no. `20666` we will see the exact command that was scheduled by the attacker to establish persistence.
 
 ![](images/image-642.webp){: width="1603" height="648" loading="lazy" decoding="async"}
 
@@ -171,5 +173,3 @@ The attacker here is setting a reverse shell to run every minute on the machine.
 
 I successfully completed Tomcat Takeover Blue Team Lab at @CyberDefenders!
 https://cyberdefenders.org/blueteam-ctf-challenges/achievements/francisvil3213/tomcat-takeover/
- 
-#CyberDefenders #CyberSecurity #BlueYard #BlueTeam #InfoSec #SOC #SOCAnalyst #DFIR #CCD #CyberDefender

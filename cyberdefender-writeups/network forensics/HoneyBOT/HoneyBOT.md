@@ -7,11 +7,13 @@ difficulty: Medium
 date: 2026-07-04
 ---
 
-#cyberdefender-medium #zui/brim #wireshark #scdbg #network-forensics #VirusTotal #finished #reviewed
+#network-forensics #cyberdefender-medium #finished #reviewed #cyberchef #geolocation.com #objdump #remnux #scdbg #virustotal #wireshark #zui
+
 # Scenario
 A PCAP analysis exercise highlighting attacker's interactions with honeypots and how automatic exploitation works.. (Note that the IP address of the victim has been changed to hide the true location.)
 
 As a soc analyst, analyze the artifacts and answer the questions.
+
 # Investigation
 The investigation begins with triage of this capture file to scope the incident and identify indicators requiring further investigation.
 ## Triage
@@ -314,6 +316,7 @@ The attacker then connects to this port and issues commands to create a script t
 The port used for the data transfer was automatically assigned to `1080` and the name of the downloaded file is `ssms.exe`.
 
 The downloaded malware has `SHA1` checksum of `ac3cdd673f5126bc49faa72fb52284f513929db4` and is flagged by almost all vendors to be a backdoor `Trojan` on `VirusTotal`.
+
 # Questions
 ## Q1 — Attacker IP
 >What is the attacker's IP address?
@@ -392,7 +395,7 @@ The protocol `smb` as seen in the screenshot of the previous question.
 ## Q8 — Protocol to download malicious files
 >Which protocol did the attacker use to download additional malicious files to the target system?
 
-The attacker created a script on the victim that causes the it to connect back to the attacker on port `8884` and login to an `ftp` server with credentials `1:1` to download malware.
+The attacker created a script on the victim that causes it to connect back to the attacker on port `8884` and login to an `ftp` server with credentials `1:1` to download malware.
 
 Therefore, the protocol is `ftp`.
 
@@ -471,5 +474,3 @@ The shell codes know where it is in memory by using the `GetPC` technique which 
 
 I successfully completed HoneyBOT Blue Team Lab at @CyberDefenders!
 https://cyberdefenders.org/blueteam-ctf-challenges/achievements/francisvil3213/honeybot/
-
-#CyberDefenders #CyberSecurity #BlueYard #BlueTeam #InfoSec #SOC #SOCAnalyst #DFIR #CCD #CyberDefender

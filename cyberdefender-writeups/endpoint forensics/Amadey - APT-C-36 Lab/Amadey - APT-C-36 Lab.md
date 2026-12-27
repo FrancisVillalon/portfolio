@@ -7,7 +7,7 @@ difficulty: Medium
 date: 2026-06-20
 ---
 
-#cyberdefender-medium #endpoint-forensics #volatility3 #finished #reviewed
+#endpoint-forensics #cyberdefender-medium #finished #reviewed #strings #volatility3
 
 # Scenario
 An after-hours alert from the Endpoint Detection and Response (EDR) system flags suspicious activity on a Windows workstation. The flagged malware aligns with the Amadey Trojan Stealer. Your job is to analyze the presented memory dump and create a detailed report for actions taken by the malware.
@@ -35,9 +35,9 @@ Let's also check how this was invoked using `cmdline`.
 
 *Cmdline output showing the suspicious process running from a Temp directory*
 
-We can see from the output that the this process resides in a directory not typical of that of `lsass.exe`. Furthermore, it is running from a `Temp` directory. It is very likely that this program is a malicious executable masquerading as the legitimate `lsass.exe`.
+We can see from the output that this process resides in a directory not typical of that of `lsass.exe`. Furthermore, it is running from a `Temp` directory. It is very likely that this program is a malicious executable masquerading as the legitimate `lsass.exe`.
 
-If we also grep it's PID `2748` we will find that it spawns a `rundll32.exe`. This is characteristic of malware using living off the land techniques to execute malicious DLLs at runtime.
+If we also grep its PID `2748` we will find that it spawns a `rundll32.exe`. This is characteristic of malware using living off the land techniques to execute malicious DLLs at runtime.
 
 ![](images/image-675.webp){: width="1401" height="78" loading="lazy" decoding="async"}
 
@@ -153,5 +153,3 @@ Which means that there is a scheduled task for the executable likely being used 
 
 I successfully completed Amadey - APT-C-36 Blue Team Lab at @CyberDefenders!
 https://cyberdefenders.org/blueteam-ctf-challenges/achievements/francisvil3213/amadey-apt-c-36/
-
-#CyberDefenders #CyberSecurity #BlueYard #BlueTeam #InfoSec #SOC #SOCAnalyst #DFIR #CCD #CyberDefender

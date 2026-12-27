@@ -91,8 +91,8 @@ box.addEventListener('focus',load);
 box.addEventListener('input',function(){var was=!!S.q.trim();S.q=box.value;S.lim=20;if(S.q.trim()){if(!was){S.tool=null;scrollTo(0,0);}if(!bodies)load().then(function(){if(S.q.trim())draw();});}draw();keep();});
 phone.addEventListener('change',draw);
 
-/* ---- about: every tool */
-if($('alltools'))$('alltools').innerHTML=uniq([].concat.apply([],ALL.map(function(x){return x.k;}))).sort(function(a,b){return a.toLowerCase().localeCompare(b.toLowerCase());}).map(function(t){return '<a href="'+url('',{tool:t})+'">'+esc(t)+'</a>';}).join('');
+/* ---- about: every tool is already on the page; the ones with work behind them become links */
+if($('alltools'))$('alltools').querySelectorAll('span').forEach(function(s){var t=s.textContent;if(!ALL.some(function(x){return x.k.indexOf(t)>=0;}))return;var a=document.createElement('a');a.href=url('',{tool:t});a.textContent=t;s.replaceWith(a);});
 
 /* ---- a writeup, machine or incident */
 if(D.kind==='post')post();

@@ -5,5 +5,5 @@
 <section><h2 class="bar">Background</h2>
 {% for g in a.background %}<div class="bg"><h3>{{ g.name }}</h3><div>{% for i in g.items %}<div class="job"><div class="jt"><strong>{{ i.title | escape }}</strong><span>{{ i.when }}</span></div><p class="where">{{ i.where }}</p>{% if i.note %}<p class="note">{{ i.note }}</p>{% endif %}</div>{% endfor %}</div></div>
 {% endfor %}</section>
-<section><h2 class="bar">Tools I've used</h2><p class="hint">Pick one to see the work behind it.</p><div id="alltools"></div></section>
+<section><h2 class="bar">Tools I've used</h2><p class="hint">Pick one to see the work behind it. The grey ones don't have a writeup here.</p><div id="alltools">{% assign seen = "|" %}{% for t in site.data.tools_cyberdefenders %}{% assign n = t[1] | append: "|" %}{% assign in = "|" | append: n %}{% unless seen contains in %}{% assign seen = seen | append: n %}{% endunless %}{% endfor %}{% for t in site.data.tools %}{% assign key = t[0] %}{% assign name = site.data.tools_cyberdefenders[key] | default: t[1] %}{% assign n = name | append: "|" %}{% assign in = "|" | append: n %}{% unless seen contains in %}{% assign seen = seen | append: n %}{% endunless %}{% endfor %}{% assign names = seen | split: "|" | sort_natural %}{% for n in names %}{% if n != "" %}<span>{{ n | escape }}</span>{% endif %}{% endfor %}</div></section>
 </div>

@@ -7,7 +7,7 @@ difficulty: Easy
 date: 2026-06-12
 ---
 
-#network-forensics #python3 #cyberdefender-easy #virusTotal #powershell #wireshark #CyberChef #finished #reviewed #remnux
+#network-forensics #cyberdefender-easy #finished #reviewed #cyberchef #hackertarget #peframe #remnux #strings #virustotal #wireshark
 
 # Scenario
 
@@ -182,5 +182,3 @@ We can also grep for `WriteAllText`, which will give us the same result.
 
 I successfully completed XLMRat Blue Team Lab at @CyberDefenders!
 https://cyberdefenders.org/blueteam-ctf-challenges/achievements/francisvil3213/xlmrat/
-
-#CyberDefenders #CyberSecurity #BlueYard #BlueTeam #InfoSec #SOC #SOCAnalyst #DFIR #CCD #CyberDefender

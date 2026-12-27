@@ -22,7 +22,7 @@ Hashtags come from the first line of the page, or from "tags" in its front matte
   {%- assign tag = t | remove_first: "#" -%}{%- assign key = tag | downcase -%}
   {%- assign tag_in = "|" | append: tag | append: "|" -%}
   {%- unless m_tags contains tag_in -%}{%- assign m_tags = m_tags | append: tag | append: "|" -%}{%- endunless -%}
-  {%- assign tool = site.data.tools[key] -%}
+  {%- assign tool = site.data.tools_cyberdefenders[key] | default: site.data.tools[key] -%}
   {%- if tool -%}
     {%- assign tool_in = "|" | append: tool | append: "|" -%}
     {%- unless m_tools contains tool_in -%}{%- assign m_tools = m_tools | append: tool | append: "|" -%}{%- endunless -%}

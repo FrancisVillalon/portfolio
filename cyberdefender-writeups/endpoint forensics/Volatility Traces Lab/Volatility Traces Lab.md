@@ -7,7 +7,8 @@ difficulty: Easy
 date: 2026-06-17
 ---
 
-#volatility3 #endpoint-forensics #cyberdefender-easy #finished #reviewed 
+#endpoint-forensics #cyberdefender-easy #finished #reviewed #volatility3
+
 # Scenario
 On May 2, 2024, a multinational corporation identified suspicious PowerShell processes on critical systems, indicating a potential malware infiltration. This activity poses a threat to sensitive data and operational integrity.
 
@@ -20,7 +21,7 @@ You have been provided with a memory dump (`memory.dmp`) from the affected syste
 One thing I like to do first for memory forensics is just quickly check the `cmdline`.
 More often than not, this yields some fast and quick wins.
 
-`~/Desktop/Start\ here/Tools/volatility3-develop/vol.py -f ./memory.dmp windows.cmdline
+`~/Desktop/Start\ here/Tools/volatility3-develop/vol.py -f ./memory.dmp windows.cmdline`
 
 ![](images/image-643.webp){: width="1508" height="248" decoding="async"}
 
@@ -120,5 +121,3 @@ Therefore, we can reasonably conclude that the user account linked to these proc
 
 I successfully completed Volatility Traces Blue Team Lab at @CyberDefenders!
 https://cyberdefenders.org/blueteam-ctf-challenges/achievements/francisvil3213/volatility-traces/
- 
-#CyberDefenders #CyberSecurity #BlueYard #BlueTeam #InfoSec #SOC #SOCAnalyst #DFIR #CCD #CyberDefender
