@@ -36,7 +36,11 @@ var snip=function(x){var q=S.q.trim().toLowerCase();if(!q)return esc(x.m);
   var src=x.m,i=src.toLowerCase().indexOf(q);if(i<0){src=full(x);i=src.toLowerCase().indexOf(q);}if(i<0)return esc(x.m);
   var a=Math.max(0,i-60),z=Math.min(src.length,i+q.length+80);
   return (a?'…':'')+esc(src.slice(a,i))+'<mark>'+esc(src.slice(i,i+q.length))+'</mark>'+esc(src.slice(i+q.length,z))+(z<src.length?'…':'');};
-var row=function(x){return '<a class="r" href="'+esc(x.u)+'"><span class="ti"><span class="t">'+esc(x.t)+'</span><span class="s">'+snip(x)+'</span></span><span class="tl">'+esc(x.k.join(', '))+'</span><span class="pl">'+esc(x.b||x.s)+'<span class="from">'+esc(x.b?x.s:'')+'</span></span><span class="dt">'+day(x.d)+'</span></a>';};
+// the lists show three tools, then how many more; a tool picked in the filter is always one of the three
+var few=function(k){if(k.length<4)return esc(k.join(', '));var v=k.slice(0,3);if(S.tool&&k.indexOf(S.tool)>2)v[2]=S.tool;
+  var rest=k.filter(function(t){return v.indexOf(t)<0;});
+  return esc(v.join(', '))+' <span class="mt" title="'+esc(rest.join(', '))+'"><span aria-hidden="true">+'+rest.length+'</span><span class="hide">and '+rest.length+' more</span></span>';};
+var row=function(x){return '<a class="r" href="'+esc(x.u)+'"><span class="ti"><span class="t">'+esc(x.t)+'</span><span class="s">'+snip(x)+'</span></span><span class="tl">'+few(x.k)+'</span><span class="pl">'+esc(x.b||x.s)+'<span class="from">'+esc(x.b?x.s:'')+'</span></span><span class="dt">'+day(x.d)+'</span></a>';};
 var group=function(n,h){return '<section class="grp"><h2 class="bar">'+esc(n)+'</h2>'+h+'</section>';};
 function draw(){
   var w=S.q.toLowerCase().split(/\s+/).filter(Boolean),searching=w.length>0,tab=listy?ownTab:'';
