@@ -9,8 +9,14 @@ theme: null
 # Shown first on the front page, by the title used in the lists.
 pinned:
   - Prompt Injection
+  - ATMii Lab
   - BlueSky Ransomware
   - Lab architecture
+
+# Incident 01 is being reworked, so the live site hides it. Its files are not changed.
+# To show incidents again: delete this setting, the two incident lines under
+# "exclude", and the two redirect pages (the .html files with the same names).
+hide_incidents: true
 
 defaults:
   - scope:
@@ -61,3 +67,5 @@ exclude:
   - "Gemfile"
   - "Gemfile.lock"
   - "vendor/"
+  - "cybersecurity-home-lab/Agentic AI Exploitation.md"
+  - "cybersecurity-home-lab/Agentic AI Detection.md"

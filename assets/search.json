@@ -9,7 +9,7 @@ layout: null
 {%- if x.title and site.data.platforms[dir] -%}
 {%- assign c = x.content -%}
 {%- unless c contains "</p>" -%}{%- assign c = c | markdownify -%}{%- endunless -%}
-{%- assign c = c | replace: "</", " </" | strip_html | normalize_whitespace -%}
+{%- include without_incidents.html html=c -%}{%- assign c = shown | replace: "</", " </" | strip_html | normalize_whitespace -%}
 {{ sep }}{{ x.url | relative_url | jsonify }}:{{ c | jsonify }}
 {%- assign sep = "," -%}
 {%- endif -%}

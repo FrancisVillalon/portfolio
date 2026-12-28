@@ -1,0 +1,9 @@
+{%- comment -%}
+Sets "shown" to the given HTML. While incidents are hidden (_config.yml), the
+"Attack Simulations" section is left out, up to the next main heading.
+{%- endcomment -%}
+{%- assign shown = include.html -%}
+{%- if site.hide_incidents -%}
+  {%- assign cut = shown | split: '<h2 id="attack-simulations">' -%}
+  {%- if cut.size == 2 -%}{%- assign gone = cut[1] | split: '<h2 ' | first -%}{%- assign rest = cut[1] | remove_first: gone -%}{%- assign shown = cut[0] | append: rest -%}{%- endif -%}
+{%- endif -%}

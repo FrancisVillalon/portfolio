@@ -35,7 +35,7 @@
 "Lab 4 - Obsession": "Recover an important file that an attacker deleted."
 "Lab 5 - Black Tuesday": "Unreadable file names and an application that keeps crashing."
 "Lab 6 - The Reckoning": "Search a gang member's memory dump for hidden evidence."
-"Home Lab": "The network behind the attack: WAN, DMZ and LAN, all monitored."
+"Home Lab": "The lab network: WAN, DMZ and LAN, all monitored."
 "AGENTICAI-01": "Deploying the deliberately vulnerable AI app behind nginx."
 "ATTACKER01": "A Kali Linux machine placed on the untrusted side."
 "DC01": "Active Directory, DNS and Sysmon on Windows Server."

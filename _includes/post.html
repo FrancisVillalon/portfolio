@@ -3,7 +3,7 @@ A writeup, a lab machine or one stage of an incident. The Markdown is shown as
 written. Only the hashtag line, and a first heading that just repeats the page
 title, are left out, and headings are shifted so the page title is the only h1.
 {%- endcomment -%}
-{%- assign body = content | strip -%}
+{%- include without_incidents.html html=content -%}{%- assign body = shown | strip -%}
 {%- assign start = body | slice: 0, 4 -%}{%- assign next = body | slice: 4, 1 -%}
 {%- if start == "<p>#" and next != " " -%}{%- assign cut = body | split: "</p>" | first | append: "</p>" -%}{%- assign body = body | remove_first: cut | strip -%}{%- endif -%}
 {%- assign start = body | slice: 0, 3 -%}

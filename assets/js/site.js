@@ -77,7 +77,7 @@ function draw(){
 function lab(){
   var inc=ALL.filter(function(x){return x.n;}).sort(function(a,b){return b.n-a.n;}),mach=ALL.filter(function(x){return x.lab&&!x.n;}).sort(function(a,b){return (b.t==='Lab architecture')-(a.t==='Lab architecture')||a.t.localeCompare(b.t);});
   return '<p class="lead">'+esc(document.querySelector('meta[name=description]').content)+'</p>'+
-  group('Incidents',inc.map(function(x){return '<a class="r inc" href="'+esc(x.u)+'"><span class="num">incident-'+two(x.n)+'</span><span class="it"><span class="t">'+esc(x.t)+'</span><span class="s">'+esc(x.tc)+'</span></span><span class="c3">Target<b>'+esc(x.tg)+'</b></span><span class="c4">'+day(x.d)+'<b>'+esc(x.st)+'</b></span></a>';}).join(''))+
+  (inc.length?group('Incidents',inc.map(function(x){return '<a class="r inc" href="'+esc(x.u)+'"><span class="num">incident-'+two(x.n)+'</span><span class="it"><span class="t">'+esc(x.t)+'</span><span class="s">'+esc(x.tc)+'</span></span><span class="c3">Target<b>'+esc(x.tg)+'</b></span><span class="c4">'+day(x.d)+'<b>'+esc(x.st)+'</b></span></a>';}).join('')):'')+
   group('Infrastructure','<div class="boxes">'+mach.map(function(x){return '<a class="r" href="'+esc(x.u)+'"><span class="t">'+esc(x.t)+'</span><span class="s">'+esc(x.m)+'</span></a>';}).join('')+'</div>');
 }
 // keep the address in step, so a filtered list can be shared and Back works
