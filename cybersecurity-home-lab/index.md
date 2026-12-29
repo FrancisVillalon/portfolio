@@ -130,20 +130,20 @@ In a larger enterprise environment, these components would typically run on dedi
 | **LAN_NET**     | `192.168.20.100` - `192.168.20.199` | DHCP IP range                                     |
 
 ### Credentials
-All credentials here are intentionally weak. We are focusing on network segmentation, detection engineering, and attack simulation, not hardening authentication.
+Passwords are left out. This is an isolated lab focused on network segmentation, detection engineering and attack simulation, not on hardening authentication.
 
-| VM Name           | Username                 | Password                           | Additional                    | Description               |
-| :---------------- | :----------------------- | :--------------------------------- | ----------------------------- | ------------------------- |
-| **EDGE-RTR01**    | `router-vm`              | `P@ssw0rd123`                      |                               | VM login                  |
-| **PFSENSE-FW01**  | `admin`                  | `P@ssw0rd123`                      |                               | Web interface login       |
-| **ATTACKER01**    | `kali`                   | `kali`                             |                               | VM Login                  |
-| **DC01**          | `Administrator`          | `P@ssw0rd123`                      | DSRM: `P@ssw0rd123`           | Local administrator login |
-| **PC01**          | `jdoe@lab.internal`      | `P@ssw0rd123`                      |                               | Standard user login       |
-| **DC01**          | `fvillalon@lab.internal` | `P@ssw0rd123`                      |                               | Domain Admin login        |
-| **WAZUH-SIEM01**  | `wazuh-siem01`           | `P@ssw0rd123`                      |                               | VM / SSH login            |
-| **WAZUH-SIEM01**  | `admin`                  | `6kN+Inwz2HU9GnTY*Fmt9DxshWLKTGbq` | `https://wazuh.lab.internal/` | Web interface login       |
-| **AGENTICAI-01**  | `agenticai-01`           | `P@ssw0rd123`                      |                               | VM Login                  |
-| **SURICATA-BR01** | `suricata-br01`          | `P@ssw0rd123`                      | `suricata.lab.internal`       | VM Login                  |
+| VM Name           | Username                 | Additional                    | Description               |
+| :---------------- | :----------------------- | ----------------------------- | ------------------------- |
+| **EDGE-RTR01**    | `router-vm`              |                               | VM login                  |
+| **PFSENSE-FW01**  | `admin`                  |                               | Web interface login       |
+| **ATTACKER01**    | `kali`                   |                               | VM Login                  |
+| **DC01**          | `Administrator`          |                               | Local administrator login |
+| **PC01**          | `jdoe@lab.internal`      |                               | Standard user login       |
+| **DC01**          | `fvillalon@lab.internal` |                               | Domain Admin login        |
+| **WAZUH-SIEM01**  | `wazuh-siem01`           |                               | VM / SSH login            |
+| **WAZUH-SIEM01**  | `admin`                  | `https://wazuh.lab.internal/` | Web interface login       |
+| **AGENTICAI-01**  | `agenticai-01`           |                               | VM Login                  |
+| **SURICATA-BR01** | `suricata-br01`          | `suricata.lab.internal`       | VM Login                  |
 
 ---
 

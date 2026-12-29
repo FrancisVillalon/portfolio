@@ -72,7 +72,7 @@ During the Ubuntu Server installation, use the following credentials:
 | Field        | Value          |
 | :----------- | :------------- |
 | **Username** | `wazuh-siem01` |
-| **Password** | `P@ssw0rd123`  |
+| **Password** | `[redacted]`   |
 
 ### Network Configuration (Netplan)
 
@@ -159,7 +159,7 @@ Once complete, access the dashboard using the credentials below:
 | Field        | Value                                  |
 | :----------- | :------------------------------------- |
 | **Username** | `admin`                                |
-| **Password** | `6kN+Inwz2HU9GnTY*Fmt9DxshWLKTGbq`     |
+| **Password** | `[redacted]`                           |
 | **URL**      | `https://wazuh.lab.internal/app/login` |
 
 ![](../_attachments/WAZUH-SIEM01-installation-finished.webp){: width="1292" height="856" loading="lazy" decoding="async"}

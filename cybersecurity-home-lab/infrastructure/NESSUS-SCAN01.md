@@ -77,7 +77,7 @@ Create the Tenable Core OS admin account when prompted:
 | Field        | Value           |
 | :----------- | :-------------- |
 | **Username** | `nessus-scan01` |
-| **Password** | `P@ssw0rd123`   |
+| **Password** | `[redacted]`    |
 
 ---
 
@@ -108,7 +108,7 @@ Once activated, create the Nessus service admin account:
 | Field        | Value           |
 | :----------- | :-------------- |
 | **Username** | `nessus-scan01` |
-| **Password** | `P@ssw0rd123`   |
+| **Password** | `[redacted]`    |
 
 > [!NOTE]
 > This is a separate account from the Tenable Core OS admin created during the initial wizard. The OS account manages the underlying appliance; this account is used to log in to the Nessus web interface and manage scans.

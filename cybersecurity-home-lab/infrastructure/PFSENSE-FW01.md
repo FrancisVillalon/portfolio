@@ -154,7 +154,7 @@ reviewed and confirmed with no changes required.
 
 ### Admin Password
 
-The admin password is set to `P@ssw0rd123`.
+Set a new admin password.
 
 ---
 

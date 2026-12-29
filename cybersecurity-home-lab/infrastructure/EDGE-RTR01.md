@@ -54,7 +54,7 @@ During the Ubuntu Server installation, use the following credentials:
 | Field | Value |
 | :--- | :--- |
 | **Username** | `router-vm` |
-| **Password** | `P@ssw0rd123` |
+| **Password** | `[redacted]` |
 
 After the first boot, ensure the VM has internet access (via temporary NAT settings) and run:
 
