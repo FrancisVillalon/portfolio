@@ -72,12 +72,7 @@ The wizard prompts whether to configure a static address. Set a static IP at thi
 
 ### Creating the OS Admin Account
 
-Create the Tenable Core OS admin account when prompted:
-
-| Field        | Value           |
-| :----------- | :-------------- |
-| **Username** | `nessus-scan01` |
-| **Password** | `[redacted]`    |
+Create the Tenable Core OS admin account when prompted, with the username `nessus-scan01`, and set a password.
 
 ---
 
@@ -103,12 +98,7 @@ Create the Tenable Core OS admin account when prompted:
 
 After the OS wizard completes, the Nessus web interface walks through its own setup. Follow the on-screen steps to obtain an activation code for **Nessus Essentials** — a free Tenable account is required to receive one.
 
-Once activated, create the Nessus service admin account:
-
-| Field        | Value           |
-| :----------- | :-------------- |
-| **Username** | `nessus-scan01` |
-| **Password** | `[redacted]`    |
+Once activated, create the Nessus service admin account, also named `nessus-scan01`, and set a password.
 
 > [!NOTE]
 > This is a separate account from the Tenable Core OS admin created during the initial wizard. The OS account manages the underlying appliance; this account is used to log in to the Nessus web interface and manage scans.

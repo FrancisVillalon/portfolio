@@ -49,12 +49,7 @@ This lab utilizes dual NICs for physical segmentation, which is simple and effec
 ## OS Installation & Configuration
 
 ### Installation & Initial Updates
-During the Ubuntu Server installation, use the following credentials:
-
-| Field | Value |
-| :--- | :--- |
-| **Username** | `router-vm` |
-| **Password** | `[redacted]` |
+During the Ubuntu Server installation, create the user `router-vm` and set a password.
 
 After the first boot, ensure the VM has internet access (via temporary NAT settings) and run:
 

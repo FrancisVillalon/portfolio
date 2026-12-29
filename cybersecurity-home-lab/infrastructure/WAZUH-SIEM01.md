@@ -67,12 +67,7 @@ Wazuh documentation recommends the following specifications for environments wit
 
 ### Installation & Initial Updates
 
-During the Ubuntu Server installation, use the following credentials:
-
-| Field        | Value          |
-| :----------- | :------------- |
-| **Username** | `wazuh-siem01` |
-| **Password** | `[redacted]`   |
+During the Ubuntu Server installation, create the user `wazuh-siem01` and set a password.
 
 ### Network Configuration (Netplan)
 
@@ -154,13 +149,7 @@ ssh wazuh-siem01@wazuh.lab.internal
 
 Follow the steps described here: [Quickstart · Wazuh documentation](https://documentation.wazuh.com/current/quickstart.html)
 
-Once complete, access the dashboard using the credentials below:
-
-| Field        | Value                                  |
-| :----------- | :------------------------------------- |
-| **Username** | `admin`                                |
-| **Password** | `[redacted]`                           |
-| **URL**      | `https://wazuh.lab.internal/app/login` |
+Once complete, log in to the dashboard at `https://wazuh.lab.internal/app/login` as `admin`, using the password shown at the end of the installation.
 
 ![](../_attachments/WAZUH-SIEM01-installation-finished.webp){: width="1292" height="856" loading="lazy" decoding="async"}
 ![](../_attachments/WAZUH-SIEM01-login-screen.webp){: width="1811" height="865" loading="lazy" decoding="async"}
