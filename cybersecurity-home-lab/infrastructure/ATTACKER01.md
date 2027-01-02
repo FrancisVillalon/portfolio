@@ -161,4 +161,4 @@ Manually create and bind the connection to the interface:
 nmcli con add type ethernet ifname eth0 con-name "WAN_NET"
 ```
 
-After creating the connection, proceed with the [Static IP configuration](#2.-assign-static-ip-&-gateway) steps above.
+After creating the connection, proceed with the [Static IP configuration](#assign-static-ip--gateway) steps above.
